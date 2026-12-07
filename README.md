@@ -1,15 +1,20 @@
+<!-- PORTADA: logo de la web de MU Dynasty, logo de la web del proyecto (web/frontend/src/app/shared/ui/logo) -->
+<p align="center"><img src="docs/media/portada-logo.png" alt="MU Dynasty · Reforge" width="420"></p>
+
+<p align="center">
+  <img src="docs/media/00-portada-personajes.jpg" alt="Selección de personaje en mi servidor local: Blade Master, Grand Master, High Elf, Lord Emperor y Doble Maestro de nivel 400, de una cuenta de prueba" width="100%">
+</p>
+<p align="center"><sub>Selección de personaje en mi servidor local, con una cuenta de prueba. Captura del cliente original, © Webzen. Sin afiliación.</sub></p>
+
+# MU Dynasty
+
+Servidor de MU Online Season 6 sobre OpenMU. Corre **solo en local** (Docker Compose): no hay ningún servidor en línea.
+
 > **Proyecto personal y sin fines comerciales.** Lo hago para aprender, para jugar y para aprender a gestionar y
 > mantener servidores de un juego. Está basado en [OpenMU](https://github.com/MUnique/OpenMU) (licencia MIT) y en
 > MuMain (cliente de código abierto de terceros). **No tiene ninguna afiliación con Webzen.** En este repositorio **no se
 > distribuyen el cliente del juego ni sus recursos** (modelos, texturas, mapas, música, logos, iconos de items).
 > **Estado: en desarrollo.**
-
-<!-- PORTADA: logo de la web de MU Dynasty, logo de la web del proyecto (web/frontend/src/app/shared/ui/logo) -->
-<p align="center"><img src="docs/media/portada-logo.png" alt="MU Dynasty · Reforge" width="420"></p>
-
-# MU Dynasty
-
-Servidor de MU Online Season 6 sobre OpenMU. Corre **solo en local** (Docker Compose): no hay ningún servidor en línea.
 
 ## Por qué existe
 
@@ -22,6 +27,20 @@ Yo me encargo de la infraestructura y del servidor. Algunos compañeros se sumar
 Este repositorio es una **vitrina**: reúne lo propio del proyecto, con sus pruebas y su documentación, y deja afuera todo
 lo que es de terceros o no se puede redistribuir. Por eso **no es un proyecto que se
 compile entero desde acá** (ver [Qué hay y qué no](#qué-hay-y-qué-no)).
+
+## En el juego
+
+El cliente conectado a mi servidor local, con la interfaz clásica y una cuenta de prueba.
+
+![En el juego](docs/media/14-en-juego.gif)
+
+| Login | En Noria |
+|---|---|
+| ![Pantalla de login](docs/media/11-login.png) | ![Personaje en Noria](docs/media/13-en-juego-noria.png) |
+
+*Capturas del cliente original de MU Online, © Webzen. Sin afiliación.*
+
+## Arquitectura
 
 ![Arquitectura](docs/media/01-arquitectura.png)
 
@@ -133,26 +152,24 @@ agilidad, mapa de pruebas, desactivar Gens, etc. Con sus tests en `OpenMU/tests/
 `docs/upstream-sync/` cuenta cómo actualicé el servidor a una versión nueva de OpenMU sin perder la base (probado sobre una
 copia).
 
-## Capturas
+## Más capturas del portal
 
 | | |
 |---|---|
 | Login (secuencia) | ![](docs/media/09-login-secuencia.png) |
 | Portal | ![](docs/media/08-portal-home.png) |
 
-### Dentro del juego
+## Cómo correrlo
 
-El cliente conectado a mi servidor local, con la interfaz clásica y una cuenta de prueba.
+El servidor completo no se levanta desde este repositorio: faltan OpenMU, el compose del servidor y el cliente. Lo que sí
+se puede correr solo es el launcher en modo demo, con datos de mentira y sin servidor (Windows y SDK de .NET 10):
 
-![En el juego](docs/media/14-en-juego.gif)
+```sh
+dotnet run --project Launcher/src/MuDynasty.Launcher.App -c Release -- --demo
+```
 
-| | |
-|---|---|
-| Login | ![](docs/media/11-login.png) |
-| Selección de personaje | ![](docs/media/12-seleccion-personaje.png) |
-| En Noria | ![](docs/media/13-en-juego-noria.png) |
-
-*Capturas del cliente original de MU Online, © Webzen. Sin afiliación.*
+El portal web tiene sus instrucciones en [`web/README.md`](web/README.md), pero necesita el archivo de datos de la wiki
+que no se publica (ver abajo).
 
 ## Qué hay y qué no
 
@@ -162,8 +179,8 @@ página de donaciones). `OpenMU/LICENSE` conserva el aviso original de MIT.
 
 No hay: el cliente (`MuMain/` y `Client/`), logos ni iconos de items del juego, la wiki de items, el tablero interno ni
 ninguna clave. El portal web lee un archivo de datos generado por la wiki (`docs/wiki/data/wiki-data.json`) que no se
-incluye, así que su sección de wiki necesita ese archivo para correr y una prueba que lo compara con la wiki
-(`legacy-in-sync.spec.ts`) se quitó.
+incluye: sin él no corren los scripts de arranque ni las imágenes de Docker del portal. También se quitó la prueba que lo compara con la wiki
+(`legacy-in-sync.spec.ts`).
 
 ## Créditos
 
