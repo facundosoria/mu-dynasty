@@ -30,7 +30,7 @@ compile entero desde acá** (ver [Qué hay y qué no](#qué-hay-y-qué-no)).
 | Tecnología | Dónde aparece |
 |---|---|
 | .NET 10 / C# | `OpenMU/src/MuControl` (`net10.0`), `Launcher/` |
-| PostgreSQL 19 | compose del servidor (`image: postgres:19`) |
+| PostgreSQL 19 | compose del servidor (`image: postgres:19`; el compose no está en esta vitrina) |
 | Entity Framework Core | persistencia del servidor (de OpenMU) y *update plug-ins* propios |
 | Blazor (panel de OpenMU) | integrado con el puente de gestión que usa MuControl |
 | Docker Compose / nginx | despliegue local del servidor |
