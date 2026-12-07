@@ -50,6 +50,13 @@ mutación pasa antes por un *dry-run*.
 
 ![MuControl](docs/media/05-mucontrol.gif)
 
+**Mapa en vivo.** Muestra cada mapa del servidor en tiempo real: jugadores, mobs, mobs de invasión y NPCs, con filtros
+por tipo, el detalle de lo que se selecciona (clase, nivel, posición, vida) y la lista de jugadores del mapa. Desde ahí se
+puede teletransportar a un jugador o sacar mobs. Está hecho sobre la API REST de MuControl, porque el mapa
+viejo de OpenMU dependía del circuito de Blazor y de three.js por CDN, que la política de seguridad no permite.
+
+![Mapa en vivo](docs/media/05-mucontrol-mapa-en-vivo.png)
+
 ### Launcher con manifiestos firmados
 `Launcher/` (WPF, .NET 10). El manifiesto del cliente necesita **dos firmas Ed25519** con claves separadas y los
 archivos se escriben después de verificar su hash. Descarga por paquetes con reanudación, aplicación con diario
@@ -109,7 +116,6 @@ El cliente conectado a mi servidor local, con la interfaz clásica y una cuenta 
 
 | | |
 |---|---|
-| Selección de servidor | ![](docs/media/10-seleccion-servidor.png) |
 | Login | ![](docs/media/11-login.png) |
 | Selección de personaje | ![](docs/media/12-seleccion-personaje.png) |
 | En Noria | ![](docs/media/13-en-juego-noria.png) |
