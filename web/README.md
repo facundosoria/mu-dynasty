@@ -10,6 +10,9 @@ Estado: **Etapa A**, el front completo contra un servidor de mocks.
 
 ## Correrlo
 
+> En esta vitrina el portal no se levanta tal cual: faltan el archivo de datos de la wiki y los iconos de
+> items, que no se publican.
+
 Con Docker, desde la raíz del repositorio (queda en <http://localhost:8080>):
 
 ```sh
