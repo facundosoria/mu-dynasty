@@ -1,0 +1,17 @@
+<ol class="podium" role="list" i18n-aria-label aria-label="Podio">
+  @for (entry of entries(); track entry.name) {
+    <li
+      class="place"
+      [attr.data-found]="entry.name === highlight() ? '' : null"
+      [attr.aria-current]="entry.name === highlight() ? 'true' : null"
+    >
+      <mu-card [eyebrow]="eyebrow(entry.rank)">
+        <mu-class-icon class="silhouette" [family]="entry.class.family" />
+        <h2 muCardTitle class="name">{{ entry.name }}</h2>
+        <p>{{ entry.class.name }}</p>
+        <p class="level">{{ levelText(entry.level, entry.masterLevel) }}</p>
+        <mu-guild-tag [guild]="entry.guild" />
+      </mu-card>
+    </li>
+  }
+</ol>

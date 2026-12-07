@@ -1,0 +1,45 @@
+@layer components {
+  :host {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mu-space-2);
+    inline-size: var(--skeleton-inline-size, 100%);
+  }
+
+  .piece {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    block-size: var(--skeleton-block-size, 1em);
+    background: var(--mu-color-border-subtle);
+  }
+
+  /* The last of several lines is shorter, as in a paragraph. */
+  .piece:last-child:not(:first-child) {
+    inline-size: 60%;
+  }
+
+  :host([data-shape='block']) .piece {
+    block-size: var(--skeleton-block-size, var(--mu-space-24));
+  }
+
+  :host([data-shape='circle']) {
+    inline-size: var(--skeleton-inline-size, var(--mu-space-12));
+  }
+
+  :host([data-shape='circle']) .piece {
+    block-size: auto;
+    aspect-ratio: 1;
+    clip-path: circle(50%);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .piece::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, var(--mu-color-border-default), transparent);
+      animation: mu-shimmer calc(var(--mu-duration-entrance) * 1.5) var(--mu-ease-in-out) infinite;
+    }
+  }
+}

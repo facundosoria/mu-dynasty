@@ -1,0 +1,1647 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>MuControl</title>
+  <link rel="stylesheet" href="./styles.css?v=20260811-2">
+  <script type="module" src="./app.js?v=20260811-2" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#app-main">Skip to content</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Primary">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">M</div>
+        <div>
+          <p class="eyebrow">OpenMU Local Control</p>
+          <h1>MuControl</h1>
+        </div>
+      </div>
+
+      <div class="sidebar-stack">
+        <button class="palette-launcher" type="button" data-command="open-palette">
+          <span>Command palette</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+
+        <nav class="nav-list" aria-label="Sections">
+          <button type="button" class="nav-item is-active" data-nav="dashboard">Dashboard</button>
+          <button type="button" class="nav-item" data-nav="players">Players</button>
+          <button type="button" class="nav-item" data-nav="accounts">Accounts</button>
+          <button type="button" class="nav-item" data-nav="world">World Actions</button>
+          <button type="button" class="nav-item" data-nav="livemap">Live Map</button>
+          <button type="button" class="nav-item" data-nav="spots">Spot Editor</button>
+          <button type="button" class="nav-item" data-nav="items">Items</button>
+          <button type="button" class="nav-item" data-nav="item-editor">Item Editor</button>
+          <button type="button" class="nav-item" data-nav="item-packs">Item Packs</button>
+          <button type="button" class="nav-item" data-nav="monsters">Monsters</button>
+          <button type="button" class="nav-item" data-nav="events">Events</button>
+          <button type="button" class="nav-item" data-nav="servers">Servers</button>
+          <button type="button" class="nav-item" data-nav="plugins">Plugins</button>
+          <button type="button" class="nav-item" data-nav="logs">Logs</button>
+          <button type="button" class="nav-item" data-nav="audit">Audit</button>
+          <button type="button" class="nav-item" data-nav="legacy">Panel viejo</button>
+          <button type="button" class="nav-item" data-nav="settings">Settings</button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="badge-row">
+          <span class="status-badge" data-field="connection-badge">Offline</span>
+          <span class="status-badge is-muted" data-field="environment-badge">Local</span>
+        </div>
+        <p class="sidebar-note">Loopback UI authentication is automatic. Mutations still require a reason and preview.</p>
+      </div>
+    </aside>
+
+    <div class="mobile-bar" role="navigation" aria-label="Primary">
+      <button type="button" class="mobile-nav-item is-active" data-nav="dashboard">Dashboard</button>
+      <button type="button" class="mobile-nav-item" data-nav="players">Players</button>
+      <button type="button" class="mobile-nav-item" data-nav="accounts">Accounts</button>
+      <button type="button" class="mobile-nav-item" data-nav="world">Actions</button>
+      <button type="button" class="mobile-nav-item" data-nav="livemap">Live Map</button>
+      <button type="button" class="mobile-nav-item" data-nav="spots">Spots</button>
+      <button type="button" class="mobile-nav-item" data-nav="items">Items</button>
+      <button type="button" class="mobile-nav-item" data-nav="item-editor">Item Editor</button>
+      <button type="button" class="mobile-nav-item" data-nav="item-packs">Item Packs</button>
+      <button type="button" class="mobile-nav-item" data-nav="monsters">Monsters</button>
+      <button type="button" class="mobile-nav-item" data-nav="events">Events</button>
+      <button type="button" class="mobile-nav-item" data-nav="servers">Servers</button>
+      <button type="button" class="mobile-nav-item" data-nav="plugins">Plugins</button>
+      <button type="button" class="mobile-nav-item" data-nav="logs">Logs</button>
+      <button type="button" class="mobile-nav-item" data-nav="audit">Audit</button>
+      <button type="button" class="mobile-nav-item" data-nav="legacy">Panel viejo</button>
+      <button type="button" class="mobile-nav-item" data-nav="settings">Settings</button>
+    </div>
+
+    <div class="app-content">
+      <header class="topbar">
+        <div class="topbar-copy">
+          <p class="eyebrow">Local operator console</p>
+          <div class="topbar-title">
+            <h2 id="page-title">Dashboard</h2>
+            <span class="status-chip" data-field="api-status">API idle</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="ghost-button" type="button" data-command="refresh-all">Refresh</button>
+          <button class="accent-button" type="button" data-command="open-settings">Settings</button>
+        </div>
+      </header>
+
+      <main id="app-main" class="page-stack">
+        <section class="page is-active" data-page="dashboard" aria-labelledby="page-title">
+          <div class="hero-panel">
+            <div class="hero-status">
+              <span class="hero-dot" aria-hidden="true"></span>
+              <p title="This UI binds to the MuControl API directly. It does not invent local demo records, and every mutation is previewed before it is executed.">State at a glance — live, bound directly to the MuControl API. Every mutation is previewed before it runs.</p>
+            </div>
+            <div class="hero-actions">
+              <button class="accent-button" type="button" data-nav="events">Launch event</button>
+              <button class="accent-button" type="button" data-nav="servers">Manage servers</button>
+              <button class="ghost-button" type="button" data-command="goto-players">Open players</button>
+            </div>
+          </div>
+
+          <div class="stat-grid">
+            <article class="stat-card">
+              <p class="stat-label">Health</p>
+              <strong data-field="health-summary">Loading…</strong>
+              <span data-field="health-detail">Waiting for /api/v1/health</span>
+            </article>
+            <article class="stat-card">
+              <p class="stat-label">Online players</p>
+              <strong data-field="online-count">—</strong>
+              <span data-field="online-detail">From /api/v1/players/online</span>
+            </article>
+            <article class="stat-card">
+              <p class="stat-label">Servers</p>
+              <strong data-field="servers-summary">—</strong>
+              <span data-field="servers-detail">Started / total, live capacity</span>
+            </article>
+            <article class="stat-card">
+              <p class="stat-label">Pending actions</p>
+              <strong data-field="pending-actions">0</strong>
+              <span data-field="pending-detail">Queued in the browser only</span>
+            </article>
+            <article class="stat-card">
+              <p class="stat-label">Capabilities</p>
+              <strong data-field="capability-count">—</strong>
+              <span data-field="capability-detail">Loaded from /api/v1/meta/capabilities</span>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Online players</p>
+                  <h3>Live roster</h3>
+                </div>
+                <button class="text-button" type="button" data-command="goto-players">Open full view</button>
+              </div>
+              <div id="dashboard-players" class="stacked-list" aria-live="polite"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Recent audit</p>
+                  <h3>Mutation history</h3>
+                </div>
+                <button class="text-button" type="button" data-command="goto-audit">Open audit</button>
+              </div>
+              <div id="dashboard-audit" class="stacked-list" aria-live="polite"></div>
+            </section>
+
+            <section class="panel panel-wide">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Quick actions</p>
+                  <h3>Fast path controls</h3>
+                </div>
+              </div>
+              <div class="quick-actions">
+                <button type="button" class="quick-card" data-quick="summon" title="Choose a player and a monster definition.">
+                  <strong>Summon monster</strong>
+                </button>
+                <button type="button" class="quick-card" data-quick="drop-item" title="Preview the item payload before execution.">
+                  <strong>Drop item</strong>
+                </button>
+                <button type="button" class="quick-card" data-quick="broadcast" title="Send a global message without leaving the dashboard.">
+                  <strong>Broadcast</strong>
+                </button>
+                <button type="button" class="quick-card" data-quick="teleport" title="Confirmation required before the move is sent.">
+                  <strong>Teleport</strong>
+                </button>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="page" data-page="players" aria-labelledby="players-title">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Players</p>
+              <h3 id="players-title">Online character operations</h3>
+            </div>
+            <div class="section-actions">
+              <button class="ghost-button" type="button" data-command="refresh-players">Refresh roster</button>
+            </div>
+          </div>
+          <div class="three-pane">
+            <section class="panel pane-list">
+              <div class="panel-head">
+                <h4>Roster</h4>
+                <span class="muted" data-field="players-loaded">0 loaded</span>
+              </div>
+              <div id="players-list" class="stacked-list" aria-live="polite"></div>
+            </section>
+
+            <section class="panel pane-form">
+              <div class="panel-head">
+                <h4>Player detail</h4>
+                <span class="muted" data-field="selected-player-name">No player selected</span>
+              </div>
+              <div id="player-detail" class="detail-card"></div>
+            </section>
+
+            <section class="panel pane-preview">
+              <div class="panel-head">
+                <h4>Player actions</h4>
+                <span class="muted">Preview first</span>
+              </div>
+              <div class="action-rail">
+                <button type="button" class="rail-button" data-action-set="give-money">Give money</button>
+                <button type="button" class="rail-button" data-action-set="drop-item">Drop item</button>
+                <button type="button" class="rail-button" data-action-set="summon-monster">Summon monster</button>
+                <button type="button" class="rail-button" data-action-set="teleport">Teleport</button>
+                <button type="button" class="rail-button" data-action-set="disconnect">Disconnect</button>
+              </div>
+              <div class="inline-note">Use the World Actions page for the full form. Player selection here drives those previews.</div>
+            </section>
+          </div>
+        </section>
+
+        <section class="page" data-page="world" aria-labelledby="world-title">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">World actions</p>
+              <h3 id="world-title">Run one-off live commands</h3>
+            </div>
+            <div class="section-actions">
+              <button class="ghost-button" type="button" data-command="open-palette">Command palette</button>
+            </div>
+          </div>
+          <div class="three-pane world-three-pane">
+            <section class="panel pane-list">
+              <div class="panel-head">
+                <h4>Templates</h4>
+              </div>
+              <div class="template-list" role="listbox" aria-label="Action templates">
+                <button type="button" class="template-card is-active" data-template="broadcast" aria-pressed="true">
+                  <strong>Broadcast</strong>
+                  <span>Low risk</span>
+                </button>
+                <button type="button" class="template-card" data-template="give-money" aria-pressed="false">
+                  <strong>Give money</strong>
+                  <span>Medium risk</span>
+                </button>
+                <button type="button" class="template-card" data-template="drop-item" aria-pressed="false">
+                  <strong>Drop item near player</strong>
+                  <span>Medium risk</span>
+                </button>
+                <button type="button" class="template-card" data-template="summon-monster" aria-pressed="false">
+                  <strong>Summon monster</strong>
+                  <span>Medium risk</span>
+                </button>
+                <button type="button" class="template-card" data-template="teleport" aria-pressed="false">
+                  <strong>Teleport</strong>
+                  <span>High risk</span>
+                </button>
+                <button type="button" class="template-card" data-template="disconnect" aria-pressed="false">
+                  <strong>Disconnect</strong>
+                  <span>High risk</span>
+                </button>
+              </div>
+            </section>
+
+            <section class="panel pane-form">
+              <div class="panel-head">
+                <h4 data-field="action-title">Broadcast</h4>
+                <span class="risk-badge" data-field="risk-badge">Low</span>
+              </div>
+              <form id="world-form" class="form-stack">
+                <div class="form-row">
+                  <label data-world-fields="give-money drop-item summon-monster teleport disconnect">
+                    <span>Target character</span>
+                    <input name="targetCharacter" type="text" autocomplete="off" placeholder="Exact character name">
+                  </label>
+                  <label data-world-fields="*">
+                    <span>Reason</span>
+                    <input name="reason" type="text" autocomplete="off" placeholder="Test live operation">
+                  </label>
+                </div>
+
+                <div class="form-row form-row-compact">
+                  <label data-world-fields="broadcast">
+                    <span>Message</span>
+                    <input name="message" type="text" autocomplete="off" placeholder="Server restart in 5 minutes">
+                  </label>
+                </div>
+
+                <div class="form-row form-row-compact">
+                  <label data-world-fields="give-money">
+                    <span>Money amount</span>
+                    <input name="amount" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="20" autocomplete="off" placeholder="1000000">
+                  </label>
+                  <label data-world-fields="give-money">
+                    <span>Mode</span>
+                    <select name="mode">
+                      <option value="add">Add</option>
+                      <option value="set">Set</option>
+                    </select>
+                  </label>
+                  <div class="catalog-choice" data-world-fields="drop-item">
+                    <span>Selected item</span>
+                    <output data-field="world-item-name">No item selected</output>
+                    <button type="button" class="ghost-button compact-button" data-command="choose-item">Choose from catalog</button>
+                  </div>
+                  <label data-world-fields="drop-item">
+                    <span>Item level</span>
+                    <input name="level" type="number" min="0" max="255" step="1" value="0">
+                  </label>
+                </div>
+
+                <div class="form-row form-row-compact">
+                  <div class="catalog-choice" data-world-fields="summon-monster">
+                    <span>Selected monster</span>
+                    <output data-field="world-monster-name">No monster selected</output>
+                    <button type="button" class="ghost-button compact-button" data-command="choose-monster">Choose from catalog</button>
+                  </div>
+                  <label data-world-fields="drop-item summon-monster">
+                    <span>Count</span>
+                    <input name="count" type="number" min="1" step="1" value="1">
+                  </label>
+                </div>
+
+                <div class="form-row form-row-compact">
+                  <label data-world-fields="teleport">
+                    <span>Map number</span>
+                    <input name="mapNumber" type="number" min="0" step="1" placeholder="0">
+                  </label>
+                  <label data-world-fields="teleport">
+                    <span>X</span>
+                    <input name="x" type="number" step="1" placeholder="125">
+                  </label>
+                  <label data-world-fields="teleport">
+                    <span>Y</span>
+                    <input name="y" type="number" step="1" placeholder="95">
+                  </label>
+                </div>
+
+                <div class="form-row form-row-compact">
+                  <label data-world-fields="summon-monster">
+                    <span>Radius</span>
+                    <input name="radius" type="number" min="0" step="1" value="3">
+                  </label>
+                  <label class="checkbox-row" data-world-fields="summon-monster">
+                    <input name="activeAi" type="checkbox" checked>
+                    <span>Active AI</span>
+                  </label>
+                </div>
+
+                <div class="form-row form-row-compact">
+                  <label class="checkbox-row" data-world-fields="teleport disconnect">
+                    <input name="exactConfirm" type="checkbox" checked disabled>
+                    <span>Require exact confirmation for risky actions</span>
+                  </label>
+                </div>
+
+                <div class="form-actions">
+                  <button type="button" class="ghost-button" data-command="copy-preview">Copy preview</button>
+                  <button type="button" class="accent-button" data-command="execute-world">Execute</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="panel pane-preview">
+              <div class="panel-head">
+                <h4>Preview</h4>
+                <span class="muted">Exact request</span>
+              </div>
+              <div class="preview-block">
+                <div class="preview-meta">
+                  <span data-field="preview-method">POST</span>
+                  <span data-field="preview-path">/api/v1/actions/broadcast</span>
+                </div>
+                <pre id="request-preview" class="json-preview"></pre>
+              </div>
+              <div class="preview-block">
+                <div class="preview-meta">
+                  <span>Headers</span>
+                </div>
+                <pre id="header-preview" class="json-preview"></pre>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="page" data-page="items" aria-labelledby="items-title">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Items</p>
+              <h3 id="items-title">Catalog search and drop-item payloads</h3>
+            </div>
+          </div>
+          <div class="three-pane">
+            <section class="panel pane-list">
+              <div class="panel-head">
+                <h4>Search</h4>
+              </div>
+              <form id="items-search" class="form-stack">
+                <label>
+                  <span>Query</span>
+                  <input name="query" type="search" placeholder="Potion, jewel, group:number, or ID">
+                </label>
+                <label>
+                  <span>Limit</span>
+                  <input name="limit" type="number" min="1" max="50" value="20">
+                </label>
+                <button class="accent-button" type="submit">Search items</button>
+              </form>
+              <div id="items-results" class="stacked-list"></div>
+            </section>
+
+            <section class="panel pane-form">
+              <div class="panel-head">
+                <h4>Selected item</h4>
+                <span class="muted" data-field="selected-item-name">No item selected</span>
+              </div>
+              <div id="item-detail" class="detail-card"></div>
+              <div class="form-actions">
+                <button type="button" class="ghost-button" data-command="use-selected-item" disabled>Use in World Actions</button>
+              </div>
+            </section>
+
+            <section class="panel pane-preview">
+              <div class="panel-head">
+                <h4>Drop payload</h4>
+                <span class="muted">Uses selected item</span>
+              </div>
+              <form id="item-action-form" class="form-stack">
+                <label>
+                  <span>Target character</span>
+                  <input name="targetCharacter" type="text" autocomplete="off" placeholder="Exact character name">
+                </label>
+                <label>
+                  <span>Reason</span>
+                  <input name="reason" type="text" autocomplete="off" placeholder="User requested an item drop">
+                </label>
+                <div class="form-row form-row-compact">
+                  <label>
+                    <span>Count</span>
+                    <input name="count" type="number" min="1" max="255" step="1" value="1">
+                  </label>
+                  <label>
+                    <span>Item level</span>
+                    <input name="level" type="number" min="0" max="255" step="1" value="0">
+                  </label>
+                </div>
+                <div class="form-row form-row-compact">
+                  <label>
+                    <span>Durability (0 = automatic)</span>
+                    <input name="durability" type="number" min="0" max="255" step="1" value="0">
+                  </label>
+                  <label>
+                    <span>Drop radius</span>
+                    <input name="radius" type="number" min="0" max="10" step="1" value="1">
+                  </label>
+                </div>
+                <div class="form-actions">
+                  <button type="button" class="ghost-button" data-command="item-copy-preview">Copy preview</button>
+                  <button type="button" class="accent-button" data-command="execute-drop-item">Execute</button>
+                </div>
+              </form>
+              <div class="preview-block">
+                <div class="preview-meta">
+                  <span data-field="item-preview-path">/api/v1/actions/drop-item-near-player</span>
+                </div>
+                <pre id="item-request-preview" class="json-preview"></pre>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="page" data-page="item-editor" aria-labelledby="item-editor-title">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Item Editor</p>
+              <h3 id="item-editor-title">Add or remove items directly in a character's inventory or vault</h3>
+            </div>
+          </div>
+          <div class="three-pane">
+            <section class="panel pane-list">
+              <div class="panel-head">
+                <h4>Character</h4>
+              </div>
+              <form id="character-storage-form" class="form-stack">
+                <label>
+                  <span>Character name</span>
+                  <input name="characterName" type="text" autocomplete="off" placeholder="Exact character name" required>
+                </label>
+                <div class="form-row form-row-compact">
+                  <label class="checkbox-row">
+                    <input type="radio" name="storage" value="Inventory" checked>
+                    <span>Inventory</span>
+                  </label>
+                  <label class="checkbox-row">
+                    <input type="radio" name="storage" value="Vault">
+                    <span>Vault</span>
+                  </label>
+                </div>
+                <button class="accent-button" type="submit">Load storage</button>
+              </form>
+              <div class="badge-row">
+                <span class="status-badge is-muted" data-field="character-online-badge">Not loaded</span>
+                <span class="muted" data-field="character-storage-summary"></span>
+              </div>
+              <div id="character-storage-list" class="stacked-list stacked-list-scroll"></div>
+            </section>
+
+            <section class="panel pane-form">
+              <div class="panel-head">
+                <h4>Add item</h4>
+                <span class="muted" data-field="item-editor-selected-name">No item selected</span>
+              </div>
+              <form id="item-editor-search" class="form-stack">
+                <label>
+                  <span>Query</span>
+                  <input name="query" type="search" placeholder="Wing, potion, group:number, or ID">
+                </label>
+                <button class="ghost-button" type="submit">Search items</button>
+              </form>
+              <div id="item-editor-results" class="stacked-list stacked-list-scroll"></div>
+              <div id="item-editor-options" class="form-stack"></div>
+            </section>
+
+            <section class="panel pane-preview">
+              <div class="panel-head">
+                <h4>Add-item payload</h4>
+                <span class="muted">Uses selected item + options</span>
+              </div>
+              <form id="item-editor-action-form" class="form-stack">
+                <span>Add to</span>
+                <div class="form-row form-row-compact">
+                  <label class="checkbox-row">
+                    <input type="radio" name="targetStorage" value="Inventory" checked>
+                    <span>Inventory</span>
+                  </label>
+                  <label class="checkbox-row">
+                    <input type="radio" name="targetStorage" value="Vault">
+                    <span>Vault</span>
+                  </label>
+                  <label class="checkbox-row">
+                    <input type="radio" name="targetStorage" value="Auto">
+                    <span>Auto (Inventory &rarr; Vault)</span>
+                  </label>
+                </div>
+                <label>
+                  <span>Reason</span>
+                  <input name="reason" type="text" autocomplete="off" placeholder="User requested an item">
+                </label>
+              </form>
+              <div class="form-actions">
+                <button type="button" class="ghost-button" data-command="item-editor-dry-run">Preview (dry run)</button>
+                <button type="button" class="accent-button" data-command="item-editor-add">Add to storage</button>
+              </div>
+              <div class="preview-block">
+                <div class="preview-meta">
+                  <span>/api/v1/actions/add-character-item</span>
+                </div>
+                <pre id="item-editor-preview" class="json-preview"></pre>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="page" data-page="item-packs" aria-labelledby="item-packs-title">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Item Packs</p>
+              <h3 id="item-packs-title">Save item bundles and apply them to a character in one action</h3>
+            </div>
+          </div>
+          <div class="three-pane">
+            <section class="panel pane-list">
+              <div class="panel-head">
+                <h4>Saved packs</h4>
+                <button type="button" class="ghost-button compact-button" data-command="refresh-item-packs">Refresh</button>
+              </div>
+              <div id="item-packs-list" class="stacked-list stacked-list-scroll"></div>
+            </section>
+
+            <section class="panel pane-form">
+              <div class="panel-head">
+                <h4>Selected pack</h4>
+                <span class="muted" data-field="item-pack-selected-name">No pack selected</span>
+              </div>
+              <div id="item-pack-detail" class="detail-card"></div>
+              <form id="item-pack-apply-form" class="form-stack">
+                <label>
+                  <span>Target character</span>
+                  <input name="targetCharacter" type="text" autocomplete="off" placeholder="Exact character name">
+                </label>
+                <div class="form-row form-row-compact">
+                  <label class="checkbox-row">
+                    <input type="radio" name="storage" value="Inventory" checked>
+                    <span>Inventory</span>
+                  </label>
+                  <label class="checkbox-row">
+                    <input type="radio" name="storage" value="Vault">
+                    <span>Vault</span>
+                  </label>
+                  <label class="checkbox-row">
+                    <input type="radio" name="storage" value="Auto">
+                    <span>Auto (Inventory &rarr; Vault)</span>
+                  </label>
+                </div>
+                <label>
+                  <span>Reason</span>
+                  <input name="reason" type="text" autocomplete="off" placeholder="User requested a pack of items">
+                </label>
+                <div class="form-actions">
+                  <button type="button" class="ghost-button" data-command="item-pack-dry-run">Preview (dry run)</button>
+                  <button type="button" class="accent-button" data-command="item-pack-apply">Apply to character</button>
+                  <button type="button" class="ghost-button is-danger" data-command="item-pack-delete">Delete pack</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="panel pane-preview">
+              <div class="panel-head">
+                <h4>Draft pack</h4>
+                <span class="muted">Built from the Item Editor selection</span>
+              </div>
+              <p class="muted">Select an item and configure its options on the Item Editor tab, then add it here.</p>
+              <div class="form-actions">
+                <button type="button" class="ghost-button" data-command="item-pack-add-draft-entry">Add Item Editor selection to draft</button>
+              </div>
+              <div id="item-pack-draft-list" class="stacked-list stacked-list-scroll"></div>
+              <form id="item-pack-save-form" class="form-stack">
+                <label>
+                  <span>Pack name</span>
+                  <input name="name" type="text" autocomplete="off" placeholder="e.g. Wachito wing loadout" required>
+                </label>
+                <button class="accent-button" type="submit">Save pack</button>
+              </form>
+            </section>
+          </div>
+        </section>
+
+        <section class="page" data-page="monsters" aria-labelledby="monsters-title">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Monsters</p>
+              <h3 id="monsters-title">Catalog search and summon payloads</h3>
+            </div>
+          </div>
+          <div class="three-pane">
+            <section class="panel pane-list">
+              <div class="panel-head">
+                <h4>Search</h4>
+              </div>
+              <form id="monsters-search" class="form-stack">
+                <label>
+                  <span>Query</span>
+                  <input name="query" type="search" placeholder="Monster name, number, or ID">
+                </label>
+                <label>
+                  <span>Limit</span>
+                  <input name="limit" type="number" min="1" max="50" value="20">
+                </label>
+                <button class="accent-button" type="submit">Search monsters</button>
+              </form>
+              <div id="monsters-results" class="stacked-list"></div>
+            </section>
+
+            <section class="panel pane-form">
+              <div class="panel-head">
+                <h4>Selected monster</h4>
+                <span class="muted" data-field="selected-monster-name">No monster selected</span>
+              </div>
+              <div id="monster-detail" class="detail-card"></div>
+              <div class="form-actions">
+                <button type="button" class="ghost-button" data-command="use-selected-monster" disabled>Use in World Actions</button>
+              </div>
+            </section>
+
+            <section class="panel pane-preview">
+              <div class="panel-head">
+                <h4>Summon payload</h4>
+                <span class="muted">Temporary by default</span>
+              </div>
+              <form id="monster-action-form" class="form-stack">
+                <label>
+                  <span>Target character</span>
+                  <input name="targetCharacter" type="text" autocomplete="off" placeholder="Exact character name">
+                </label>
+                <label>
+                  <span>Reason</span>
+                  <input name="reason" type="text" autocomplete="off" value="MuControl UI: Summon monster" placeholder="Local testing">
+                </label>
+                <div class="form-row form-row-compact">
+                  <label>
+                    <span>Count</span>
+                    <input name="count" type="number" min="1" step="1" value="1">
+                  </label>
+                  <label>
+                    <span>Radius</span>
+                    <input name="radius" type="number" min="0" step="1" value="3">
+                  </label>
+                </div>
+                <div class="form-row form-row-compact">
+                  <label class="checkbox-row">
+                    <input name="activeAi" type="checkbox" checked>
+                    <span>Active AI</span>
+                  </label>
+                </div>
+                <div class="form-actions">
+                  <button type="button" class="ghost-button" data-command="monster-copy-preview">Copy preview</button>
+                  <button type="button" class="accent-button" data-command="execute-summon-monster">Execute</button>
+                </div>
+              </form>
+              <div class="preview-block">
+                <div class="preview-meta">
+                  <span data-field="monster-preview-path">/api/v1/actions/summon-monster</span>
+                </div>
+                <pre id="monster-request-preview" class="json-preview"></pre>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="page" data-page="livemap" aria-labelledby="livemap-title">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Live Map</p>
+              <h3 id="livemap-title" title="Players, mobs and NPCs on a game map, in real time">Live map</h3>
+            </div>
+            <div class="section-actions">
+              <button class="ghost-button" type="button" data-command="refresh-map">Refresh now</button>
+            </div>
+          </div>
+
+          <form id="map-controls" class="panel map-controls">
+            <div class="form-row form-row-compact">
+              <label>
+                <span>Server</span>
+                <select name="serverId" data-field="map-server-options"></select>
+              </label>
+              <label>
+                <span>Map</span>
+                <select name="mapNumber" data-field="map-map-options"></select>
+              </label>
+              <label>
+                <span>Refresh</span>
+                <select name="refreshMs">
+                  <option value="500">0.5 s</option>
+                  <option value="1000" selected>1 s</option>
+                  <option value="2000">2 s</option>
+                  <option value="0">Paused</option>
+                </select>
+              </label>
+            </div>
+            <div class="toggle-row">
+              <label class="checkbox-row"><input name="players" type="checkbox" checked><span>Players</span></label>
+              <label class="checkbox-row"><input name="mobs" type="checkbox" checked><span>Mobs</span></label>
+              <label class="checkbox-row"><input name="invasionMobs" type="checkbox" checked><span>Invasion mobs</span></label>
+              <label class="checkbox-row"><input name="npcs" type="checkbox" checked><span>NPCs</span></label>
+              <label class="checkbox-row"><input name="names" type="checkbox"><span>Names</span></label>
+            </div>
+            <div class="form-row form-row-compact">
+              <label>
+                <span>Highlight character</span>
+                <input name="highlight" type="search" autocomplete="off" placeholder="Character name">
+              </label>
+              <label class="checkbox-row">
+                <input name="teleportMode" type="checkbox">
+                <span>Teleport mode — clicks always target the tile, never a mob</span>
+              </label>
+            </div>
+          </form>
+
+          <div class="map-shell">
+            <section class="panel map-panel">
+              <div class="panel-head">
+                <h4 data-field="map-title">No map selected</h4>
+                <span class="muted" data-field="map-counts">Players 0 · Mobs 0 · Invasion 0</span>
+              </div>
+              <div class="map-canvas-wrap">
+                <canvas id="livemap-canvas" width="768" height="768" role="img" aria-label="Live game map"></canvas>
+              </div>
+              <p class="muted map-hint" data-field="map-hover">Click a player to select them, then click a tile to teleport them there.</p>
+            </section>
+
+            <div class="map-rail">
+              <section class="panel">
+                <div class="panel-head">
+                  <h4>Selected object</h4>
+                </div>
+                <div id="map-object-detail" class="detail-card"></div>
+                <div class="form-actions">
+                  <button type="button" class="ghost-button" data-command="map-teleport-selected" disabled>Open teleport form…</button>
+                </div>
+              </section>
+
+              <section class="panel">
+                <div class="panel-head">
+                  <h4>Players on this map</h4>
+                  <span class="muted" data-field="map-player-count">0</span>
+                </div>
+                <div id="map-players-list" class="stacked-list" aria-live="polite"></div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" data-page="spots" aria-labelledby="spots-title">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Spot Editor</p>
+              <h3 id="spots-title" title="Place persistent monster spots by clicking the map, or drag an existing spot to move it.">Place or move spots</h3>
+            </div>
+            <div class="section-actions">
+              <button class="ghost-button" type="button" data-command="refresh-spots">Refresh spots</button>
+            </div>
+          </div>
+
+          <form id="spot-controls" class="panel map-controls">
+            <div class="form-row form-row-compact">
+              <label>
+                <span>Server</span>
+                <select name="serverId" data-field="spot-server-options"></select>
+              </label>
+              <label>
+                <span>Map</span>
+                <select name="mapNumber" data-field="spot-map-options"></select>
+              </label>
+              <label>
+                <span>Refresh</span>
+                <select name="refreshMs">
+                  <option value="500">0.5 s</option>
+                  <option value="1000">1 s</option>
+                  <option value="2000" selected>2 s</option>
+                  <option value="0">Paused</option>
+                </select>
+              </label>
+            </div>
+            <div class="toggle-row">
+              <label class="checkbox-row"><input name="players" type="checkbox" checked><span>Players</span></label>
+              <label class="checkbox-row"><input name="mobs" type="checkbox" checked><span>Mobs</span></label>
+              <label class="checkbox-row"><input name="invasionMobs" type="checkbox" checked><span>Invasion mobs</span></label>
+              <label class="checkbox-row"><input name="npcs" type="checkbox"><span>NPCs</span></label>
+              <label class="checkbox-row"><input name="names" type="checkbox"><span>Names</span></label>
+            </div>
+            <div class="toggle-row">
+              <label class="checkbox-row"><input name="spotNormal" type="checkbox" checked><span class="spot-swatch is-normal"></span><span>Normal spots (5)</span></label>
+              <label class="checkbox-row"><input name="spotHot" type="checkbox" checked><span class="spot-swatch is-hot"></span><span>Hot spots (7)</span></label>
+              <label class="checkbox-row"><input name="spotOther" type="checkbox" checked><span class="spot-swatch is-other"></span><span>Original areas</span></label>
+            </div>
+          </form>
+
+          <div class="map-shell">
+            <section class="panel map-panel">
+              <div class="panel-head">
+                <h4 data-field="spot-map-title">No map selected</h4>
+                <span class="muted" data-field="spot-map-counts">Players 0 · Mobs 0 · Invasion 0</span>
+              </div>
+              <div class="map-canvas-wrap">
+                <canvas id="spots-canvas" width="768" height="768" role="img" aria-label="Spot editor map"></canvas>
+              </div>
+              <p class="muted map-hint" data-field="spot-hover">Pick a monster, then click the map to place it — or drag an existing spot to move it.</p>
+            </section>
+
+            <div class="map-rail">
+              <section class="panel">
+                <div class="panel-head">
+                  <h4>Monster</h4>
+                  <span class="muted" data-field="spot-monster-name">No monster selected</span>
+                </div>
+                <form id="spot-monster-search" class="form-stack">
+                  <label>
+                    <span>Search</span>
+                    <input name="query" type="search" autocomplete="off" placeholder="Name or number, e.g. Ice Queen or 25">
+                  </label>
+                  <button class="ghost-button" type="submit">Search monsters</button>
+                </form>
+                <div id="spot-monster-list" class="stacked-list stacked-list-scroll" aria-live="polite"></div>
+                <div id="spot-monster-detail" class="detail-card"></div>
+              </section>
+
+              <details class="panel">
+                <summary class="panel-head">
+                  <h4>Existing spots</h4>
+                  <span class="muted" data-field="spot-existing-count">0</span>
+                </summary>
+                <div id="spot-existing-list" class="stacked-list stacked-list-scroll" aria-live="polite"></div>
+              </details>
+            </div>
+
+            <div class="map-side">
+              <section class="panel spot-create-panel">
+                <div class="panel-head">
+                  <h4>New spot</h4>
+                  <span class="risk-badge is-medium">Persistent</span>
+                </div>
+                <button type="button" class="ghost-button" data-command="arm-spot-placement" data-field="spot-placement-toggle" disabled>Place on map</button>
+                <form id="spot-create-form" class="form-stack">
+                  <div class="radio-row">
+                    <label class="checkbox-row">
+                      <input name="spotType" type="radio" value="normal" checked>
+                      <span>Normal spot · 5 mobs</span>
+                    </label>
+                    <label class="checkbox-row">
+                      <input name="spotType" type="radio" value="hot">
+                      <span>Hot spot · 7 mobs</span>
+                    </label>
+                  </div>
+                  <div class="form-row form-row-compact form-row-quad">
+                    <label>
+                      <span>Quantity</span>
+                      <input name="quantity" type="number" min="1" max="50" step="1" value="5">
+                    </label>
+                    <label>
+                      <span>Radius</span>
+                      <input name="radius" type="number" min="0" max="64" step="1" value="5">
+                    </label>
+                    <label>
+                      <span>Center X</span>
+                      <input name="centerX" type="number" min="0" max="255" step="1">
+                    </label>
+                    <label>
+                      <span>Center Y</span>
+                      <input name="centerY" type="number" min="0" max="255" step="1">
+                    </label>
+                  </div>
+                  <label>
+                    <span>Direction</span>
+                    <select name="direction">
+                      <option value="Undefined" selected>Random</option>
+                      <option value="South">South</option>
+                      <option value="SouthWest">South west</option>
+                      <option value="West">West</option>
+                      <option value="NorthWest">North west</option>
+                      <option value="North">North</option>
+                      <option value="NorthEast">North east</option>
+                      <option value="East">East</option>
+                      <option value="SouthEast">South east</option>
+                    </select>
+                  </label>
+                  <div class="form-actions">
+                    <button type="button" class="ghost-button" data-command="spot-dry-run">Preview</button>
+                    <button type="button" class="accent-button" data-command="spot-create" disabled>Create spot</button>
+                  </div>
+                </form>
+                <details class="preview-block">
+                  <summary class="panel-head">
+                    <h4>Request preview</h4>
+                    <span class="muted" data-field="spot-preview-path">/api/v1/maps/spawn-areas</span>
+                  </summary>
+                  <pre id="spot-request-preview" class="json-preview"></pre>
+                </details>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" data-page="audit" aria-labelledby="audit-title">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Audit</p>
+              <h3 id="audit-title">Mutation history and result inspection</h3>
+            </div>
+            <div class="section-actions">
+              <button class="ghost-button" type="button" data-command="refresh-audit">Refresh audit</button>
+            </div>
+          </div>
+          <section class="panel">
+            <div class="panel-head">
+              <h4>Events</h4>
+              <span class="muted" data-field="audit-count">0</span>
+            </div>
+            <div id="audit-list" class="audit-list" aria-live="polite"></div>
+          </section>
+        </section>
+
+        <section class="page" data-page="accounts" aria-labelledby="accounts-title">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Accounts</p>
+              <h3 id="accounts-title">Search, create, and password flows</h3>
+            </div>
+          </div>
+          <div class="three-pane">
+            <section class="panel pane-list">
+              <div class="panel-head">
+                <h4>Search</h4>
+                <span class="muted" data-field="accounts-capability">Capability unavailable</span>
+              </div>
+              <form id="accounts-search-form" class="form-stack">
+                <label>
+                  <span>Query</span>
+                  <input name="query" type="search" placeholder="Login or account name">
+                </label>
+                <label>
+                  <span>Offset</span>
+                  <input name="offset" type="number" min="0" max="1000000" value="0">
+                </label>
+                <label>
+                  <span>Limit</span>
+                  <input name="limit" type="number" min="1" max="100" value="20">
+                </label>
+                <div class="form-actions">
+                  <button class="accent-button" type="submit">Search accounts</button>
+                  <button class="ghost-button" type="button" data-command="refresh-accounts">Refresh</button>
+                </div>
+              </form>
+              <div id="accounts-list" class="stacked-list" aria-live="polite"></div>
+            </section>
+
+            <section class="panel pane-form">
+              <div class="panel-head">
+                <h4>Create account</h4>
+              </div>
+              <form id="account-create-form" class="form-stack">
+                <label>
+                  <span>Account name</span>
+                  <input name="loginName" type="text" autocomplete="off" maxlength="10" placeholder="NewTest" required>
+                </label>
+                <label>
+                  <span>Password</span>
+                  <input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="20" placeholder="8-20 characters" required>
+                </label>
+                <label>
+                  <span>Email</span>
+                  <input name="email" type="email" autocomplete="off" placeholder="optional@example.com">
+                </label>
+                <label>
+                  <span>Security code</span>
+                  <input name="securityCode" type="password" autocomplete="off" maxlength="10" placeholder="Optional">
+                </label>
+                <label>
+                  <span>Reason</span>
+                  <input name="reason" type="text" autocomplete="off" placeholder="Create account for testing" required>
+                </label>
+                <div class="form-actions">
+                  <button type="button" class="accent-button" data-command="create-account">Create account</button>
+                  <button type="button" class="ghost-button" data-command="preview-create-account">Preview</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="panel pane-preview">
+              <div class="panel-head">
+                <h4>Selected account</h4>
+              </div>
+              <div id="account-detail" class="detail-card"></div>
+              <form id="account-update-form" class="form-stack stacked-below">
+                <label>
+                  <span>Login name</span>
+                  <input name="loginName" type="text" autocomplete="off" maxlength="10" placeholder="Selected account">
+                </label>
+                <label>
+                  <span>Update</span>
+                  <select name="operation">
+                    <option value="password">Reset password</option>
+                    <option value="state">Change account state</option>
+                  </select>
+                </label>
+                <label>
+                  <span>New password</span>
+                  <input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="20" placeholder="Required for password reset">
+                </label>
+                <label class="checkbox-row">
+                  <input name="locked" type="checkbox">
+                  <span>Banned (clear to restore Normal)</span>
+                </label>
+                <label>
+                  <span>Reason</span>
+                  <input name="reason" type="text" autocomplete="off" placeholder="Account maintenance" required>
+                </label>
+                <div class="form-actions">
+                  <button type="button" class="accent-button" data-command="update-account">Apply update</button>
+                  <button type="button" class="ghost-button" data-command="preview-update-account">Preview</button>
+                </div>
+              </form>
+              <pre id="account-preview" class="json-preview stacked-below"></pre>
+            </section>
+          </div>
+        </section>
+
+        <section class="page" data-page="legacy" aria-labelledby="legacy-title">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Panel viejo</p>
+              <h3 id="legacy-title">Everything the OpenMU admin panel still owns</h3>
+            </div>
+            <div class="section-actions">
+              <button class="ghost-button" type="button" data-command="legacy-reload">Reload</button>
+              <a id="legacy-open-tab" class="ghost-button" href="#" target="_blank" rel="noreferrer">Open in a new tab</a>
+            </div>
+          </div>
+          <div class="legacy-layout">
+            <section class="panel pane-list">
+              <div class="panel-head">
+                <h4>Features</h4>
+                <span class="status-badge is-muted" data-field="legacy-base-badge">Not set</span>
+              </div>
+              <form id="legacy-base-form" class="form-stack">
+                <label>
+                  <span>Admin panel base URL</span>
+                  <input id="legacy-base" name="base" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="http://127.0.0.1:8081">
+                </label>
+                <div class="form-actions">
+                  <button type="submit" class="accent-button">Use this URL</button>
+                  <button type="button" class="ghost-button" data-command="legacy-reset-base">Reset</button>
+                </div>
+              </form>
+              <p class="inline-note">Use the same host you opened MuControl with, only the port changes. A different host breaks the admin panel's session inside the frame.</p>
+              <div id="legacy-links" class="stacked-list legacy-links" aria-live="polite"></div>
+            </section>
+            <section class="panel pane-frame">
+              <div class="panel-head">
+                <h4 data-field="legacy-current">Home</h4>
+                <span class="status-badge is-muted" data-field="legacy-current-path">/</span>
+              </div>
+              <iframe id="legacy-frame" class="legacy-frame" title="OpenMU admin panel" src="about:blank" referrerpolicy="no-referrer"></iframe>
+              <p class="inline-note">The frame runs the real admin panel, so its own menu works too. Nothing here goes through MuControl's audit journal — mutations made in the old panel are not recorded.</p>
+            </section>
+          </div>
+        </section>
+
+        <section class="page" data-page="settings" aria-labelledby="settings-title">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Settings</p>
+              <h3 id="settings-title">Local operator setup</h3>
+            </div>
+          </div>
+          <div class="settings-grid">
+            <section class="panel">
+              <div class="panel-head">
+                <h4>Connection</h4>
+              </div>
+              <div class="form-stack">
+                <label>
+                  <span>API base</span>
+                  <input id="settings-api-base" type="text" inputmode="url" autocomplete="off" placeholder="/ or http://localhost:8082">
+                </label>
+                <label>
+                  <span>Bearer token (optional on loopback)</span>
+                  <input id="settings-token" type="password" autocomplete="off" placeholder="For CLI or custom loopback API base">
+                </label>
+                <label>
+                  <span>Default reason</span>
+                  <input id="operator-reason" type="text" autocomplete="off" spellcheck="false" placeholder="Why is this action happening?">
+                </label>
+                <div class="form-actions">
+                  <button type="button" class="accent-button" data-command="save-settings">Save</button>
+                  <button type="button" class="ghost-button" data-command="clear-token">Clear token</button>
+                </div>
+                <p class="inline-note">The token is kept only for this browser session. Mutations will fail without it if the backend enforces auth.</p>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <h4>Legacy</h4>
+              </div>
+              <div class="stacked-copy">
+                <p class="inline-note">The existing OpenMU admin panel remains available as a fallback, and still owns the configuration grids, merchants, setup, configuration updates and admin users.</p>
+                <button type="button" class="accent-button" data-nav="legacy">Open "Panel viejo"</button>
+                <a class="accent-link" id="legacy-settings-link" href="#" target="_blank" rel="noreferrer">Open it in a new tab instead</a>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <h4>API assumptions</h4>
+              </div>
+              <ul class="assumption-list">
+                <li>List endpoints may return an array or a paged object with `items`, `data`, or `results`.</li>
+                <li>Catalog search results are rendered generically from common fields like `name`, `displayName`, and `id`.</li>
+                <li>Mutations send `Authorization`, `Idempotency-Key`, and `X-MuControl-Reason` headers.</li>
+                <li>High-risk actions require a second confirmation and exact target-name entry.</li>
+              </ul>
+            </section>
+          </div>
+        </section>
+
+        <section class="page" data-page="servers" aria-labelledby="servers-title">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Servers</p>
+              <h3 id="servers-title">Lifecycle, live player capacity, and status</h3>
+            </div>
+            <div class="section-actions">
+              <button class="ghost-button" type="button" data-command="refresh-servers">Refresh</button>
+            </div>
+          </div>
+          <div class="three-pane">
+            <section class="panel pane-list">
+              <div class="panel-head">
+                <h4>Game servers</h4>
+                <span class="muted" data-field="servers-capability">Available</span>
+              </div>
+              <div id="servers-list" class="stacked-list servers-list" aria-live="polite"></div>
+            </section>
+            <section class="panel pane-form">
+              <div class="panel-head">
+                <h4>Lifecycle &amp; capacity</h4>
+                <span class="muted" data-field="selected-server-name">No server selected</span>
+              </div>
+              <form id="server-action-form" class="form-stack">
+                <label>
+                  <span>Server id</span>
+                  <input name="serverId" type="number" min="0" step="1" placeholder="0">
+                </label>
+                <label>
+                  <span>Reason</span>
+                  <input name="reason" type="text" autocomplete="off" placeholder="Planned maintenance">
+                </label>
+                <label>
+                  <span>Typed confirmation</span>
+                  <input name="confirmation" type="text" autocomplete="off" placeholder="Type server description exactly">
+                </label>
+                <label class="checkbox-row">
+                  <input name="dryRun" type="checkbox" checked>
+                  <span>Start with dry run</span>
+                </label>
+                <div class="form-actions">
+                  <button class="ghost-button" type="button" data-command="server-start">Start</button>
+                  <button class="ghost-button" type="button" data-command="server-stop">Stop</button>
+                  <button class="accent-button" type="button" data-command="server-restart">Restart</button>
+                </div>
+                <hr class="form-divider">
+                <label>
+                  <span>Live player capacity</span>
+                  <input name="maximumPlayers" type="number" min="1" max="32767" step="1" placeholder="e.g. 1000">
+                </label>
+                <p class="inline-note">Applies immediately to new connections. Not persisted - resets to the configured value on the next server restart.</p>
+                <div class="form-actions">
+                  <button class="accent-button" type="button" data-command="server-capacity">Set capacity</button>
+                </div>
+              </form>
+            </section>
+            <section class="panel pane-preview">
+              <div class="panel-head">
+                <h4>Server detail</h4>
+              </div>
+              <div id="server-detail" class="detail-card"></div>
+              <pre id="server-preview" class="json-preview stacked-below"></pre>
+            </section>
+          </div>
+        </section>
+
+        <section class="page" data-page="events" aria-labelledby="events-title">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Events</p>
+              <h3 id="events-title">Force-start mini games and invasions</h3>
+            </div>
+            <div class="section-actions">
+              <button class="ghost-button" type="button" data-command="refresh-events">Refresh</button>
+            </div>
+          </div>
+          <div class="three-pane">
+            <section class="panel pane-list">
+              <div class="panel-head">
+                <h4>Launchable events</h4>
+                <span class="muted" data-field="events-capability">Available</span>
+              </div>
+              <div id="events-list" class="stacked-list" aria-live="polite"></div>
+            </section>
+            <section class="panel pane-form">
+              <div class="panel-head">
+                <h4>Launch</h4>
+                <span class="muted" data-field="selected-event-name">No event selected</span>
+              </div>
+              <form id="event-action-form" class="form-stack">
+                <div class="form-actions">
+                  <button class="ghost-button" type="button" data-command="event-toggle-enabled">Enable / disable</button>
+                </div>
+                <p class="inline-note" data-field="event-enabled-state">Select an event to see whether it is enabled.</p>
+                <hr class="form-divider">
+                <label>
+                  <span>Target server</span>
+                  <select name="serverId">
+                    <option value="">All active servers</option>
+                  </select>
+                </label>
+                <label>
+                  <span>Reason</span>
+                  <input name="reason" type="text" autocomplete="off" placeholder="Manual event for the weekend crowd">
+                </label>
+                <label class="checkbox-row">
+                  <input name="dryRun" type="checkbox" checked>
+                  <span>Start with dry run</span>
+                </label>
+                <p class="inline-note">The event starts on its own next tick (usually within a few seconds), with the same announcement players see when it starts on schedule.</p>
+                <div class="form-actions">
+                  <button class="accent-button" type="button" data-command="event-launch">Launch event now</button>
+                </div>
+              </form>
+            </section>
+            <section class="panel pane-preview">
+              <div class="panel-head">
+                <h4>Event detail</h4>
+              </div>
+              <div id="event-detail" class="detail-card"></div>
+              <pre id="event-preview" class="json-preview stacked-below"></pre>
+            </section>
+          </div>
+
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Schedule</p>
+              <h3>When the selected event runs</h3>
+            </div>
+            <div class="section-actions">
+              <span class="status-badge is-muted" data-field="event-utc-hint">UTC —</span>
+            </div>
+          </div>
+          <section class="panel" id="event-schedule-panel">
+            <div class="panel-head">
+              <h4 data-field="event-schedule-name">No event selected</h4>
+              <span class="muted" data-field="event-schedule-summary"></span>
+            </div>
+            <form id="event-schedule-form" class="form-stack">
+              <div class="form-row">
+                <label>
+                  <span>Schedule mode</span>
+                  <select name="scheduleMode">
+                    <option value="interval">Every N hours</option>
+                    <option value="list">Exact times</option>
+                  </select>
+                </label>
+                <label data-schedule-mode="interval">
+                  <span>Interval (hours)</span>
+                  <input name="intervalHours" type="number" min="0.25" max="24" step="0.25" placeholder="6">
+                </label>
+                <label data-schedule-mode="interval">
+                  <span>First start (UTC)</span>
+                  <input name="startTime" type="time" step="60">
+                </label>
+              </div>
+              <label data-schedule-mode="list">
+                <span>Exact times, UTC — comma separated (e.g. 14:00, 18:00, 22:00)</span>
+                <input name="times" type="text" autocomplete="off" placeholder="14:00, 18:00, 22:00">
+              </label>
+              <fieldset class="day-picker">
+                <legend>Days of the week — none checked means every day</legend>
+                <label class="checkbox-row"><input type="checkbox" name="day" value="Monday"><span>Lun</span></label>
+                <label class="checkbox-row"><input type="checkbox" name="day" value="Tuesday"><span>Mar</span></label>
+                <label class="checkbox-row"><input type="checkbox" name="day" value="Wednesday"><span>Mié</span></label>
+                <label class="checkbox-row"><input type="checkbox" name="day" value="Thursday"><span>Jue</span></label>
+                <label class="checkbox-row"><input type="checkbox" name="day" value="Friday"><span>Vie</span></label>
+                <label class="checkbox-row"><input type="checkbox" name="day" value="Saturday"><span>Sáb</span></label>
+                <label class="checkbox-row"><input type="checkbox" name="day" value="Sunday"><span>Dom</span></label>
+              </fieldset>
+              <div class="form-row">
+                <label>
+                  <span>Duration (minutes)</span>
+                  <input name="durationMinutes" type="number" min="1" max="1440" step="1" placeholder="30">
+                </label>
+                <label data-field="event-multiplier-field">
+                  <span>Multiplier</span>
+                  <input name="multiplier" type="number" min="1" max="21" step="0.1" placeholder="1.5">
+                </label>
+              </div>
+              <label>
+                <span>Start message (optional)</span>
+                <input name="startMessage" type="text" autocomplete="off" placeholder="Leave empty to keep the current one">
+              </label>
+              <label>
+                <span>End message (optional)</span>
+                <input name="endMessage" type="text" autocomplete="off" placeholder="Leave empty to keep the current one">
+              </label>
+              <label>
+                <span>Reason</span>
+                <input name="reason" type="text" autocomplete="off" placeholder="Ajuste de horario">
+              </label>
+              <p class="inline-note">Times are UTC, matching how the server evaluates schedules. Check the hint above for the current UTC time next to yours.</p>
+              <div class="form-actions">
+                <button class="ghost-button" type="button" data-command="event-schedule-preview">Preview</button>
+                <button class="accent-button" type="button" data-command="event-schedule-save">Save schedule</button>
+              </div>
+              <pre id="event-schedule-preview" class="json-preview"></pre>
+            </form>
+          </section>
+
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Rate boosts</p>
+              <h3>Custom experience &amp; drop rate events</h3>
+            </div>
+          </div>
+          <div class="rate-boost-grid">
+            <section class="panel">
+              <div class="panel-head">
+                <h4>Experience boost</h4>
+              </div>
+              <form id="experience-boost-form" class="form-stack">
+                <div class="form-row">
+                  <label>
+                    <span>Percent increase</span>
+                    <input name="percentIncrease" type="number" min="1" max="2000" step="1" placeholder="100" value="100">
+                  </label>
+                  <label>
+                    <span>Duration (hours)</span>
+                    <input name="durationHours" type="number" min="0.05" max="168" step="0.5" placeholder="2" value="2">
+                  </label>
+                </div>
+                <label>
+                  <span>Event name (optional)</span>
+                  <input name="eventName" type="text" autocomplete="off" placeholder="Evento aumento de exp 100% por 2 HS porque Wachito esta feliz">
+                </label>
+                <div class="form-row">
+                  <label>
+                    <span>Server id (blank = all)</span>
+                    <input name="serverId" type="number" min="0" step="1" placeholder="blank = all">
+                  </label>
+                  <label>
+                    <span>Reason</span>
+                    <input name="reason" type="text" autocomplete="off" placeholder="Evento de exp">
+                  </label>
+                </div>
+                <label class="checkbox-row">
+                  <input name="dryRun" type="checkbox" checked>
+                  <span>Start with dry run</span>
+                </label>
+                <p class="inline-note">Without an event name, players see an auto-generated message with the percentage and duration. Requires the "Experience Boost Event" plugin enabled on the target server(s).</p>
+                <div class="form-actions">
+                  <button class="accent-button" type="button" data-command="launch-experience-boost">Launch experience boost</button>
+                </div>
+                <pre id="experience-boost-preview" class="json-preview"></pre>
+              </form>
+            </section>
+            <section class="panel">
+              <div class="panel-head">
+                <h4>Drop rate boost</h4>
+              </div>
+              <form id="drop-boost-form" class="form-stack">
+                <div class="form-row">
+                  <label>
+                    <span>Percent increase</span>
+                    <input name="percentIncrease" type="number" min="1" max="2000" step="1" placeholder="100" value="100">
+                  </label>
+                  <label>
+                    <span>Duration (hours)</span>
+                    <input name="durationHours" type="number" min="0.05" max="168" step="0.5" placeholder="2" value="2">
+                  </label>
+                </div>
+                <label>
+                  <span>Event name (optional)</span>
+                  <input name="eventName" type="text" autocomplete="off" placeholder="Evento de drop 100% por 2 HS">
+                </label>
+                <div class="form-row">
+                  <label>
+                    <span>Server id (blank = all)</span>
+                    <input name="serverId" type="number" min="0" step="1" placeholder="blank = all">
+                  </label>
+                  <label>
+                    <span>Reason</span>
+                    <input name="reason" type="text" autocomplete="off" placeholder="Evento de drop">
+                  </label>
+                </div>
+                <label class="checkbox-row">
+                  <input name="dryRun" type="checkbox" checked>
+                  <span>Start with dry run</span>
+                </label>
+                <p class="inline-note">Without an event name, players see an auto-generated message with the percentage and duration. Requires the "Drop Rate Boost Event" plugin enabled on the target server(s).</p>
+                <div class="form-actions">
+                  <button class="accent-button" type="button" data-command="launch-drop-boost">Launch drop rate boost</button>
+                </div>
+                <pre id="drop-boost-preview" class="json-preview"></pre>
+              </form>
+            </section>
+          </div>
+        </section>
+
+        <section class="page" data-page="plugins" aria-labelledby="plugins-title">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Plugins</p>
+              <h3 id="plugins-title">Every plugin of the running servers</h3>
+            </div>
+            <div class="section-actions">
+              <button class="ghost-button" type="button" data-command="refresh-plugins">Refresh</button>
+            </div>
+          </div>
+          <p class="inline-note">Low-level tool: this is the catch-all for anything that has no dedicated screen yet. Whatever already has its own page — events, spots, items — is better handled there.</p>
+          <div class="three-pane">
+            <section class="panel pane-list">
+              <div class="panel-head">
+                <h4>Catalog</h4>
+                <span class="muted" data-field="plugins-count">0</span>
+              </div>
+              <form id="plugins-filter-form" class="form-stack">
+                <label>
+                  <span>Search</span>
+                  <input name="query" type="search" autocomplete="off" placeholder="Name or type">
+                </label>
+                <label>
+                  <span>Extension point</span>
+                  <select name="extensionPoint">
+                    <option value="">All</option>
+                  </select>
+                </label>
+                <label>
+                  <span>State</span>
+                  <select name="state">
+                    <option value="">All</option>
+                    <option value="active">Only enabled</option>
+                    <option value="inactive">Only disabled</option>
+                  </select>
+                </label>
+              </form>
+              <div id="plugins-list" class="stacked-list" aria-live="polite"></div>
+            </section>
+            <section class="panel pane-form">
+              <div class="panel-head">
+                <h4>Detail</h4>
+                <span class="muted" data-field="selected-plugin-name">No plugin selected</span>
+              </div>
+              <div id="plugin-detail" class="detail-card"></div>
+              <form id="plugin-action-form" class="form-stack stacked-below">
+                <label>
+                  <span>Reason</span>
+                  <input name="reason" type="text" autocomplete="off" placeholder="Ajuste de plugin">
+                </label>
+                <div class="form-actions">
+                  <button class="ghost-button" type="button" data-command="plugin-toggle-enabled">Enable / disable</button>
+                </div>
+              </form>
+            </section>
+            <section class="panel pane-preview">
+              <div class="panel-head">
+                <h4>Configuration</h4>
+                <span class="muted" data-field="plugin-config-type"></span>
+              </div>
+              <div id="plugin-config-empty" class="detail-card"></div>
+              <form id="plugin-config-form" class="form-stack" hidden>
+                <label>
+                  <span>Configuration JSON</span>
+                  <textarea name="configuration" rows="18" spellcheck="false" class="json-editor"></textarea>
+                </label>
+                <p class="inline-note">Validated against the plugin's real configuration type before anything is saved. An invalid payload is rejected and nothing changes.</p>
+                <div class="form-actions">
+                  <button class="ghost-button" type="button" data-command="plugin-config-validate">Validate</button>
+                  <button class="accent-button" type="button" data-command="plugin-config-save">Save configuration</button>
+                </div>
+              </form>
+            </section>
+          </div>
+        </section>
+
+        <section class="page" data-page="logs" aria-labelledby="logs-title">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Logs</p>
+              <h3 id="logs-title">Live tail and filter surface</h3>
+            </div>
+          </div>
+          <div class="three-pane">
+            <section class="panel pane-list">
+              <div class="panel-head">
+                <h4>Filters</h4>
+              </div>
+              <form id="logs-filter-form" class="form-stack">
+                <label>
+                  <span>Severity</span>
+                  <select name="severity">
+                    <option value="">All</option>
+                    <option value="trace">Trace</option>
+                    <option value="debug">Debug</option>
+                    <option value="info">Info</option>
+                    <option value="warn">Warn</option>
+                    <option value="error">Error</option>
+                  </select>
+                </label>
+                <label>
+                  <span>Component</span>
+                  <input name="component" type="text" placeholder="game server, database, docker">
+                </label>
+                <label>
+                  <span>Search</span>
+                  <input name="query" type="search" placeholder="Text query">
+                </label>
+                <label>
+                  <span>Limit</span>
+                  <input name="limit" type="number" min="1" max="500" value="100">
+                </label>
+                <div class="form-actions">
+                  <button class="accent-button" type="submit">Load logs</button>
+                  <button class="ghost-button" type="button" data-command="refresh-logs">Refresh</button>
+                </div>
+              </form>
+            </section>
+            <section class="panel pane-form">
+              <div class="panel-head">
+                <h4>Tail</h4>
+              </div>
+              <div id="logs-tail" class="stacked-list" aria-live="polite"></div>
+            </section>
+            <section class="panel pane-preview">
+              <div class="panel-head">
+                <h4>Correlation</h4>
+              </div>
+              <div id="log-detail" class="detail-card"></div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="confirm-dialog" class="confirm-dialog">
+    <form method="dialog" class="confirm-card">
+      <div class="panel-head">
+        <h4 data-field="confirm-title">Confirm action</h4>
+        <button type="button" class="icon-button" data-command="close-confirm" aria-label="Close confirmation">×</button>
+      </div>
+      <p data-field="confirm-copy" class="confirm-copy"></p>
+      <pre data-field="confirm-preview" class="json-preview"></pre>
+      <label>
+        <span data-field="confirm-label">Type the target name to continue</span>
+        <input id="confirm-input" type="text" autocomplete="off">
+      </label>
+      <div class="form-actions">
+        <button type="button" class="ghost-button" data-command="cancel-confirm">Cancel</button>
+        <button type="button" class="accent-button" data-command="accept-confirm" disabled>Execute</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="palette-dialog" class="palette-dialog">
+    <form method="dialog" class="palette-card">
+      <div class="panel-head">
+        <h4>Command palette</h4>
+        <button type="button" class="icon-button" data-command="close-palette" aria-label="Close command palette">×</button>
+      </div>
+      <label class="palette-search">
+        <span class="sr-only">Search commands</span>
+        <input id="palette-search" type="search" placeholder="Search actions, pages, or shortcuts">
+      </label>
+      <div id="palette-results" class="palette-results"></div>
+    </form>
+  </dialog>
+
+  <div id="map-context-menu" class="context-menu" role="menu" hidden></div>
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

@@ -1,0 +1,29 @@
+@layer components {
+  :host {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mu-space-2);
+    min-inline-size: 0;
+  }
+
+  .search {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--mu-space-2);
+  }
+
+  .box {
+    flex: 1 1 14rem;
+    max-inline-size: 22rem;
+  }
+
+  .message {
+    color: var(--mu-color-text-rose);
+    font-size: var(--mu-font-size-ui-sm);
+  }
+
+  .message:empty {
+    display: none;
+  }
+}

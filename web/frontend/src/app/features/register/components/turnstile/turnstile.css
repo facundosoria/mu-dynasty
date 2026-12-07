@@ -1,0 +1,17 @@
+@layer components {
+  :host {
+    display: block;
+  }
+
+  /* The height of the widget of Cloudflare, kept before it arrives. */
+  .turnstile__slot {
+    min-block-size: 65px;
+  }
+
+  .turnstile__failure {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--mu-space-3);
+  }
+}

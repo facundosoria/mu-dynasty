@@ -1,0 +1,257 @@
+<h3 i18n>Botones</h3>
+<div class="demo" id="demo-buttons">
+  @for (variant of variants; track variant) {
+    <div class="mu-cluster">
+      <code>{{ variant }}</code>
+      @for (size of sizes; track size) {
+        <button mu-button type="button" [variant]="variant" [size]="size" (click)="press()">
+          {{ size }}
+        </button>
+      }
+      <button mu-button type="button" [variant]="variant" disabled i18n>Deshabilitado</button>
+      <button mu-button type="button" [variant]="variant" loading i18n>Cargando</button>
+      <a mu-button [variant]="variant" href="/_kit" aria-disabled="true" i18n>Enlace apagado</a>
+    </div>
+  }
+  <button mu-button type="button" block (click)="press()" i18n>Ancho completo</button>
+  <p aria-live="polite"><span i18n>Clics:</span> {{ clicks() }}</p>
+</div>
+
+<h3 i18n>Como en la apertura</h3>
+<div class="demo" id="demo-design-buttons">
+  <div class="mu-cluster">
+    <a mu-button routerLink="/registro" (intent)="intent.set($event)" i18n>Pre-registrarme</a>
+    <button mu-button variant="outline" type="button" i18n>Agregar al calendario</button>
+    <button mu-button variant="glow" type="button" i18n>Crear cuenta</button>
+  </div>
+  <div class="mu-cluster quick">
+    <a mu-button variant="quiet" routerLink="/descargas" (intent)="intent.set($event)">
+      <mu-icon name="download" /><span i18n>Descargar cliente</span>
+    </a>
+    <button mu-button variant="quiet" type="button" i18n><mu-icon name="discord" />Discord</button>
+    <button mu-button variant="quiet" type="button" i18n>
+      <mu-icon name="whatsapp" />WhatsApp
+    </button>
+  </div>
+  <p class="note"><span i18n>Última intención de navegación:</span> {{ intent() }}</p>
+</div>
+
+<h3 i18n>Enlaces</h3>
+<div class="demo mu-cluster" id="demo-links">
+  <a mu-link href="/_kit" i18n>Por defecto</a>
+  <a mu-link variant="nav" href="/_kit" aria-current="page" i18n>Menú actual</a>
+  <a mu-link variant="nav" href="/_kit" i18n>Menú</a>
+  <a mu-link variant="accent" routerLink="/informacion" i18n>Ver toda la info del servidor</a>
+  <a mu-link variant="rose" href="/_kit" i18n>Ver ranking</a>
+  <a mu-link variant="muted" href="/_kit" i18n>Discreto</a>
+  <a mu-link external href="https://example.com" i18n>Externo</a>
+  <a mu-link variant="nav" href="/_kit" aria-disabled="true" i18n>Apagado</a>
+</div>
+
+<h3 i18n>Íconos</h3>
+<ul class="demo icons" role="list" id="demo-icons">
+  @for (name of icons; track name) {
+    <li>
+      <mu-icon [name]="name" size="lg" /><code>{{ name }}</code>
+    </li>
+  }
+</ul>
+<div class="mu-cluster" id="demo-icon-sizes">
+  @for (size of sizes; track size) {
+    <mu-icon name="shield" [size]="size" />
+  }
+</div>
+
+<h3 i18n>Logo</h3>
+<div class="demo mu-cluster" id="demo-logos">
+  @for (variant of logos; track variant) {
+    <mu-logo [variant]="variant" />
+  }
+  <mu-logo variant="full" animated />
+</div>
+
+<h3 i18n>Encabezado de sección y tarjetas</h3>
+<div class="demo mu-stack" id="demo-cards">
+  <mu-section-header i18n-title title="Qué tiene de especial">
+    <a muSectionAction mu-link variant="accent" href="/_kit" i18n>Ver toda la info del servidor</a>
+  </mu-section-header>
+  <div class="mu-grid-auto">
+    <mu-card i18n-eyebrow eyebrow="Refinamiento">
+      <h3 muCardTitle i18n>Cada tier sube distinto</h3>
+      <p i18n>
+        Una curva de +0 a +15 propia: los últimos niveles valen mucho más que los primeros.
+      </p>
+    </mu-card>
+    <mu-card tone="rose" i18n-eyebrow eyebrow="Ancient sets">
+      <h3 muCardTitle i18n>38 sets ancestrales</h3>
+      <p i18n>Opciones que se activan según cuántas piezas del set lleves puestas.</p>
+    </mu-card>
+    <mu-card href="/informacion" i18n-eyebrow eyebrow="Con enlace">
+      <h3 muCardTitle i18n>Toda la tarjeta lleva</h3>
+      <p i18n>Un solo enlace cubre la tarjeta; el pie queda por encima.</p>
+      <a muCardFooter mu-link href="/_kit" i18n>Enlace del pie</a>
+    </mu-card>
+  </div>
+  <mu-section-header i18n-title title="Subsección" [level]="3" />
+</div>
+
+<h3 i18n>Paneles</h3>
+<div class="demo mu-grid-auto" id="demo-panels">
+  <mu-panel padding="sm" i18n>Chico</mu-panel>
+  <mu-panel i18n>Mediano</mu-panel>
+  <mu-panel padding="lg" tone="strip" i18n>Grande, franja</mu-panel>
+</div>
+
+<h3 i18n>Etiquetas y filtros</h3>
+<div class="demo mu-stack" id="demo-badges">
+  <div class="mu-cluster">
+    @for (tone of badges; track tone) {
+      <mu-badge [tone]="tone">{{ tone }}</mu-badge>
+    }
+  </div>
+  <div class="mu-cluster">
+    @for (tone of badges; track tone) {
+      <mu-badge [tone]="tone" solid>{{ tone }}</mu-badge>
+    }
+    <mu-badge tone="rose" solid i18n>Fecha de ejemplo · a confirmar</mu-badge>
+  </div>
+  <div class="mu-cluster">
+    <button mu-chip [(selected)]="filter" i18n>Elfa</button>
+    <button mu-chip i18n>Caballero</button>
+    <button mu-chip [selected]="true" disabled i18n>Fijo</button>
+    <button mu-chip disabled i18n>Sin datos</button>
+  </div>
+</div>
+
+<h3 i18n>Datos clave</h3>
+<div class="demo" id="demo-stats">
+  <mu-stat-strip i18n-label label="Datos clave del servidor">
+    <mu-stat i18n-label label="Versión" value="Season 6 Ep. 3" />
+    <mu-stat i18n-label label="Experiencia" value="500%" />
+    <mu-stat i18n-label label="Exp. master" value="20%" />
+    <mu-stat i18n-label label="Drop" value="70%" />
+    <mu-stat i18n-label label="Nivel máximo" value="400" />
+  </mu-stat-strip>
+</div>
+
+<h3 i18n>Cuenta regresiva</h3>
+<div class="demo mu-stack" id="demo-countdown">
+  <mu-countdown
+    class="hero-width"
+    size="lg"
+    [remaining]="remaining()"
+    i18n-label
+    label="Falta para la apertura"
+  />
+  <mu-countdown class="narrow" [remaining]="remaining()" i18n-label label="Falta para el evento" />
+  <button mu-button variant="outline" size="sm" type="button" (click)="advance()" i18n>
+    Avanzar un segundo
+  </button>
+</div>
+
+<h3 i18n>Skeleton</h3>
+<div class="demo mu-cluster" id="demo-skeletons">
+  <mu-skeleton class="narrow" lines="3" />
+  <mu-skeleton class="narrow" shape="block" />
+  <mu-skeleton shape="circle" />
+</div>
+
+<h3 i18n>Vista asíncrona</h3>
+<div class="demo mu-stack" id="demo-async">
+  <div class="mu-cluster">
+    @for (option of statuses; track option) {
+      <button mu-chip [selected]="status() === option" (click)="status.set(option)">
+        {{ option }}
+      </button>
+    }
+  </div>
+  <mu-async-view [state]="view()" (retry)="status.set('loading')">
+    <ng-template [muReady]="view()" let-text>
+      <mu-panel>{{ text }}</mu-panel>
+    </ng-template>
+    <ng-template muLoading><mu-skeleton lines="2" /></ng-template>
+    <ng-template muEmpty>
+      <mu-empty-state icon="scroll" i18n-title title="Todavía no hay noticias">
+        <button mu-button variant="outline" type="button" i18n>Seguinos en Discord</button>
+      </mu-empty-state>
+    </ng-template>
+  </mu-async-view>
+</div>
+
+<h3 i18n>Vacío y errores</h3>
+<div class="demo mu-grid-auto" id="demo-errors">
+  <mu-panel>
+    <mu-empty-state icon="search" i18n-title title="Sin resultados">
+      <p i18n>Probá con otro nombre.</p>
+    </mu-empty-state>
+  </mu-panel>
+  <mu-panel>
+    <mu-error-state
+      [title]="problem.title"
+      [action]="problem.detail"
+      [supportCode]="problem.traceId"
+    />
+  </mu-panel>
+  <mu-panel>
+    <mu-error-state offline i18n-title title="Sin conexión" />
+  </mu-panel>
+</div>
+
+<h3 i18n>Avisos</h3>
+<div class="demo mu-stack" id="demo-alerts">
+  @for (tone of alerts; track tone) {
+    <mu-alert [tone]="tone" [title]="tone">
+      <p i18n>Texto del aviso.</p>
+    </mu-alert>
+  }
+  <mu-alert><p i18n>Un aviso sin título.</p></mu-alert>
+</div>
+
+<h3 i18n>Texto enriquecido</h3>
+<div class="demo" id="demo-rich-text">
+  <mu-rich-text [html]="article" />
+</div>
+
+<h3 i18n>Imagen</h3>
+<div class="demo" id="demo-picture">
+  <p class="note" i18n>El paisaje de la portada, en AVIF y WebP y en cada ancho publicado.</p>
+  <mu-picture
+    class="narrow"
+    name="hero/storm"
+    i18n-alt
+    alt="Imagen de muestra"
+    sizes="20rem"
+    width="640"
+    height="360"
+  />
+</div>
+
+<h3 i18n>Hora en dos zonas</h3>
+<div class="demo mu-stack" id="demo-time">
+  <mu-zoned-time
+    instant="2027-01-15T21:00:00-03:00"
+    timeZone="America/Argentina/Buenos_Aires"
+    i18n-zoneLabel
+    zoneLabel="hora de Argentina"
+  />
+  <mu-zoned-time
+    instant="2027-01-15T21:00:00-03:00"
+    timeZone="America/Argentina/Buenos_Aires"
+    i18n-zoneLabel
+    zoneLabel="hora de Argentina"
+    showDate
+  />
+</div>
+
+<h3 i18n>Separadores</h3>
+<div class="demo mu-stack" id="demo-ornaments">
+  <mu-ornament />
+  <mu-ornament variant="line" />
+</div>
+
+<h3 i18n>Estilos de texto</h3>
+<div class="demo mu-stack" id="demo-text">
+  <span class="mu-eyebrow" i18n>Gran apertura</span>
+  <span class="mu-label" i18n>Etiqueta</span>
+  <span class="mu-display" i18n>Título de exhibición</span>
+</div>

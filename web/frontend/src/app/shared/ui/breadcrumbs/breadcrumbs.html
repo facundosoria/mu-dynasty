@@ -1,0 +1,16 @@
+<nav aria-label="Ruta de navegación" i18n-aria-label>
+  <ol class="breadcrumbs" role="list">
+    @for (item of items(); track $index) {
+      <li class="breadcrumbs__item">
+        @if (item.href !== null && !$last) {
+          <a class="breadcrumbs__link" [routerLink]="item.href">{{ item.label }}</a>
+        } @else {
+          <span [attr.aria-current]="$last ? 'page' : null">{{ item.label }}</span>
+        }
+        @if (!$last) {
+          <mu-icon name="chevron-right" size="sm" />
+        }
+      </li>
+    }
+  </ol>
+</nav>

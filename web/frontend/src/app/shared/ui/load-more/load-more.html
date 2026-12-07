@@ -1,0 +1,19 @@
+@if (hasMore()) {
+  <button
+    #button
+    type="button"
+    class="mu-quiet-button"
+    [attr.aria-disabled]="loading()"
+    [attr.aria-busy]="loading()"
+    (click)="request()"
+  >
+    @if (loading()) {
+      <ng-container i18n>Cargando…</ng-container>
+    } @else if (buttonLabel(); as text) {
+      {{ text }}
+    } @else {
+      <ng-container i18n>Cargar más</ng-container>
+    }
+  </button>
+}
+<p #status class="load-more__status" role="status" tabindex="-1">{{ announcement() }}</p>

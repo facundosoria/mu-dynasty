@@ -1,0 +1,240 @@
+/* Heights, gaps and tracking are the ones of the approved design. */
+@layer components {
+  :host {
+    position: sticky;
+    z-index: var(--mu-layer-sticky);
+    inset-block-start: 0;
+    display: block;
+  }
+
+  .header {
+    container: header / inline-size;
+    background: var(--mu-color-bg-header);
+    border-block-end: var(--mu-shape-border) solid var(--mu-color-border-default);
+    backdrop-filter: blur(8px);
+  }
+
+  /* One line as designed. With text so large that it does not fit, more of them: nothing is
+     pushed out of the screen, and the bar grows from the height of the design. */
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--mu-space-3);
+    align-items: center;
+    justify-content: space-between;
+    min-block-size: var(--mu-size-header);
+  }
+
+  /* The logo never gives its room away to the menu. */
+  .home {
+    flex: none;
+  }
+
+  .brand {
+    --logo-block-size: 2.5rem;
+
+    display: flex;
+    view-transition-name: mu-logo;
+  }
+
+  .brand-wide {
+    display: none;
+  }
+
+  .menu {
+    display: none;
+  }
+
+  .menu-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--mu-space-3);
+    font-weight: var(--mu-font-weight-regular);
+    white-space: nowrap;
+  }
+
+  /* Below the width of reference the six links only fit with a tighter tracking. */
+  .menu-list a {
+    letter-spacing: 0.04em;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--mu-space-2);
+    align-items: center;
+    justify-content: flex-end;
+    white-space: nowrap;
+  }
+
+  .actions .wide {
+    display: none;
+  }
+
+  /* The narrowest phones still fit the logo, this button and the menu. */
+  .actions .signup {
+    --pad-inline: var(--mu-space-3);
+  }
+
+  .actions .sign-in {
+    color: var(--mu-color-text-default);
+    font-weight: var(--mu-font-weight-semibold);
+  }
+
+  .search,
+  .toggle {
+    --icon-color: var(--mu-color-text-link);
+
+    display: inline-flex;
+    gap: var(--mu-space-2);
+    align-items: center;
+    justify-content: center;
+    min-inline-size: var(--mu-size-touch);
+    min-block-size: var(--mu-size-touch);
+    padding: 0;
+    background: transparent;
+    border: 0;
+    color: var(--mu-color-text-default);
+    font-size: var(--mu-font-size-ui-sm);
+    font-weight: var(--mu-font-weight-semibold);
+    letter-spacing: var(--mu-font-tracking-nav);
+    text-transform: uppercase;
+  }
+
+  /* Without text, the border is what shows where the button is. */
+  .toggle {
+    background: var(--mu-color-bg-surface-quiet);
+    border: var(--mu-shape-border) solid var(--mu-color-border-control);
+  }
+
+  /* Until there is room for them, the word is only read and the key is not shown. */
+  .search-text {
+    position: absolute;
+    overflow: hidden;
+    inline-size: 1px;
+    block-size: 1px;
+    clip-path: inset(50%);
+  }
+
+  .search-key {
+    display: none;
+    padding-inline: var(--mu-space-2);
+    border: var(--mu-shape-border) solid var(--mu-color-border-strong);
+    color: var(--mu-color-text-muted);
+    font-family: var(--mu-font-family-body);
+    font-size: var(--mu-font-size-label);
+    font-weight: var(--mu-font-weight-regular);
+    letter-spacing: normal;
+    text-transform: none;
+  }
+
+  @media (hover: hover) {
+    .search:hover,
+    .toggle:hover {
+      box-shadow: var(--mu-glow-hover);
+      color: var(--mu-color-text-heading);
+    }
+  }
+
+  @media (--mu-sm) {
+    .brand {
+      --logo-block-size: 3rem;
+    }
+
+    .actions .signup {
+      --pad-inline: 1.375rem;
+    }
+  }
+
+  @media (--mu-lg) {
+    .brand {
+      --logo-block-size: 2.5rem;
+    }
+
+    .menu {
+      display: block;
+    }
+
+    .actions .wide {
+      display: inline-flex;
+    }
+
+    .actions .narrow {
+      display: none;
+    }
+  }
+
+  @media (--mu-xl) {
+    .bar {
+      gap: var(--mu-space-4);
+    }
+
+    .brand {
+      --logo-block-size: 3.5rem;
+    }
+
+    mu-logo.brand-narrow {
+      display: none;
+    }
+
+    mu-logo.brand-wide {
+      --logo-block-size: 2.5rem;
+
+      display: inline-block;
+    }
+
+    .menu-list {
+      gap: var(--mu-space-5);
+    }
+
+    .menu-list a {
+      letter-spacing: var(--mu-font-tracking-nav);
+    }
+
+    .actions {
+      gap: var(--mu-space-4);
+    }
+
+    .search-text {
+      position: static;
+      inline-size: auto;
+      block-size: auto;
+      clip-path: none;
+    }
+
+    .search-key {
+      display: inline-block;
+    }
+  }
+
+  /*
+   * With large text the row of a wide screen does not fit: it is measured in rem, which grows
+   * with the text, and answered with the narrow row and its drawer, as a zoom of the browser
+   * would. At the size of the design neither rule applies: the screen is always wider.
+   */
+  @media (--mu-lg) {
+    @container header (max-width: 58rem) {
+      .menu,
+      .actions .wide {
+        display: none;
+      }
+
+      .actions .narrow {
+        display: inline-flex;
+      }
+    }
+  }
+
+  @media (--mu-xl) {
+    @container header (max-width: 84rem) {
+      .menu,
+      .actions .wide {
+        display: none;
+      }
+
+      .actions .narrow {
+        display: inline-flex;
+      }
+    }
+  }
+}

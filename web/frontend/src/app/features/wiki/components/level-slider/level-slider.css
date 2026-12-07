@@ -1,0 +1,24 @@
+@layer components {
+  :host {
+    display: block;
+    min-inline-size: 0;
+  }
+
+  .row {
+    display: flex;
+    gap: var(--mu-space-4);
+    align-items: center;
+  }
+
+  input {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  /* Wide enough for «+15», so the slider does not move with the value. */
+  .value {
+    min-inline-size: 3ch;
+    font-size: var(--mu-font-size-heading-sm);
+    text-align: end;
+  }
+}

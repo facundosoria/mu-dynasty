@@ -1,0 +1,20 @@
+/* In one line: where they do not fit, they scroll inside their own box. */
+@layer components {
+  :host {
+    display: flex;
+    gap: var(--mu-space-2);
+    overflow-x: auto;
+    min-inline-size: 0;
+
+    /* Room for the focus ring, which the scrolling box would clip. */
+    padding: var(--mu-space-2);
+    margin: calc(-1 * var(--mu-space-2));
+    scroll-padding-inline: var(--mu-space-2);
+    scroll-snap-type: x proximity;
+  }
+
+  button {
+    flex: none;
+    scroll-snap-align: start;
+  }
+}

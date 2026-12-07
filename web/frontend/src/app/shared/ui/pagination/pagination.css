@@ -1,0 +1,29 @@
+@layer components {
+  :host {
+    display: block;
+  }
+
+  /* Tight enough for the seven slots and both arrows to share a row at 390 px. */
+  .pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--mu-shape-focus-width);
+  }
+
+  button {
+    padding-inline: var(--mu-space-2);
+  }
+
+  .pagination__gap {
+    display: grid;
+    place-items: center;
+    inline-size: var(--mu-space-4);
+    color: var(--mu-color-text-muted);
+  }
+
+  .pagination__previous {
+    transform: scaleX(-1);
+  }
+}

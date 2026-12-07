@@ -1,0 +1,165 @@
+/* The optional layers of the art of the hero; their colours come from `hero-scene.css`. */
+@layer components {
+  /* No box of its own: the layers are placed in the scene, and blend with what is under. */
+  :host {
+    display: contents;
+  }
+
+  /* The layer of the wings: a crop of the landscape, so it is placed in per cent of it. */
+  .hero__wings {
+    position: absolute;
+    inset-inline-start: 39%;
+    inset-block-start: 0;
+    inline-size: 33.5%;
+    block-size: 58.667%;
+  }
+
+  .hero__texture {
+    --depth: 0.6;
+
+    mask-image: linear-gradient(90deg, var(--hero-mask-faint), var(--hero-mask-solid) 32%);
+  }
+
+  .hero__texture img {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    opacity: 0.75;
+    filter: saturate(0.85);
+  }
+
+  /* The drawing of the aura has 40 units of room around the 670 × 660 of the wings. */
+  .hero__aura {
+    --depth: 0.6;
+
+    position: absolute;
+    inset-inline-start: 37%;
+    inset-block-start: -3.556%;
+    inline-size: 37.5%;
+    block-size: 65.778%;
+    max-inline-size: none;
+  }
+
+  .hero__fire {
+    --depth: 0.6;
+
+    container-type: size;
+  }
+
+  .hero__particles {
+    position: absolute;
+    inset: 0;
+  }
+
+  .hero__tongue,
+  .hero__ember {
+    position: absolute;
+    display: block;
+    border-radius: 50%;
+    translate: -50% -50%;
+    opacity: 0;
+  }
+
+  .hero__tongue {
+    inline-size: 2.69cqi;
+    block-size: 5.45cqb;
+    background: radial-gradient(
+      60% 60% at 50% 70%,
+      var(--hero-flame-core) 0%,
+      var(--hero-flame) 40%,
+      var(--hero-flame-edge) 100%
+    );
+    transform-origin: 50% 100%;
+  }
+
+  .hero__ember {
+    aspect-ratio: 1;
+    background: var(--hero-ember);
+  }
+
+  .hero__flash {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(60% 40% at 72% 22%, var(--hero-flash-light), transparent 70%);
+    mix-blend-mode: screen;
+    opacity: 0;
+  }
+
+  .hero__mist {
+    position: absolute;
+    inset-inline: -10%;
+    inset-block-end: 0;
+    block-size: 45%;
+  }
+
+  .hero__fog {
+    --depth: 0.8;
+
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(40% 60% at 30% 80%, var(--hero-fog-violet), transparent 70%),
+      radial-gradient(35% 60% at 75% 90%, var(--hero-fog-grey), transparent 70%);
+  }
+
+  .hero__bolts {
+    --depth: 0.4;
+
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: hidden;
+  }
+
+  /* The light where a bolt hits the ground. */
+  .hero__glow-core {
+    stop-color: var(--hero-glow-core);
+    stop-opacity: 0.9;
+  }
+
+  .hero__glow {
+    stop-color: var(--hero-glow);
+    stop-opacity: 0.35;
+  }
+
+  .hero__glow-edge {
+    stop-color: var(--hero-glow);
+    stop-opacity: 0;
+  }
+
+  .hero__glints {
+    fill: var(--hero-glint);
+  }
+
+  .hero__bolt,
+  .hero__impact {
+    opacity: 0;
+  }
+
+  .hero__bolt {
+    stroke-dasharray: 100;
+  }
+
+  .hero__glint {
+    opacity: 0.12;
+  }
+
+  /* The board of the phone has no sky beside the elf for the lightning to fall in. */
+  @media not all and (--mu-md) {
+    .hero__bolts {
+      display: none;
+    }
+  }
+
+  @media (width >= 1025px) {
+    .hero__flash {
+      background: radial-gradient(60% 50% at 70% 25%, var(--hero-flash-light), transparent 70%);
+    }
+
+    .hero__mist {
+      block-size: 16.25rem;
+    }
+  }
+}

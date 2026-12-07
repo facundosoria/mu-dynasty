@@ -1,0 +1,216 @@
+<h3 id="controles-partes" i18n>Navegación, datos y superposiciones</h3>
+
+<div class="demo" [attr.data-control]="'tabs'">
+  <h4 i18n>Pestañas</h4>
+  <div class="demo__grid">
+    @for (state of pointerStates; track state) {
+      <mu-specimen [state]="state" [target]="'[role=tab][aria-selected=false]'">
+        <mu-tabs label="Pestañas de muestra" i18n-label [selected]="'uno'">
+          <mu-tab value="uno" label="Uno" i18n-label />
+          <mu-tab value="dos" label="Dos" i18n-label />
+        </mu-tabs>
+      </mu-specimen>
+    }
+    <mu-specimen [state]="'value'">
+      <mu-tabs label="Segunda elegida" i18n-label [selected]="'dos'">
+        <mu-tab value="uno" label="Uno" i18n-label />
+        <mu-tab value="dos" label="Dos" i18n-label />
+      </mu-tabs>
+    </mu-specimen>
+  </div>
+</div>
+
+<div class="demo" [attr.data-control]="'disclosure'">
+  <h4 i18n>Desplegable</h4>
+  <div class="demo__grid">
+    @for (state of pointerStates; track state) {
+      <mu-specimen [state]="state" [target]="'summary'">
+        <mu-disclosure summary="Cerrado" i18n-summary>
+          <p i18n>Contenido.</p>
+        </mu-disclosure>
+      </mu-specimen>
+    }
+    <mu-specimen [state]="'value'">
+      <mu-disclosure summary="Abierto" i18n-summary [open]="true">
+        <p i18n>Contenido a la vista.</p>
+      </mu-disclosure>
+    </mu-specimen>
+  </div>
+</div>
+
+<div class="demo" [attr.data-control]="'toc'">
+  <h4 i18n>Índice</h4>
+  <div class="demo__grid">
+    @for (state of pointerStates; track state) {
+      <mu-specimen [state]="state" [target]="'a'">
+        <mu-toc label="Índice de muestra" i18n-label [entries]="entries" />
+      </mu-specimen>
+    }
+    <mu-specimen [state]="'value'" [target]="'a'" [force]="'current'">
+      <mu-toc label="Índice con sección actual" i18n-label [entries]="entries" />
+    </mu-specimen>
+  </div>
+</div>
+
+<div class="demo" [attr.data-control]="'table'">
+  <h4 id="controles-tabla" i18n>Tabla</h4>
+  @for (density of densities; track density.label) {
+    <mu-specimen
+      [state]="density.state"
+      [target]="density.state === 'hover' ? 'tbody tr' : '.mu-table-wrap'"
+    >
+      <div
+        class="mu-table-wrap"
+        role="region"
+        [attr.tabindex]="0"
+        [attr.aria-label]="density.label"
+      >
+        <table muTable [density]="density.value">
+          <caption>
+            {{
+              density.label
+            }}
+          </caption>
+          <thead>
+            <tr>
+              <th [attr.scope]="'col'" i18n>Personaje</th>
+              <th data-numeric [attr.scope]="'col'" i18n>Nivel</th>
+              <th data-numeric [attr.scope]="'col'" i18n>Resets</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of rows; track row.name) {
+              <tr>
+                <th [attr.scope]="'row'">{{ row.name }}</th>
+                <td data-numeric>{{ row.level }}</td>
+                <td data-numeric>{{ row.resets }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </mu-specimen>
+  }
+</div>
+
+<div class="demo" [attr.data-control]="'pagination'">
+  <h4 i18n>Paginación</h4>
+  <div class="demo__grid">
+    @for (state of pointerStates; track state) {
+      <mu-specimen [state]="state" [target]="'li:nth-child(4) button'">
+        <mu-pagination label="Paginación de muestra" i18n-label [page]="2" [totalPages]="3" />
+      </mu-specimen>
+    }
+    <mu-specimen [state]="'disabled'">
+      <mu-pagination label="Primera página" i18n-label [page]="1" [totalPages]="3" />
+    </mu-specimen>
+    <mu-specimen [state]="'value'">
+      <mu-pagination label="Última página" i18n-label [page]="3" [totalPages]="3" />
+    </mu-specimen>
+  </div>
+</div>
+
+<div class="demo" [attr.data-control]="'load-more'">
+  <h4 i18n>Cargar más</h4>
+  <div class="demo__grid">
+    @for (state of pointerStates; track state) {
+      <mu-specimen [state]="state" [target]="'button'">
+        <mu-load-more [hasMore]="true" />
+      </mu-specimen>
+    }
+    <mu-specimen [state]="'disabled'">
+      <mu-load-more [loading]="true" [hasMore]="true" />
+    </mu-specimen>
+  </div>
+</div>
+
+<div class="demo" [attr.data-control]="'breadcrumbs'">
+  <h4 i18n>Migas</h4>
+  <div class="demo__grid">
+    @for (state of pointerStates; track state) {
+      <mu-specimen [state]="state" [target]="'a'">
+        <mu-breadcrumbs [items]="crumbs" />
+      </mu-specimen>
+    }
+    <mu-specimen [state]="'value'">
+      <mu-breadcrumbs [items]="crumbs" />
+    </mu-specimen>
+  </div>
+</div>
+
+<div class="demo" [attr.data-control]="'copy-button'">
+  <h4 i18n>Copiar</h4>
+  <div class="demo__grid">
+    @for (state of pointerStates; track state) {
+      <mu-specimen [state]="state" [target]="'button'">
+        <button type="button" class="mu-quiet-button" [muCopy]="address" i18n>Copiar IP</button>
+      </mu-specimen>
+    }
+    <mu-specimen [state]="'disabled'">
+      <button type="button" class="mu-quiet-button" disabled [muCopy]="address" i18n>
+        Copiar IP
+      </button>
+    </mu-specimen>
+  </div>
+</div>
+
+<div class="demo" [attr.data-control]="'back-to-top'">
+  <h4 i18n>Volver arriba</h4>
+  <div class="demo__grid">
+    @for (state of pointerStates; track state) {
+      <mu-specimen [state]="state" [target]="'button'">
+        <mu-back-to-top data-force-preview />
+      </mu-specimen>
+    }
+  </div>
+</div>
+
+<div class="demo" [attr.data-control]="'dialog'">
+  <h4 i18n>Diálogo</h4>
+  <div class="demo__grid">
+    @for (state of pointerStates; track state) {
+      <mu-specimen [state]="state" [target]="'button'">
+        <mu-dialog-specimen />
+      </mu-specimen>
+    }
+  </div>
+</div>
+
+<div class="demo" [attr.data-control]="'drawer'">
+  <h4 i18n>Cajón</h4>
+  <div class="demo__grid">
+    @for (state of pointerStates; track state) {
+      <mu-specimen [state]="state" [target]="'button'">
+        <mu-drawer data-force-preview label="Cajón de muestra" i18n-label>
+          <p i18n>Contenido del cajón.</p>
+        </mu-drawer>
+      </mu-specimen>
+    }
+    <mu-specimen [state]="'normal'" [detail]="startDetail">
+      <mu-drawer data-force-preview label="Cajón del inicio" i18n-label [side]="'start'">
+        <p i18n>Contenido del cajón.</p>
+      </mu-drawer>
+    </mu-specimen>
+  </div>
+</div>
+
+<div class="demo" [attr.data-control]="'toast'">
+  <h4 i18n>Avisos</h4>
+  <div class="demo__grid">
+    <mu-specimen [state]="'normal'">
+      <mu-toast-specimen message="Reinicio en 5 minutos." i18n-message />
+    </mu-specimen>
+    <mu-specimen [state]="'normal'" [detail]="successDetail">
+      <mu-toast-specimen message="Guardado." i18n-message [tone]="'success'" />
+    </mu-specimen>
+    <mu-specimen [state]="'error'">
+      <mu-toast-specimen message="No se pudo guardar." i18n-message [tone]="'danger'" />
+    </mu-specimen>
+    <mu-specimen [state]="'hover'" [target]="'button'">
+      <mu-toast-specimen message="Con el puntero." i18n-message />
+    </mu-specimen>
+    <mu-specimen [state]="'focus'" [target]="'button'">
+      <mu-toast-specimen message="Con el foco." i18n-message />
+    </mu-specimen>
+  </div>
+</div>

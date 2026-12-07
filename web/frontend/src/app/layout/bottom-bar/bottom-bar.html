@@ -1,0 +1,9 @@
+<nav class="bar" aria-label="Barra de accesos" i18n-aria-label>
+  <a class="mu-bar-item" routerLink="/descargas" routerLinkActive [ariaCurrentWhenActive]="'page'">
+    <mu-icon name="download" />
+    <span i18n>Descargar</span>
+  </a>
+  @if (site.community(); as community) {
+    <mu-community-links [community]="community" variant="bar" />
+  }
+</nav>

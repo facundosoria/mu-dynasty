@@ -1,0 +1,14 @@
+@layer components {
+  :host {
+    display: flex;
+    justify-content: center;
+    color: var(--mu-color-text-accent);
+    font-size: var(--mu-font-size-ui-sm);
+    line-height: normal;
+  }
+
+  :host([data-variant='line']) {
+    block-size: var(--mu-shape-border);
+    background: linear-gradient(90deg, transparent, var(--mu-color-border-active), transparent);
+  }
+}

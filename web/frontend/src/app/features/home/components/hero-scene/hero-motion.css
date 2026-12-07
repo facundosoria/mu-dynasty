@@ -1,0 +1,176 @@
+/*
+ * The movement of the hero, with the keyframes of the approved design. Only transform, opacity
+ * and stroke-dashoffset move. The rhythms are data of the art: the fire is placed and timed by
+ * `hero-fire.generated.css`, the lightning and the fog by `hero-storm.generated.css`.
+ */
+@layer components {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__flash {
+      animation: hero-flash var(--hero-flash-period) linear infinite;
+    }
+
+    .hero__fog {
+      animation: hero-drift var(--hero-drift-period) ease-in-out infinite alternate;
+    }
+
+    .hero__mist.mu-enter-fade {
+      animation-delay: calc(var(--mu-duration-base) / 2);
+    }
+
+    .hero__tongue {
+      animation: hero-tongue ease-out infinite;
+    }
+
+    .hero__ember {
+      animation: hero-ember ease-out infinite;
+    }
+
+    .hero__bolt {
+      animation: hero-strike var(--period) linear var(--wait) infinite;
+    }
+
+    .hero__impact {
+      animation: hero-impact var(--period) linear var(--wait) infinite;
+    }
+
+    .hero__glint {
+      animation: hero-glint var(--period) linear var(--wait) infinite;
+    }
+  }
+
+  /* The budget of a phone (02-frontend.md §7.5): twelve embers. */
+  @media not all and (--mu-md) {
+    .hero__ember:nth-child(n + 13) {
+      display: none;
+    }
+  }
+
+  @keyframes hero-flash {
+    0%,
+    93%,
+    100% {
+      opacity: 0;
+    }
+
+    94% {
+      opacity: 0.55;
+    }
+
+    95% {
+      opacity: 0.1;
+    }
+
+    96.5% {
+      opacity: 0.4;
+    }
+  }
+
+  @keyframes hero-drift {
+    to {
+      transform: translateX(-6%);
+    }
+  }
+
+  @keyframes hero-strike {
+    0% {
+      stroke-dashoffset: 100;
+      opacity: 0;
+    }
+
+    1% {
+      opacity: 1;
+    }
+
+    4% {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+
+    5% {
+      opacity: 0.15;
+    }
+
+    6.5% {
+      opacity: 1;
+    }
+
+    10%,
+    100% {
+      stroke-dashoffset: 0;
+      opacity: 0;
+    }
+  }
+
+  @keyframes hero-impact {
+    0%,
+    3% {
+      opacity: 0;
+    }
+
+    4.5% {
+      opacity: 0.9;
+    }
+
+    6% {
+      opacity: 0.3;
+    }
+
+    7% {
+      opacity: 0.8;
+    }
+
+    12%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes hero-glint {
+    0%,
+    3%,
+    100% {
+      opacity: 0.12;
+    }
+
+    5% {
+      opacity: 1;
+    }
+
+    11% {
+      opacity: 0.12;
+    }
+  }
+
+  /* 46 and 90 of the 660 units of height of the layer of the wings. */
+  @keyframes hero-tongue {
+    0% {
+      opacity: 0;
+      transform: translateY(0) scale(0.6);
+    }
+
+    25% {
+      opacity: 0.9;
+    }
+
+    100% {
+      opacity: 0;
+      transform: translateY(-6.97cqb) scale(1.15, 0.5);
+    }
+  }
+
+  @keyframes hero-ember {
+    0% {
+      opacity: 0;
+      transform: translate(0, 0);
+    }
+
+    15% {
+      opacity: 1;
+    }
+
+    100% {
+      opacity: 0;
+      transform: translate(var(--drift), -13.64cqb);
+    }
+  }
+}

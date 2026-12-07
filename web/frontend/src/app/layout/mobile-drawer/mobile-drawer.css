@@ -1,0 +1,34 @@
+/* The order and the sizes follow the provisional board of the phone. */
+@layer components {
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mu-space-4);
+  }
+
+  .menu {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .menu a {
+    display: flex;
+    min-block-size: var(--mu-space-12);
+    padding-inline: var(--mu-space-3);
+    border-block-end: var(--mu-shape-border) solid var(--mu-color-border-subtle);
+    color: var(--mu-color-text-default);
+    font-weight: var(--mu-font-weight-regular);
+  }
+
+  .menu a[aria-current='page'] {
+    box-shadow: inset var(--mu-space-1) 0 0 var(--mu-color-border-active);
+    color: var(--mu-color-text-heading);
+    font-weight: var(--mu-font-weight-semibold);
+  }
+
+  .account {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--mu-space-3);
+  }
+}

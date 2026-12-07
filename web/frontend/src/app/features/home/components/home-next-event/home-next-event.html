@@ -1,0 +1,18 @@
+@if (shown()) {
+  <section class="mu-container mu-section mu-reveal" [attr.data-reveal]="'rise'">
+    <mu-async-view [state]="state()">
+      <ng-template [muReady]="state()" let-value>
+        @if (value.event; as event) {
+          <mu-panel class="strip" tone="strip" padding="lg">
+            <h2 class="mu-eyebrow" i18n>Próximo evento</h2>
+            <mu-event-countdown variant="card" [event]="event" [now]="launch.now()" />
+            <a mu-link variant="accent" routerLink="/informacion" [fragment]="'eventos'" i18n
+              >Ver todos los horarios</a
+            >
+          </mu-panel>
+        }
+      </ng-template>
+      <ng-template muLoading><mu-skeleton class="strip-skeleton" shape="block" /></ng-template>
+    </mu-async-view>
+  </section>
+}

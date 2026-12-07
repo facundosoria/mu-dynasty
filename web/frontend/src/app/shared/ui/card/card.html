@@ -1,0 +1,14 @@
+<div class="surface mu-cut-corner" aria-hidden="true"></div>
+@if (eyebrow(); as text) {
+  <span class="eyebrow">{{ text }}</span>
+}
+<ng-template #title><ng-content select="[muCardTitle]" /></ng-template>
+@if (href(); as url) {
+  <a class="link" [href]="url" (click)="follow($event)">
+    <ng-container *ngTemplateOutlet="title" />
+  </a>
+} @else {
+  <ng-container *ngTemplateOutlet="title" />
+}
+<ng-content />
+<div class="footer"><ng-content select="[muCardFooter]" /></div>

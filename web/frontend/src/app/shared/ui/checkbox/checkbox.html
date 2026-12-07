@@ -1,0 +1,20 @@
+<label class="checkbox">
+  <span class="checkbox__frame">
+    <input
+      #box
+      type="checkbox"
+      class="checkbox__box"
+      [attr.id]="control.id()"
+      [attr.name]="name() || null"
+      [attr.aria-describedby]="control.describedBy()"
+      [attr.aria-invalid]="control.invalid() ? 'true' : null"
+      [attr.aria-required]="control.required() ? 'true' : null"
+      [checked]="checked()"
+      [disabled]="disabled()"
+      (change)="checked.set(box.checked)"
+      (blur)="touch.emit()"
+    />
+    <span class="checkbox__mark" aria-hidden="true"></span>
+  </span>
+  <span><ng-content /></span>
+</label>

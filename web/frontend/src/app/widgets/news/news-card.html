@@ -1,0 +1,15 @@
+<mu-card [href]="href()">
+  @if (headingLevel() === 2) {
+    <h2 muCardTitle class="title">{{ article().title }}</h2>
+  } @else {
+    <h3 muCardTitle class="title">{{ article().title }}</h3>
+  }
+  @if (variant() !== 'compact') {
+    <mu-news-cover class="cover" [cover]="article().cover" [priority]="variant() === 'featured'" />
+  }
+  <mu-news-category class="category" [category]="article().category" />
+  <time class="date" [attr.datetime]="article().publishedAt">{{ date() }}</time>
+  @if (variant() !== 'compact') {
+    <p class="excerpt">{{ article().excerpt }}</p>
+  }
+</mu-card>

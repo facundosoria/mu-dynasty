@@ -1,0 +1,8 @@
+rules:
+  - id: mu-no-http-links
+    severity: ERROR
+    languages: [regex]
+    message: Content and example configuration use https; plain http only reaches this machine.
+    pattern-regex: http://(?!(localhost|127\.0\.0\.1|www\.w3\.org)\b)[^\s"')>]+
+    paths:
+      include: ['**/content/**', '**/.env.example', 'violations.ts']

@@ -1,0 +1,34 @@
+/*
+ * One cell of the fixed bar at the bottom of a narrow screen. The community links and the
+ * download link next to them are drawn by two components, so both load this sheet.
+ */
+@layer components {
+  .mu-bar-item {
+    --icon-color: var(--mu-color-text-link);
+
+    display: flex;
+    gap: var(--mu-space-2);
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 0;
+    min-block-size: var(--mu-size-bottom-bar);
+    padding-inline: var(--mu-space-2);
+    border-inline-start: var(--mu-shape-border) solid var(--mu-color-border-subtle);
+    color: var(--mu-color-text-default);
+    font-size: var(--mu-font-size-label);
+    font-weight: var(--mu-font-weight-semibold);
+    letter-spacing: 0.06em;
+    text-decoration: none;
+  }
+
+  .mu-bar-item:focus-visible {
+    outline-offset: calc(-1 * var(--mu-shape-focus-offset));
+  }
+
+  @media (hover: hover) {
+    .mu-bar-item:hover {
+      background: var(--mu-color-bg-surface-quiet);
+      color: var(--mu-color-text-heading);
+    }
+  }
+}

@@ -1,0 +1,15 @@
+<picture>
+  <source type="image/avif" [attr.srcset]="avif()" [attr.sizes]="sizes()" />
+  <source type="image/webp" [attr.srcset]="webp()" [attr.sizes]="sizes()" />
+  <!-- `loading` and `fetchpriority` come first: the browser reads them before `src`. -->
+  <img
+    [attr.loading]="priority() ? null : 'lazy'"
+    [attr.fetchpriority]="priority() ? 'high' : null"
+    [attr.width]="width()"
+    [attr.height]="height()"
+    [attr.sizes]="sizes()"
+    [attr.srcset]="webp()"
+    [attr.src]="fallback()"
+    [attr.alt]="alt()"
+  />
+</picture>

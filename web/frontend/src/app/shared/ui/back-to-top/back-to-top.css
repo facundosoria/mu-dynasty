@@ -1,0 +1,45 @@
+@layer components {
+  /* Without scroll timelines it stays at the end of the page, always visible. */
+  :host {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  button {
+    padding: 0;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    :host {
+      position: fixed;
+      z-index: var(--mu-layer-sticky);
+      inset-block-end: calc(
+        var(--mu-space-4) + var(--mu-toast-offset, 0px) + env(safe-area-inset-bottom)
+      );
+      inset-inline-end: calc(var(--mu-space-4) + env(safe-area-inset-right));
+
+      /* Hidden during the first two screens. */
+      animation: back-to-top-show linear both;
+      animation-timeline: scroll(root);
+      animation-range: 200dvh calc(200dvh + 1px);
+    }
+
+    /* The design kit shows it in place, without waiting for the scroll. */
+    :host([data-force-preview]) {
+      position: static;
+      animation: none;
+    }
+
+    @keyframes back-to-top-show {
+      from {
+        visibility: hidden;
+        opacity: 0;
+      }
+
+      to {
+        visibility: visible;
+        opacity: 1;
+      }
+    }
+  }
+}

@@ -1,0 +1,61 @@
+@layer components {
+  /* Room for the button of the filters, which floats over the end of the list. */
+  :host {
+    padding-block-end: var(--mu-size-bottom-bar);
+  }
+
+  .layout {
+    display: grid;
+    gap: var(--mu-space-8);
+    min-inline-size: 0;
+  }
+
+  .side {
+    display: none;
+  }
+
+  .results {
+    min-inline-size: 0;
+  }
+
+  .toolbar {
+    display: grid;
+    gap: var(--mu-space-4);
+    align-items: end;
+  }
+
+  /* On narrow screens the filters live in a drawer, behind a button within reach. */
+  .open-filters {
+    position: fixed;
+    z-index: var(--mu-layer-sticky);
+    inset-block-end: calc(var(--mu-size-bottom-bar) + env(safe-area-inset-bottom));
+
+    /* In the middle: the corner at the end is the one of «back to top». */
+    inset-inline-start: 50%;
+    translate: -50% 0;
+  }
+
+  @media (--mu-md) {
+    .toolbar {
+      grid-template-columns: minmax(0, 1fr) 14rem;
+    }
+  }
+
+  @media (--mu-lg) {
+    :host {
+      padding-block-end: 0;
+    }
+
+    .layout {
+      grid-template-columns: 18rem minmax(0, 1fr);
+    }
+
+    .side {
+      display: block;
+    }
+
+    .open-filters {
+      display: none;
+    }
+  }
+}

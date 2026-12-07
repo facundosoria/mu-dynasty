@@ -1,0 +1,163 @@
+<views:PanelWindow x:Class="MuDynasty.Launcher.App.Views.SettingsWindow"
+                   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:c="clr-namespace:MuDynasty.Launcher.App.Controls"
+                   xmlns:res="clr-namespace:MuDynasty.Launcher.App.Resources"
+                   xmlns:views="clr-namespace:MuDynasty.Launcher.App.Views"
+                   Title="{x:Static res:Strings.SettingsTitle}"
+                   AutomationProperties.Name="{x:Static res:Strings.SettingsTitle}">
+  <DockPanel Margin="{StaticResource Umbra.Space.Top14}">
+    <Border DockPanel.Dock="Bottom"
+            BorderBrush="{StaticResource Umbra.Brush.BorderSubtle}"
+            BorderThickness="{StaticResource Umbra.Space.TopLine}"
+            Padding="{StaticResource Umbra.Space.ActionsTop}">
+      <DockPanel>
+        <Button DockPanel.Dock="Right"
+                Style="{StaticResource Umbra.Button.Primary}"
+                Content="{x:Static res:Strings.Save}"
+                AutomationProperties.Name="{x:Static res:Strings.Save}"
+                Command="{Binding SaveCommand}"
+                IsDefault="True"
+                TabIndex="11" />
+        <Button DockPanel.Dock="Right"
+                Margin="{StaticResource Umbra.Space.Right12}"
+                Style="{StaticResource Umbra.Button}"
+                Content="{x:Static res:Strings.Cancel}"
+                AutomationProperties.Name="{x:Static res:Strings.Cancel}"
+                Command="ApplicationCommands.Close"
+                TabIndex="10" />
+        <StackPanel VerticalAlignment="Center">
+          <TextBlock Style="{StaticResource Umbra.Hint}" HorizontalAlignment="Left" Text="{Binding Hint}" />
+          <TextBlock x:Name="Notice"
+                     Style="{StaticResource Umbra.Hint}"
+                     HorizontalAlignment="Left"
+                     Foreground="{StaticResource Umbra.Brush.RoseLight}"
+                     Text="{Binding Error}"
+                     Visibility="{Binding Text, RelativeSource={RelativeSource Self}, Converter={StaticResource Umbra.Presence}}" />
+        </StackPanel>
+      </DockPanel>
+    </Border>
+
+    <Grid>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition />
+        <ColumnDefinition Width="{StaticResource Umbra.Length.ColumnGap}" />
+        <ColumnDefinition />
+      </Grid.ColumnDefinitions>
+
+      <StackPanel IsEnabled="{Binding GameAvailable}">
+        <c:SpacedText Style="{StaticResource Umbra.GroupTitle}" Text="{x:Static res:Strings.SettingsGame}" />
+
+        <TextBlock Style="{StaticResource Umbra.FieldLabel}" Text="{x:Static res:Strings.SettingsResolution}" />
+        <ComboBox Style="{StaticResource Umbra.Combo}"
+                  Margin="{StaticResource Umbra.Space.Bottom12}"
+                  ItemsSource="{Binding Resolutions}"
+                  SelectedItem="{Binding Resolution}"
+                  AutomationProperties.Name="{x:Static res:Strings.SettingsResolution}"
+                  TabIndex="0" />
+
+        <TextBlock Style="{StaticResource Umbra.FieldLabel}" Text="{x:Static res:Strings.SettingsScreen}" />
+        <UniformGrid Columns="2" Margin="{StaticResource Umbra.Space.Bottom12}">
+          <RadioButton Style="{StaticResource Umbra.Segment}"
+                       GroupName="Screen"
+                       Content="{x:Static res:Strings.SettingsWindowed}"
+                       IsChecked="{Binding Windowed}"
+                       AutomationProperties.Name="{x:Static res:Strings.SettingsWindowed}"
+                       TabIndex="1" />
+          <RadioButton Style="{StaticResource Umbra.Segment}"
+                       GroupName="Screen"
+                       Content="{x:Static res:Strings.SettingsFullScreen}"
+                       IsChecked="{Binding FullScreen}"
+                       AutomationProperties.Name="{x:Static res:Strings.SettingsFullScreen}"
+                       TabIndex="2" />
+        </UniformGrid>
+
+        <TextBlock Style="{StaticResource Umbra.FieldLabel}" Text="{x:Static res:Strings.SettingsLanguage}" />
+        <ComboBox Style="{StaticResource Umbra.Combo}"
+                  Margin="{StaticResource Umbra.Space.Bottom12}"
+                  ItemsSource="{Binding Languages}"
+                  SelectedItem="{Binding Language}"
+                  AutomationProperties.Name="{x:Static res:Strings.SettingsLanguage}"
+                  TabIndex="3" />
+
+        <TextBlock Style="{StaticResource Umbra.FieldLabel}" Text="{x:Static res:Strings.SettingsSound}" />
+        <DockPanel Margin="{StaticResource Umbra.Space.Bottom12}">
+          <TextBlock DockPanel.Dock="Right"
+                     Width="{StaticResource Umbra.Size.SliderOutputWidth}"
+                     TextAlignment="Right"
+                     VerticalAlignment="Center"
+                     FontSize="{StaticResource Umbra.Text.Small}"
+                     Text="{Binding SoundText}" />
+          <Slider Style="{StaticResource Umbra.Slider}"
+                  Margin="{StaticResource Umbra.Space.Right12}"
+                  Value="{Binding SoundVolume}"
+                  AutomationProperties.Name="{x:Static res:Strings.SettingsSound}"
+                  TabIndex="4" />
+        </DockPanel>
+
+        <TextBlock Style="{StaticResource Umbra.FieldLabel}" Text="{x:Static res:Strings.SettingsMusic}" />
+        <DockPanel>
+          <TextBlock DockPanel.Dock="Right"
+                     Width="{StaticResource Umbra.Size.SliderOutputWidth}"
+                     TextAlignment="Right"
+                     VerticalAlignment="Center"
+                     FontSize="{StaticResource Umbra.Text.Small}"
+                     Text="{Binding MusicText}" />
+          <Slider Style="{StaticResource Umbra.Slider}"
+                  Margin="{StaticResource Umbra.Space.Right12}"
+                  Value="{Binding MusicVolume}"
+                  AutomationProperties.Name="{x:Static res:Strings.SettingsMusic}"
+                  TabIndex="5" />
+        </DockPanel>
+      </StackPanel>
+
+      <StackPanel Grid.Column="2">
+        <c:SpacedText Style="{StaticResource Umbra.GroupTitle}" Text="{x:Static res:Strings.SettingsLauncher}" />
+
+        <TextBlock Style="{StaticResource Umbra.FieldLabel}" Text="{x:Static res:Strings.SettingsFolder}" />
+        <DockPanel Margin="{StaticResource Umbra.Space.Bottom12}">
+          <!-- Moving the installation needs the engine; the first version only shows the folder. -->
+          <Button DockPanel.Dock="Right"
+                  Height="{StaticResource Umbra.Size.FieldHeight}"
+                  Margin="{StaticResource Umbra.Space.Left8}"
+                  Style="{StaticResource Umbra.Button}"
+                  Content="{x:Static res:Strings.SettingsChangeFolder}"
+                  AutomationProperties.Name="{x:Static res:Strings.SettingsChangeFolder}"
+                  IsEnabled="False" />
+          <Border Height="{StaticResource Umbra.Size.FieldHeight}"
+                  Background="{StaticResource Umbra.Brush.Obsidian}"
+                  BorderBrush="{StaticResource Umbra.Brush.BorderControl}"
+                  BorderThickness="1"
+                  Padding="{StaticResource Umbra.Space.Field}">
+            <TextBlock VerticalAlignment="Center"
+                       FontSize="{StaticResource Umbra.Text.Small}"
+                       TextTrimming="CharacterEllipsis"
+                       Text="{Binding InstallFolder, Mode=OneWay}" />
+          </Border>
+        </DockPanel>
+
+        <TextBlock Style="{StaticResource Umbra.FieldLabel}" Text="{x:Static res:Strings.SettingsSpeed}" />
+        <ComboBox Style="{StaticResource Umbra.Combo}"
+                  Margin="{StaticResource Umbra.Space.Bottom12}"
+                  ItemsSource="{Binding SpeedLimits}"
+                  SelectedItem="{Binding SpeedLimit}"
+                  AutomationProperties.Name="{x:Static res:Strings.SettingsSpeed}"
+                  TabIndex="6" />
+
+        <CheckBox Style="{StaticResource Umbra.Switch}"
+                  Margin="{StaticResource Umbra.Space.Bottom12}"
+                  Content="{x:Static res:Strings.SettingsAnimations}"
+                  IsChecked="{Binding AnimationsEnabled}"
+                  AutomationProperties.Name="{x:Static res:Strings.SettingsAnimations}"
+                  TabIndex="7" />
+
+        <Button HorizontalAlignment="Left"
+                Style="{StaticResource Umbra.Button}"
+                Content="{x:Static res:Strings.SettingsOpenLogs}"
+                AutomationProperties.Name="{x:Static res:Strings.SettingsOpenLogs}"
+                Click="OnOpenLogsClick"
+                TabIndex="8" />
+      </StackPanel>
+    </Grid>
+  </DockPanel>
+</views:PanelWindow>

@@ -1,0 +1,89 @@
+<!--
+  Two halves, as the approved boards set them: what names the moment and what can be done about
+  it. A wide tablet puts them side by side; everywhere else one follows the other.
+-->
+<div class="hero-content">
+  <div class="hero-lead">
+    <h1 class="hero-title" [class.mu-enter-rise]="entering()">
+      <mu-logo variant="full" animated />
+    </h1>
+
+    <div class="hero-rest" [class.mu-enter-rise]="entering()">
+      @if (launch.phase() === 'live') {
+        <div class="hero-mode" [class.mu-enter-fade]="switched()">
+          @if (site.tagline(); as tagline) {
+            <p class="hero-tagline">{{ tagline }}</p>
+          }
+          @if (server.viewState().status === 'loading') {
+            <mu-skeleton class="hero-status-skeleton" />
+          } @else {
+            <mu-server-status-pill [status]="server.status()" />
+          }
+        </div>
+      } @else {
+        <div class="hero-mode">
+          <p class="mu-eyebrow" i18n>Gran apertura</p>
+          @if (opening(); as date) {
+            <mu-launch-date
+              [opensAt]="date.opensAt"
+              [timeZone]="date.timeZone"
+              [confirmed]="launch.confirmed()"
+            />
+          } @else if (launch.viewState().status === 'loading') {
+            <mu-skeleton class="hero-date-skeleton" shape="block" />
+          } @else {
+            <p class="hero-unknown mu-display" i18n>Fecha a confirmar</p>
+          }
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="hero-call" [class.mu-enter-rise]="entering()">
+    @if (launch.phase() === 'live') {
+      <div class="hero-actions" [class.mu-enter-fade]="switched()">
+        <a mu-button routerLink="/descargas" i18n>Descargar cliente</a>
+        <a mu-button variant="glow" routerLink="/registro" muPreloadOnContact i18n>Crear cuenta</a>
+      </div>
+    } @else {
+      @if (opening()) {
+        <mu-launch-countdown size="lg" [remaining]="launch.remaining()" />
+      } @else if (launch.viewState().status === 'loading') {
+        <mu-skeleton class="hero-countdown-skeleton" shape="block" />
+      }
+      <div class="hero-actions">
+        <a mu-button routerLink="/registro" muPreloadOnContact i18n>Pre-registrarme</a>
+        @if (opening(); as date) {
+          @if (launch.confirmed()) {
+            <button
+              mu-button
+              variant="outline"
+              type="button"
+              (click)="addToCalendar(date.opensAt)"
+              i18n
+            >
+              Agregar al calendario
+            </button>
+          }
+        }
+      </div>
+    }
+
+    <nav class="hero-quick" aria-label="Accesos rápidos" i18n-aria-label>
+      @if (launch.phase() === 'live') {
+        <a mu-button variant="quiet" routerLink="/ranking">
+          <mu-icon name="crown" />
+          <ng-container i18n>Ver ranking</ng-container>
+        </a>
+      } @else {
+        <a mu-button variant="quiet" routerLink="/descargas">
+          <mu-icon name="download" />
+          <ng-container i18n>Descargar cliente</ng-container>
+        </a>
+      }
+      @if (site.community(); as community) {
+        <mu-community-links [community]="community" />
+      }
+    </nav>
+  </div>
+</div>

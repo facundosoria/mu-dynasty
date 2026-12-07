@@ -1,0 +1,108 @@
+@layer components {
+  :host {
+    display: flex;
+    min-inline-size: 0;
+  }
+
+  .choices {
+    display: grid;
+    gap: var(--mu-space-4);
+    align-items: end;
+  }
+
+  .columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--mu-space-6);
+    align-items: start;
+  }
+
+  .columns > * {
+    min-inline-size: 0;
+  }
+
+  .title {
+    font-size: var(--mu-font-size-heading-sm);
+  }
+
+  .subtitle {
+    font-size: var(--mu-font-size-body-lg);
+  }
+
+  .pieces {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(9rem, 100%), 1fr));
+    gap: var(--mu-space-3);
+    padding: 0;
+  }
+
+  .pieces li {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mu-space-1);
+    align-items: center;
+    min-inline-size: 0;
+    padding: var(--mu-space-3);
+    background: var(--mu-color-bg-surface);
+    border: var(--mu-shape-border) solid var(--mu-color-border-default);
+    text-align: center;
+  }
+
+  .pieces a {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mu-space-2);
+    align-items: center;
+    max-inline-size: 100%;
+  }
+
+  .name {
+    overflow-wrap: anywhere;
+  }
+
+  .pieces strong {
+    margin-block-start: auto;
+    font-size: var(--mu-font-size-heading-sm);
+  }
+
+  mu-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mu-space-4);
+  }
+
+  .gain {
+    color: var(--mu-color-text-accent);
+    font-weight: var(--mu-font-weight-semibold);
+  }
+
+  .sum div {
+    display: flex;
+    gap: var(--mu-space-4);
+    justify-content: space-between;
+    padding-block: var(--mu-space-1);
+    border-block-end: var(--mu-shape-border) solid var(--mu-color-border-subtle);
+  }
+
+  .sum dd {
+    margin: 0;
+    font-weight: var(--mu-font-weight-semibold);
+  }
+
+  tr.is-current {
+    background: var(--mu-color-bg-surface-strong);
+    box-shadow: inset var(--mu-space-1) 0 0 var(--mu-color-border-active);
+  }
+
+  @media (--mu-md) {
+    .choices {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
+
+  @media (--mu-lg) {
+    .columns {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    }
+  }
+}

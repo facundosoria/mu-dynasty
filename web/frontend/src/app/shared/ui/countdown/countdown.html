@@ -1,0 +1,15 @@
+<!-- The cells are drawn digit by digit, so assistive technology reads the sentence below. -->
+<div class="cells" role="timer" aria-live="off" [attr.aria-label]="label()">
+  @for (cell of cells(); track cell.unit) {
+    <div class="cell" aria-hidden="true">
+      <span class="surface mu-cut-facet"></span>
+      <span class="figure mu-display">
+        @for (digit of cell.digits; track digit.place) {
+          <mu-rolling-digit [value]="digit.value" />
+        }
+      </span>
+      <span class="unit">{{ cell.label }}</span>
+    </div>
+  }
+</div>
+<p class="mu-sr-only" aria-live="polite" aria-atomic="true">{{ spoken() }}</p>

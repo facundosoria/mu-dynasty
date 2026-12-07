@@ -1,0 +1,44 @@
+{
+  "shape": {
+    "cut": {
+      "$type": "dimension",
+      "sm": {
+        "$value": "0.625rem"
+      },
+      "md": {
+        "$value": "0.75rem"
+      },
+      "lg": {
+        "$value": "0.875rem"
+      },
+      "xl": {
+        "$value": "1.125rem"
+      }
+    },
+    "border": {
+      "$type": "dimension",
+      "$value": "1px"
+    },
+    "focus": {
+      "$type": "dimension",
+      "width": {
+        "$value": "2px"
+      },
+      "offset": {
+        "$value": "3px"
+      }
+    }
+  },
+  "glow": {
+    "$type": "shadow",
+    "button": {
+      "$value": "0 0 16px {color.glow.outer}, inset 0 0 10px {color.glow.inner}"
+    },
+    "cell": {
+      "$value": "inset 0 0 22px {color.glow.inner-soft}"
+    },
+    "hover": {
+      "$value": "inset 0 0 14px {color.glow.inner}"
+    }
+  }
+}

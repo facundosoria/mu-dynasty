@@ -1,0 +1,9 @@
+<span
+  class="surface"
+  [class.mu-cut-slant]="variant() === 'primary' || variant() === 'glow'"
+  aria-hidden="true"
+></span>
+@if (loading()) {
+  <mu-icon class="spinner" name="refresh" size="sm" />
+}
+<ng-content />

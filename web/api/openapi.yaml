@@ -1,0 +1,1548 @@
+openapi: 3.1.0
+info:
+  title: MU Dynasty Web API
+  version: 1.0.0
+  summary: API pública de la web de MU Dynasty · Reforge.
+  description: |
+    Contrato único entre el front (Angular) y el back (Spring Boot). En la Etapa A lo
+    implementa el servidor de mocks; en la Etapa B, el back real.
+
+    Reglas generales:
+    - Todas las rutas cuelgan de `/api`.
+    - Es una API pública y sin sesión: no hay autenticación en esta versión.
+    - Los errores usan `application/problem+json` (RFC 9457) con el esquema `ProblemDetail`.
+    - Las fechas son ISO 8601 en UTC (`2027-01-16T00:00:00Z`).
+    - Los listados paginados devuelven `items`, `page`, `size`, `totalItems` y `totalPages`.
+      La primera página es la 1.
+    - Los campos `...Html` vienen saneados por el servidor con una lista de etiquetas
+      permitidas (ver `04-contrato.md`).
+    - Cambios compatibles (campos nuevos opcionales, operaciones nuevas) no cambian la
+      versión mayor. Un cambio incompatible crea `/api/v2`.
+  license:
+    name: MIT
+    identifier: MIT
+servers:
+  - url: /api
+    description: Mismo origen que el sitio.
+# API pública: ninguna operación pide credenciales. Se declara de forma explícita.
+security: []
+tags:
+  - name: site
+    description: Apertura y ajustes generales del sitio.
+  - name: server
+    description: Estado, datos clave e información del servidor de juego.
+  - name: events
+    description: Calendario de eventos del juego.
+  - name: news
+    description: Noticias.
+  - name: content
+    description: Páginas de texto y preguntas frecuentes.
+  - name: ranking
+    description: Rankings de personajes, guilds y PK.
+  - name: downloads
+    description: Descargas del cliente y manifiesto para el launcher.
+  - name: accounts
+    description: Registro de cuentas del juego.
+
+paths:
+  /launch:
+    get:
+      tags: [site]
+      operationId: getLaunch
+      summary: Fecha de apertura, fase del sitio y hora del servidor.
+      description: |
+        La fase la decide el servidor comparando `opensAt` con su reloj. El front calcula la
+        cuenta regresiva contra `serverTime`, no contra el reloj del jugador.
+        No se guarda en caché compartida.
+      responses:
+        '200':
+          description: Datos de la apertura.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Launch'
+              example:
+                opensAt: '2027-01-16T00:00:00Z'
+                confirmed: false
+                phase: pre-launch
+                serverTime: '2026-11-30T15:00:00Z'
+                timeZone: America/Argentina/Buenos_Aires
+        default:
+          $ref: '#/components/responses/Problem'
+
+  /site:
+    get:
+      tags: [site]
+      operationId: getSiteSettings
+      summary: Enlaces de comunidad, aviso superior y funciones activas.
+      responses:
+        '200':
+          description: Ajustes del sitio.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SiteSettings'
+              example:
+                tagline: Un MU de Season 6 con refinamiento propio y sin resets.
+                community:
+                  discordUrl: https://discord.gg/ejemplo
+                  discordMembers: null
+                  whatsappChannelUrl: https://whatsapp.com/channel/ejemplo
+                announcement:
+                  id: launch-2027-01
+                  kind: launch
+                  text: null
+                  link:
+                    label: Pre-registrate
+                    href: /registro
+                features:
+                  registration: true
+                  launcher: false
+                turnstileSiteKey: 1x00000000000000000000AA
+        default:
+          $ref: '#/components/responses/Problem'
+
+  /server/status:
+    get:
+      tags: [server]
+      operationId: getServerStatus
+      summary: Estado en vivo del servidor de juego.
+      description: El back lo guarda en caché 15 segundos.
+      responses:
+        '200':
+          description: Estado actual.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServerStatus'
+              example:
+                state: online
+                playersOnline: 184
+                capacity: 1000
+                updatedAt: '2027-01-20T02:14:05Z'
+        default:
+          $ref: '#/components/responses/Problem'
+
+  /server/facts:
+    get:
+      tags: [server]
+      operationId: getServerFacts
+      summary: Datos clave para la franja de la portada.
+      description: Entre 4 y 6 datos, en el orden en que se muestran.
+      responses:
+        '200':
+          description: Datos clave.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServerFacts'
+              example:
+                facts:
+                  - { key: version, label: Versión, value: Season 6 Ep. 3 }
+                  - { key: experience, label: Experiencia, value: 500% }
+                  - { key: master-experience, label: Exp. master, value: 20% }
+                  - { key: drop, label: Drop, value: 70% }
+                  - { key: max-level, label: Nivel máximo, value: '400' }
+        default:
+          $ref: '#/components/responses/Problem'
+
+  /server/info:
+    get:
+      tags: [server]
+      operationId: getServerInfo
+      summary: Rates, versión, clases, mapas y comandos para la página Información.
+      responses:
+        '200':
+          description: Información del servidor.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServerInfo'
+              example:
+                version:
+                  season: 6
+                  episode: 3
+                  label: Season 6 Ep. 3
+                rates:
+                  - { key: experience, label: Experiencia, value: 500% , note: null }
+                  - { key: master-experience, label: Experiencia master, value: 20%, note: null }
+                  - { key: drop, label: Drop, value: 70%, note: null }
+                  - { key: max-level, label: Nivel máximo, value: '400', note: null }
+                  - { key: max-master-level, label: Nivel master máximo, value: '400', note: null }
+                  - { key: resets, label: Resets, value: Sin resets, note: El progreso es por nivel y nivel master. }
+                classes:
+                  - family: dk
+                    name: Dark Knight
+                    evolutions: [Blade Knight, Blade Master]
+                  - family: dw
+                    name: Dark Wizard
+                    evolutions: [Soul Master, Grand Master]
+                maps: [Lorencia, Noria, Devias, Dungeon, Lost Tower, Atlans, Tarkan, Icarus]
+                commands:
+                  - command: /post
+                    usage: /post <mensaje>
+                    description: Manda un mensaje a todo el servidor.
+                    cost: null
+                  - command: /pkclear
+                    usage: /pkclear
+                    description: Limpia el estado PK.
+                    cost: A confirmar
+        default:
+          $ref: '#/components/responses/Problem'
+
+  /events:
+    get:
+      tags: [events]
+      operationId: listEvents
+      summary: Eventos del juego con su próximo inicio y sus horarios.
+      description: Ordenados por `nextStartsAt` ascendente; los que no tienen próximo inicio van al final.
+      responses:
+        '200':
+          description: Calendario de eventos.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventSchedule'
+              example:
+                serverTime: '2027-01-20T02:14:05Z'
+                timeZone: America/Argentina/Buenos_Aires
+                events:
+                  - id: blood-castle
+                    name: Blood Castle
+                    kind: mini-game
+                    description: Entrá con tu Cloak of Invisibility y rescatá el arma del arcángel.
+                    nextStartsAt: '2027-01-20T04:00:00Z'
+                    durationMinutes: 20
+                    timesOfDay: ['01:00', '05:00', '09:00', '13:00', '17:00', '21:00']
+                  - id: golden-invasion
+                    name: Invasión Golden
+                    kind: invasion
+                    description: Monstruos dorados aparecen en los mapas principales.
+                    nextStartsAt: '2027-01-20T03:30:00Z'
+                    durationMinutes: 30
+                    timesOfDay: ['00:30', '04:30', '08:30', '12:30', '16:30', '20:30']
+        default:
+          $ref: '#/components/responses/Problem'
+
+  /events/next:
+    get:
+      tags: [events]
+      operationId: getNextEvent
+      summary: El evento más cercano, para la portada.
+      responses:
+        '200':
+          description: Próximo evento; `event` es `null` si no hay ninguno programado.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NextEvent'
+              example:
+                serverTime: '2027-01-20T02:14:05Z'
+                event:
+                  id: golden-invasion
+                  name: Invasión Golden
+                  kind: invasion
+                  description: Monstruos dorados aparecen en los mapas principales.
+                  nextStartsAt: '2027-01-20T03:30:00Z'
+                  durationMinutes: 30
+                  timesOfDay: ['00:30', '04:30', '08:30', '12:30', '16:30', '20:30']
+        default:
+          $ref: '#/components/responses/Problem'
+
+  /news:
+    get:
+      tags: [news]
+      operationId: listNews
+      summary: Listado de noticias, de la más nueva a la más vieja.
+      description: La nota destacada (`featured`) va primero si está en la página 1.
+      parameters:
+        - name: category
+          in: query
+          required: false
+          schema:
+            $ref: '#/components/schemas/NewsCategory'
+        - $ref: '#/components/parameters/Page'
+        - name: size
+          in: query
+          required: false
+          description: Notas por página.
+          schema: { type: integer, minimum: 1, maximum: 24, default: 12 }
+      responses:
+        '200':
+          description: Página de noticias.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NewsPage'
+              example:
+                page: 1
+                size: 12
+                totalItems: 1
+                totalPages: 1
+                items:
+                  - slug: anunciamos-la-gran-apertura
+                    title: Anunciamos la gran apertura
+                    category: novedades
+                    publishedAt: '2026-12-01T15:00:00Z'
+                    excerpt: MU Dynasty · Reforge abre sus puertas en enero. Te contamos qué vas a encontrar.
+                    cover:
+                      src: /img/news/gran-apertura.avif
+                      alt: La elfa de MU Dynasty frente a la tormenta
+                      width: 1280
+                      height: 720
+                    featured: true
+        '400':
+          $ref: '#/components/responses/ValidationProblem'
+        default:
+          $ref: '#/components/responses/Problem'
+
+  /news/{slug}:
+    get:
+      tags: [news]
+      operationId: getNewsArticle
+      summary: Una nota completa.
+      parameters:
+        - $ref: '#/components/parameters/Slug'
+      responses:
+        '200':
+          description: La nota.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NewsArticle'
+              example:
+                slug: anunciamos-la-gran-apertura
+                title: Anunciamos la gran apertura
+                category: novedades
+                publishedAt: '2026-12-01T15:00:00Z'
+                excerpt: MU Dynasty · Reforge abre sus puertas en enero. Te contamos qué vas a encontrar.
+                cover:
+                  src: /img/news/gran-apertura.avif
+                  alt: La elfa de MU Dynasty frente a la tormenta
+                  width: 1280
+                  height: 720
+                featured: true
+                readingMinutes: 3
+                bodyHtml: '<p>El servidor abre en enero.</p><h2 id="que-trae">Qué trae</h2><p>Refinamiento por tier y <a href="/wiki/ancient">38 ancient sets</a>.</p>'
+                callToAction:
+                  label: Pre-registrarme
+                  href: /registro
+                related: []
+        '404':
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/responses/Problem'
+
+  /pages/{slug}:
+    get:
+      tags: [content]
+      operationId: getContentPage
+      summary: Una página de texto (sistema, reglas, términos, privacidad).
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/ContentPageSlug'
+      responses:
+        '200':
+          description: La página.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContentPage'
+              example:
+                slug: reglas
+                title: Reglas del servidor
+                updatedAt: '2026-11-30T00:00:00Z'
+                toc:
+                  - { id: cuentas, text: Cuentas, level: 2 }
+                bodyHtml: '<h2 id="cuentas">Cuentas</h2><ol><li>Una cuenta por persona para eventos y rankings.</li></ol>'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/responses/Problem'
+
+  /faq:
+    get:
+      tags: [content]
+      operationId: listFaq
+      summary: Preguntas frecuentes.
+      parameters:
+        - name: topic
+          in: query
+          required: false
+          description: Filtra por tema. Sin valor, devuelve todas.
+          schema:
+            $ref: '#/components/schemas/FaqTopic'
+        - name: featured
+          in: query
+          required: false
+          description: Con `true`, solo las que van en la portada.
+          schema: { type: boolean }
+      responses:
+        '200':
+          description: Lista de preguntas, en orden editorial.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Faq'
+              example:
+                items:
+                  - id: es-gratis
+                    topic: general
+                    question: ¿Es gratis?
+                    answerHtml: '<p>Sí. Jugar es gratis; las donaciones son voluntarias.</p>'
+                    featured: true
+                  - id: hay-resets
+                    topic: general
+                    question: ¿Hay resets?
+                    answerHtml: '<p>No. El progreso es por nivel y nivel master, los dos hasta 400.</p>'
+                    featured: true
+        default:
+          $ref: '#/components/responses/Problem'
+
+  /ranking/characters:
+    get:
+      tags: [ranking]
+      operationId: listCharacterRanking
+      summary: Ranking de personajes por nivel + nivel master.
+      description: |
+        Orden: `level + masterLevel` descendente; a igualdad, experiencia descendente y
+        después el personaje creado antes. Nunca expone cuenta, email ni IP.
+      parameters:
+        - name: class
+          in: query
+          required: false
+          description: Familia de clase.
+          schema:
+            $ref: '#/components/schemas/ClassFamily'
+        - name: online
+          in: query
+          required: false
+          description: Con `true`, solo personajes conectados. Se ignora si `onlineKnown` es `false`.
+          schema: { type: boolean }
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/RankingSize'
+      responses:
+        '200':
+          description: Página del ranking.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CharacterRankingPage'
+              example:
+                page: 1
+                size: 50
+                totalItems: 2
+                totalPages: 1
+                updatedAt: '2027-01-20T02:10:00Z'
+                onlineKnown: true
+                items:
+                  - rank: 1
+                    name: Aldara
+                    class: { family: elf, name: High Elf }
+                    level: 400
+                    masterLevel: 212
+                    guild: { name: Umbra, logo: '0000000000111100012222100123321001233210012222100011110000000000' }
+                    online: true
+                  - rank: 2
+                    name: Korven
+                    class: { family: dk, name: Blade Master }
+                    level: 400
+                    masterLevel: 198
+                    guild: null
+                    online: false
+        '400':
+          $ref: '#/components/responses/ValidationProblem'
+        default:
+          $ref: '#/components/responses/Problem'
+
+  /ranking/characters/{name}:
+    get:
+      tags: [ranking]
+      operationId: getCharacterRank
+      summary: Puesto de un personaje, para la búsqueda por nombre.
+      description: |
+        Devuelve el puesto dentro del ranking con los mismos filtros. El front calcula la
+        página como `ceil(rank / size)`. La búsqueda no distingue mayúsculas.
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/CharacterName'
+        - name: class
+          in: query
+          required: false
+          schema:
+            $ref: '#/components/schemas/ClassFamily'
+      responses:
+        '200':
+          description: La fila del personaje con su puesto.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CharacterRankEntry'
+              example:
+                rank: 57
+                name: Korven
+                class: { family: dk, name: Blade Master }
+                level: 388
+                masterLevel: 0
+                guild: null
+                online: false
+        '404':
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/responses/Problem'
+
+  /ranking/guilds:
+    get:
+      tags: [ranking]
+      operationId: listGuildRanking
+      summary: Ranking de guilds por la suma de nivel + nivel master de sus miembros.
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/RankingSize'
+      responses:
+        '200':
+          description: Página del ranking de guilds.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GuildRankingPage'
+              example:
+                page: 1
+                size: 50
+                totalItems: 1
+                totalPages: 1
+                updatedAt: '2027-01-20T02:10:00Z'
+                items:
+                  - rank: 1
+                    name: Umbra
+                    logo: '0000000000111100012222100123321001233210012222100011110000000000'
+                    master: Aldara
+                    members: 24
+                    score: 11840
+        '400':
+          $ref: '#/components/responses/ValidationProblem'
+        default:
+          $ref: '#/components/responses/Problem'
+
+  /ranking/pk:
+    get:
+      tags: [ranking]
+      operationId: listPkRanking
+      summary: Ranking de asesinos o de héroes.
+      description: |
+        `kind=killers`: personajes con muertes, por `kills` descendente.
+        `kind=heroes`: personajes en estado héroe, primero `hero`, después `light-hero`, y
+        dentro de cada uno por nivel + nivel master.
+      parameters:
+        - name: kind
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/PkRankingKind'
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/RankingSize'
+      responses:
+        '200':
+          description: Página del ranking PK.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PkRankingPage'
+              example:
+                page: 1
+                size: 50
+                totalItems: 1
+                totalPages: 1
+                updatedAt: '2027-01-20T02:10:00Z'
+                items:
+                  - rank: 1
+                    name: Morgath
+                    class: { family: mg, name: Duel Master }
+                    guild: null
+                    kills: 37
+                    state: killer-2
+        '400':
+          $ref: '#/components/responses/ValidationProblem'
+        default:
+          $ref: '#/components/responses/Problem'
+
+  /downloads:
+    get:
+      tags: [downloads]
+      operationId: getDownloads
+      summary: Archivos de descarga y requisitos.
+      description: Los archivos no los sirve la web; `url` apunta al alojamiento externo (MEGA).
+      responses:
+        '200':
+          description: Descargas disponibles.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Downloads'
+              example:
+                client:
+                  kind: full-client
+                  name: Cliente completo
+                  version: 1.0.0
+                  releasedAt: '2027-01-10T00:00:00Z'
+                  sizeBytes: 1932735283
+                  url: https://mega.nz/file/ejemplo
+                  host: MEGA
+                  sha256: 9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08
+                patch: null
+                launcher: null
+                requirements:
+                  minimum: { os: Windows 10 de 64 bits, cpu: Dual core de 2 GHz, ram: 4 GB, gpu: Compatible con OpenGL 3.3, storage: 4 GB }
+                  recommended: { os: Windows 11, cpu: Quad core de 3 GHz, ram: 8 GB, gpu: GeForce GTX 1050 o similar, storage: 6 GB en SSD }
+        default:
+          $ref: '#/components/responses/Problem'
+
+  /client/manifest:
+    get:
+      tags: [downloads]
+      operationId: getClientManifest
+      summary: Manifiesto de archivos del cliente, para el launcher.
+      description: |
+        Lo consume el launcher (proyecto aparte), no la web. Responde 404 mientras
+        `features.launcher` sea `false`.
+      responses:
+        '200':
+          description: Manifiesto de la versión vigente.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+            ETag:
+              $ref: '#/components/headers/ETag'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClientManifest'
+              example:
+                version: 1.0.1
+                releasedAt: '2027-01-18T00:00:00Z'
+                files:
+                  - path: Main.exe
+                    sizeBytes: 8421376
+                    sha256: 2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae
+                    url: https://descargas.ejemplo/1.0.1/Main.exe
+        '404':
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/responses/Problem'
+
+  /accounts:
+    post:
+      tags: [accounts]
+      operationId: createAccount
+      summary: Crea una cuenta del juego.
+      description: |
+        El back valida, verifica Turnstile, consulta contraseñas filtradas y recién entonces
+        le pide la cuenta al servidor de juego. La contraseña nunca se guarda ni se registra
+        en la web.
+
+        `Idempotency-Key` es un UUID que el front genera una vez por intento de envío: si el
+        usuario toca dos veces o la red reintenta, se devuelve la misma respuesta sin crear
+        otra cuenta.
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateAccountRequest'
+            example:
+              loginName: aldara01
+              email: aldara@example.com
+              password: una-clave-larga-1
+              acceptedTerms: true
+              turnstileToken: XXXX.DUMMY.TOKEN.XXXX
+      responses:
+        '201':
+          description: Cuenta creada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountCreated'
+              example:
+                loginName: aldara01
+                createdAt: '2026-12-02T18:30:00Z'
+        '400':
+          $ref: '#/components/responses/ValidationProblem'
+        '409':
+          description: El nombre de usuario ya existe (`code` = `login-name-taken`).
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/LoginNameTakenProblem'
+              example:
+                type: https://mudynasty.example/problems/login-name-taken
+                title: Ese usuario ya existe
+                status: 409
+                code: login-name-taken
+                detail: Elegí otro nombre de usuario.
+                instance: /api/accounts
+                traceId: 4bf92f3577b34da6a3ce929d0e0e4736
+                suggestions: [aldara02, aldara77, aldaraxx]
+        '422':
+          description: |
+            El pedido es válido pero se rechaza. `code` puede ser `password-compromised`
+            (la contraseña aparece en filtraciones conocidas) o `turnstile-failed`.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+              example:
+                type: https://mudynasty.example/problems/password-compromised
+                title: Esa contraseña apareció en filtraciones
+                status: 422
+                code: password-compromised
+                detail: Elegí otra contraseña que no uses en otros sitios.
+                instance: /api/accounts
+                traceId: 4bf92f3577b34da6a3ce929d0e0e4736
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '503':
+          description: |
+            El registro no está disponible. `code` puede ser `registration-disabled`
+            (función apagada) o `game-server-unavailable`.
+          headers:
+            Retry-After:
+              $ref: '#/components/headers/RetryAfter'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+              example:
+                type: https://mudynasty.example/problems/game-server-unavailable
+                title: No pudimos crear la cuenta ahora
+                status: 503
+                code: game-server-unavailable
+                detail: Probá en unos minutos. Nada de lo que escribiste se perdió.
+                instance: /api/accounts
+                traceId: 4bf92f3577b34da6a3ce929d0e0e4736
+        default:
+          $ref: '#/components/responses/Problem'
+
+components:
+  parameters:
+    Page:
+      name: page
+      in: query
+      required: false
+      description: Número de página; la primera es 1.
+      schema: { type: integer, minimum: 1, maximum: 10000, default: 1 }
+    RankingSize:
+      name: size
+      in: query
+      required: false
+      description: Filas por página.
+      schema: { type: integer, minimum: 1, maximum: 100, default: 50 }
+    Slug:
+      name: slug
+      in: path
+      required: true
+      schema:
+        $ref: '#/components/schemas/Slug'
+
+  headers:
+    CacheControl:
+      description: Política de caché de la respuesta (ver la tabla de `04-contrato.md`).
+      schema: { type: string }
+      example: public, max-age=60, stale-while-revalidate=300
+    ETag:
+      description: Validador de la respuesta.
+      schema: { type: string }
+    RetryAfter:
+      description: Segundos a esperar antes de reintentar.
+      schema: { type: integer, minimum: 1 }
+
+  responses:
+    Problem:
+      description: Error no previsto por la operación.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetail'
+          example:
+            type: https://mudynasty.example/problems/unexpected
+            title: Algo salió mal
+            status: 500
+            code: unexpected
+            detail: null
+            instance: /api/news
+            traceId: 4bf92f3577b34da6a3ce929d0e0e4736
+    NotFound:
+      description: El recurso no existe.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetail'
+          example:
+            type: https://mudynasty.example/problems/not-found
+            title: No encontramos lo que buscás
+            status: 404
+            code: not-found
+            detail: null
+            instance: /api/news/no-existe
+            traceId: 4bf92f3577b34da6a3ce929d0e0e4736
+    ValidationProblem:
+      description: Parámetros o cuerpo inválidos.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ValidationProblemDetail'
+          example:
+            type: https://mudynasty.example/problems/validation
+            title: Hay datos para corregir
+            status: 400
+            code: validation
+            detail: null
+            instance: /api/accounts
+            traceId: 4bf92f3577b34da6a3ce929d0e0e4736
+            errors:
+              - field: loginName
+                code: pattern
+                message: Usá solo letras y números.
+    RateLimited:
+      description: Demasiados pedidos.
+      headers:
+        Retry-After:
+          $ref: '#/components/headers/RetryAfter'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetail'
+          example:
+            type: https://mudynasty.example/problems/rate-limited
+            title: Demasiados intentos
+            status: 429
+            code: rate-limited
+            detail: Esperá un momento antes de volver a intentar.
+            instance: /api/accounts
+            traceId: 4bf92f3577b34da6a3ce929d0e0e4736
+
+  schemas:
+    # ---------- Errores ----------
+    ProblemDetail:
+      type: object
+      description: Error según RFC 9457, con `code` y `traceId` como extensiones.
+      required: [type, title, status, code, detail, instance, traceId]
+      properties:
+        type:
+          type: string
+          format: uri
+          description: Identificador del tipo de problema.
+        title:
+          type: string
+          description: Resumen corto y estable, en español.
+        status:
+          type: integer
+          minimum: 400
+          maximum: 599
+        code:
+          $ref: '#/components/schemas/ProblemCode'
+        detail:
+          type: [string, 'null']
+          description: Explicación para el usuario. Nunca incluye datos internos.
+        instance:
+          type: string
+          description: Ruta del pedido que falló.
+        traceId:
+          type: [string, 'null']
+          description: Identificador de la traza, para soporte.
+    ProblemCode:
+      type: string
+      description: Código estable que el front usa para elegir el mensaje y la acción.
+      enum:
+        - validation
+        - not-found
+        - login-name-taken
+        - password-compromised
+        - turnstile-failed
+        - rate-limited
+        - registration-disabled
+        - game-server-unavailable
+        - unavailable
+        - unexpected
+    ValidationProblemDetail:
+      allOf:
+        - $ref: '#/components/schemas/ProblemDetail'
+        - type: object
+          required: [errors]
+          properties:
+            errors:
+              type: array
+              items:
+                $ref: '#/components/schemas/FieldError'
+    FieldError:
+      type: object
+      required: [field, code, message]
+      properties:
+        field:
+          type: string
+          description: Nombre del campo o del parámetro.
+        code:
+          type: string
+          description: Regla incumplida.
+          enum: [required, min-length, max-length, pattern, format, range, must-be-true]
+        message:
+          type: string
+          description: Cómo arreglarlo, en español.
+    LoginNameTakenProblem:
+      allOf:
+        - $ref: '#/components/schemas/ProblemDetail'
+        - type: object
+          required: [suggestions]
+          properties:
+            suggestions:
+              type: array
+              maxItems: 3
+              items:
+                $ref: '#/components/schemas/LoginName'
+
+    # ---------- Tipos comunes ----------
+    Slug:
+      type: string
+      pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$'
+      minLength: 1
+      maxLength: 120
+    PageMeta:
+      type: object
+      required: [page, size, totalItems, totalPages]
+      properties:
+        page: { type: integer, minimum: 1 }
+        size: { type: integer, minimum: 1 }
+        totalItems: { type: integer, minimum: 0 }
+        totalPages: { type: integer, minimum: 0 }
+    RankingPageMeta:
+      allOf:
+        - $ref: '#/components/schemas/PageMeta'
+        - type: object
+          required: [updatedAt]
+          properties:
+            updatedAt:
+              type: string
+              format: date-time
+              description: Cuándo se calculó el ranking que está en caché.
+    Link:
+      type: object
+      required: [label, href]
+      properties:
+        label: { type: string, minLength: 1, maxLength: 40 }
+        href:
+          type: string
+          description: Ruta interna (empieza con `/`) o URL `https`.
+          pattern: '^(/|https://).*$'
+    Image:
+      type: object
+      required: [src, alt, width, height]
+      properties:
+        src: { type: string }
+        alt: { type: string }
+        width: { type: integer, minimum: 1 }
+        height: { type: integer, minimum: 1 }
+    ClassFamily:
+      type: string
+      description: |
+        Familia de clase, con las mismas claves que usa la wiki:
+        dw Dark Wizard, dk Dark Knight, elf Fairy Elf, mg Magic Gladiator, dl Dark Lord,
+        sum Summoner, rf Rage Fighter.
+      enum: [dw, dk, elf, mg, dl, sum, rf]
+    CharacterClass:
+      type: object
+      required: [family, name]
+      properties:
+        family:
+          $ref: '#/components/schemas/ClassFamily'
+        name:
+          type: string
+          description: Nombre de la evolución actual.
+          examples: [Blade Master]
+    CharacterName:
+      type: string
+      minLength: 1
+      maxLength: 10
+    GuildLogo:
+      type: string
+      description: |
+        Escudo de la guild: 64 dígitos hexadecimales, uno por píxel de una grilla de 8 × 8,
+        de izquierda a derecha y de arriba hacia abajo. Cada dígito es un índice de la
+        paleta de 16 colores del juego; 0 es transparente.
+      pattern: '^[0-9a-f]{64}$'
+    GuildRef:
+      type: object
+      required: [name, logo]
+      properties:
+        name: { type: string, minLength: 1, maxLength: 8 }
+        logo:
+          $ref: '#/components/schemas/GuildLogo'
+
+    # ---------- Sitio ----------
+    Launch:
+      type: object
+      required: [opensAt, confirmed, phase, serverTime, timeZone]
+      properties:
+        opensAt:
+          type: string
+          format: date-time
+          description: Fecha y hora de la apertura.
+        confirmed:
+          type: boolean
+          description: Si es `false`, la fecha es de ejemplo y la interfaz muestra «fecha a confirmar».
+        phase:
+          $ref: '#/components/schemas/SitePhase'
+        serverTime:
+          type: string
+          format: date-time
+          description: Hora del servidor al responder.
+        timeZone:
+          type: string
+          description: Zona horaria de referencia del servidor (IANA).
+          examples: [America/Argentina/Buenos_Aires]
+    SitePhase:
+      type: string
+      enum: [pre-launch, live]
+    SiteSettings:
+      type: object
+      required: [tagline, community, announcement, features, turnstileSiteKey]
+      properties:
+        tagline:
+          type: string
+          description: Frase del servidor para el hero (modo en línea) y el pie.
+        community:
+          $ref: '#/components/schemas/Community'
+        announcement:
+          oneOf:
+            - $ref: '#/components/schemas/Announcement'
+            - type: 'null'
+        features:
+          $ref: '#/components/schemas/Features'
+        turnstileSiteKey:
+          type: string
+          description: Clave pública de Cloudflare Turnstile.
+    Community:
+      type: object
+      required: [discordUrl, discordMembers, whatsappChannelUrl]
+      properties:
+        discordUrl: { type: string, format: uri }
+        discordMembers:
+          type: [integer, 'null']
+          minimum: 0
+          description: Miembros del Discord, si se conoce.
+        whatsappChannelUrl: { type: string, format: uri }
+    Announcement:
+      type: object
+      description: |
+        Aviso de la barra superior. Con `kind: launch` el front arma el texto con la fecha
+        y los días que faltan, y `text` es `null`. En los demás casos muestra `text`.
+      required: [id, kind, text, link]
+      properties:
+        id:
+          type: string
+          description: Identifica el aviso para recordar que el usuario lo cerró.
+        kind:
+          type: string
+          enum: [launch, info, maintenance, event]
+        text:
+          type: [string, 'null']
+          maxLength: 140
+        link:
+          oneOf:
+            - $ref: '#/components/schemas/Link'
+            - type: 'null'
+    Features:
+      type: object
+      required: [registration, launcher]
+      properties:
+        registration:
+          type: boolean
+          description: Si es `false`, el formulario de registro muestra «muy pronto».
+        launcher:
+          type: boolean
+          description: Si es `true`, Descargas muestra la tarjeta del launcher.
+
+    # ---------- Servidor ----------
+    ServerStatus:
+      type: object
+      required: [state, playersOnline, capacity, updatedAt]
+      properties:
+        state:
+          type: string
+          enum: [online, offline, maintenance]
+        playersOnline: { type: integer, minimum: 0 }
+        capacity:
+          type: [integer, 'null']
+          minimum: 0
+        updatedAt: { type: string, format: date-time }
+    ServerFacts:
+      type: object
+      required: [facts]
+      properties:
+        facts:
+          type: array
+          minItems: 4
+          maxItems: 6
+          items:
+            $ref: '#/components/schemas/Fact'
+    Fact:
+      type: object
+      required: [key, label, value]
+      properties:
+        key: { type: string, pattern: '^[a-z0-9-]+$' }
+        label: { type: string, maxLength: 24 }
+        value: { type: string, maxLength: 24 }
+    ServerInfo:
+      type: object
+      required: [version, rates, classes, maps, commands]
+      properties:
+        version:
+          type: object
+          required: [season, episode, label]
+          properties:
+            season: { type: integer }
+            episode: { type: integer }
+            label: { type: string }
+        rates:
+          type: array
+          items:
+            $ref: '#/components/schemas/Rate'
+        classes:
+          type: array
+          items:
+            $ref: '#/components/schemas/ClassLine'
+        maps:
+          type: array
+          items: { type: string }
+        commands:
+          type: array
+          items:
+            $ref: '#/components/schemas/PlayerCommand'
+    Rate:
+      type: object
+      required: [key, label, value, note]
+      properties:
+        key: { type: string, pattern: '^[a-z0-9-]+$' }
+        label: { type: string }
+        value: { type: string }
+        note: { type: [string, 'null'] }
+    ClassLine:
+      type: object
+      required: [family, name, evolutions]
+      properties:
+        family:
+          $ref: '#/components/schemas/ClassFamily'
+        name: { type: string }
+        evolutions:
+          type: array
+          items: { type: string }
+    PlayerCommand:
+      type: object
+      required: [command, usage, description, cost]
+      properties:
+        command: { type: string, pattern: '^/[a-z]+$' }
+        usage: { type: string }
+        description: { type: string }
+        cost: { type: [string, 'null'] }
+
+    # ---------- Eventos ----------
+    EventSchedule:
+      type: object
+      required: [serverTime, timeZone, events]
+      properties:
+        serverTime: { type: string, format: date-time }
+        timeZone: { type: string }
+        events:
+          type: array
+          items:
+            $ref: '#/components/schemas/GameEvent'
+    NextEvent:
+      type: object
+      required: [serverTime, event]
+      properties:
+        serverTime: { type: string, format: date-time }
+        event:
+          oneOf:
+            - $ref: '#/components/schemas/GameEvent'
+            - type: 'null'
+    GameEvent:
+      type: object
+      required: [id, name, kind, description, nextStartsAt, durationMinutes, timesOfDay]
+      properties:
+        id:
+          $ref: '#/components/schemas/Slug'
+        name: { type: string }
+        kind:
+          type: string
+          enum: [mini-game, invasion, boost, other]
+        description: { type: [string, 'null'] }
+        nextStartsAt:
+          type: [string, 'null']
+          format: date-time
+        durationMinutes:
+          type: [integer, 'null']
+          minimum: 1
+        timesOfDay:
+          type: array
+          description: Horarios diarios en la zona `timeZone`, formato `HH:mm`. Vacío si no se conocen.
+          items:
+            type: string
+            pattern: '^([01]\d|2[0-3]):[0-5]\d$'
+
+    # ---------- Noticias ----------
+    NewsCategory:
+      type: string
+      enum: [novedades, eventos, mantenimiento, parches]
+    NewsSummary:
+      type: object
+      required: [slug, title, category, publishedAt, excerpt, cover, featured]
+      properties:
+        slug:
+          $ref: '#/components/schemas/Slug'
+        title: { type: string, maxLength: 120 }
+        category:
+          $ref: '#/components/schemas/NewsCategory'
+        publishedAt: { type: string, format: date-time }
+        excerpt: { type: string, maxLength: 240 }
+        cover:
+          oneOf:
+            - $ref: '#/components/schemas/Image'
+            - type: 'null'
+        featured: { type: boolean }
+    NewsPage:
+      allOf:
+        - $ref: '#/components/schemas/PageMeta'
+        - type: object
+          required: [items]
+          properties:
+            items:
+              type: array
+              items:
+                $ref: '#/components/schemas/NewsSummary'
+    NewsArticle:
+      allOf:
+        - $ref: '#/components/schemas/NewsSummary'
+        - type: object
+          required: [readingMinutes, bodyHtml, callToAction, related]
+          properties:
+            readingMinutes: { type: integer, minimum: 1 }
+            bodyHtml:
+              type: string
+              description: Cuerpo de la nota, HTML saneado.
+            callToAction:
+              oneOf:
+                - $ref: '#/components/schemas/Link'
+                - type: 'null'
+            related:
+              type: array
+              maxItems: 3
+              items:
+                $ref: '#/components/schemas/NewsSummary'
+
+    # ---------- Contenido ----------
+    ContentPageSlug:
+      type: string
+      enum: [sistema, reglas, terminos, privacidad]
+    ContentPage:
+      type: object
+      required: [slug, title, updatedAt, toc, bodyHtml]
+      properties:
+        slug:
+          $ref: '#/components/schemas/ContentPageSlug'
+        title: { type: string }
+        updatedAt: { type: string, format: date-time }
+        toc:
+          type: array
+          items:
+            $ref: '#/components/schemas/TocEntry'
+        bodyHtml: { type: string }
+    TocEntry:
+      type: object
+      required: [id, text, level]
+      properties:
+        id: { type: string, pattern: '^[a-z0-9-]+$' }
+        text: { type: string }
+        level: { type: integer, enum: [2, 3] }
+    FaqTopic:
+      type: string
+      enum: [general, descargas, cuentas, soporte]
+    Faq:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/FaqItem'
+    FaqItem:
+      type: object
+      required: [id, topic, question, answerHtml, featured]
+      properties:
+        id:
+          $ref: '#/components/schemas/Slug'
+        topic:
+          $ref: '#/components/schemas/FaqTopic'
+        question: { type: string }
+        answerHtml: { type: string }
+        featured: { type: boolean }
+
+    # ---------- Ranking ----------
+    CharacterRankEntry:
+      type: object
+      required: [rank, name, class, level, masterLevel, guild, online]
+      properties:
+        rank: { type: integer, minimum: 1 }
+        name:
+          $ref: '#/components/schemas/CharacterName'
+        class:
+          $ref: '#/components/schemas/CharacterClass'
+        level: { type: integer, minimum: 1, maximum: 400 }
+        masterLevel: { type: integer, minimum: 0, maximum: 400 }
+        guild:
+          oneOf:
+            - $ref: '#/components/schemas/GuildRef'
+            - type: 'null'
+        online: { type: boolean }
+    CharacterRankingPage:
+      allOf:
+        - $ref: '#/components/schemas/RankingPageMeta'
+        - type: object
+          required: [items, onlineKnown]
+          properties:
+            onlineKnown:
+              type: boolean
+              description: Si es `false`, no se conoce quién está conectado y la interfaz oculta la columna y el filtro.
+            items:
+              type: array
+              items:
+                $ref: '#/components/schemas/CharacterRankEntry'
+    GuildRankEntry:
+      type: object
+      required: [rank, name, logo, master, members, score]
+      properties:
+        rank: { type: integer, minimum: 1 }
+        name: { type: string, minLength: 1, maxLength: 8 }
+        logo:
+          $ref: '#/components/schemas/GuildLogo'
+        master:
+          oneOf:
+            - $ref: '#/components/schemas/CharacterName'
+            - type: 'null'
+        members: { type: integer, minimum: 1 }
+        score:
+          type: integer
+          minimum: 0
+          description: Suma de nivel + nivel master de los miembros.
+    GuildRankingPage:
+      allOf:
+        - $ref: '#/components/schemas/RankingPageMeta'
+        - type: object
+          required: [items]
+          properties:
+            items:
+              type: array
+              items:
+                $ref: '#/components/schemas/GuildRankEntry'
+    PkRankingKind:
+      type: string
+      enum: [killers, heroes]
+    PkState:
+      type: string
+      description: Estado PK del personaje.
+      enum: [hero, light-hero, commoner, warning, killer-1, killer-2]
+    PkRankEntry:
+      type: object
+      required: [rank, name, class, guild, kills, state]
+      properties:
+        rank: { type: integer, minimum: 1 }
+        name:
+          $ref: '#/components/schemas/CharacterName'
+        class:
+          $ref: '#/components/schemas/CharacterClass'
+        guild:
+          oneOf:
+            - $ref: '#/components/schemas/GuildRef'
+            - type: 'null'
+        kills: { type: integer, minimum: 0 }
+        state:
+          $ref: '#/components/schemas/PkState'
+    PkRankingPage:
+      allOf:
+        - $ref: '#/components/schemas/RankingPageMeta'
+        - type: object
+          required: [items]
+          properties:
+            items:
+              type: array
+              items:
+                $ref: '#/components/schemas/PkRankEntry'
+
+    # ---------- Descargas ----------
+    Downloads:
+      type: object
+      required: [client, patch, launcher, requirements]
+      properties:
+        client:
+          $ref: '#/components/schemas/DownloadFile'
+        patch:
+          oneOf:
+            - $ref: '#/components/schemas/DownloadFile'
+            - type: 'null'
+        launcher:
+          oneOf:
+            - $ref: '#/components/schemas/DownloadFile'
+            - type: 'null'
+        requirements:
+          type: object
+          required: [minimum, recommended]
+          properties:
+            minimum:
+              $ref: '#/components/schemas/SystemSpec'
+            recommended:
+              $ref: '#/components/schemas/SystemSpec'
+    DownloadFile:
+      type: object
+      required: [kind, name, version, releasedAt, sizeBytes, url, host, sha256]
+      properties:
+        kind:
+          type: string
+          enum: [full-client, patch, launcher]
+        name: { type: string }
+        version: { type: string, pattern: '^\d+\.\d+\.\d+$' }
+        releasedAt: { type: string, format: date-time }
+        sizeBytes: { type: integer, format: int64, minimum: 1 }
+        url: { type: string, format: uri, pattern: '^https://' }
+        host:
+          type: string
+          description: Nombre del alojamiento, para mostrarlo.
+          examples: [MEGA]
+        sha256: { type: string, pattern: '^[0-9a-f]{64}$' }
+    SystemSpec:
+      type: object
+      required: [os, cpu, ram, gpu, storage]
+      properties:
+        os: { type: string }
+        cpu: { type: string }
+        ram: { type: string }
+        gpu: { type: string }
+        storage: { type: string }
+    ClientManifest:
+      type: object
+      required: [version, releasedAt, files]
+      properties:
+        version: { type: string, pattern: '^\d+\.\d+\.\d+$' }
+        releasedAt: { type: string, format: date-time }
+        files:
+          type: array
+          items:
+            $ref: '#/components/schemas/ManifestFile'
+    ManifestFile:
+      type: object
+      required: [path, sizeBytes, sha256, url]
+      properties:
+        path:
+          type: string
+          description: Ruta relativa a la carpeta del cliente, con `/`. Sin `..` ni rutas absolutas.
+          pattern: '^(?!/)(?!.*\.\.)[A-Za-z0-9_./ -]+$'
+        sizeBytes: { type: integer, format: int64, minimum: 0 }
+        sha256: { type: string, pattern: '^[0-9a-f]{64}$' }
+        url: { type: string, format: uri, pattern: '^https://' }
+
+    # ---------- Cuentas ----------
+    LoginName:
+      type: string
+      description: Nombre de usuario del juego. El protocolo del juego admite 10 caracteres como máximo.
+      minLength: 4
+      maxLength: 10
+      pattern: '^[A-Za-z0-9]+$'
+    CreateAccountRequest:
+      type: object
+      additionalProperties: false
+      required: [loginName, email, password, acceptedTerms, turnstileToken]
+      properties:
+        loginName:
+          $ref: '#/components/schemas/LoginName'
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        password:
+          type: string
+          format: password
+          description: |
+            Entre 4 y 20 caracteres ASCII imprimibles. El máximo lo impone el paquete de
+            login del cliente del juego. No hay reglas de composición.
+          minLength: 4
+          maxLength: 20
+          pattern: '^[\x20-\x7E]+$'
+        acceptedTerms:
+          type: boolean
+          const: true
+        turnstileToken:
+          type: string
+          minLength: 1
+          maxLength: 2048
+    AccountCreated:
+      type: object
+      required: [loginName, createdAt]
+      properties:
+        loginName:
+          $ref: '#/components/schemas/LoginName'
+        createdAt: { type: string, format: date-time }

@@ -1,0 +1,345 @@
+<!-- Velo de Umbra tokens. The names follow the web tokens: umbra-obsidian is Umbra.Obsidian. -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+  <!-- Colors -->
+  <Color x:Key="Umbra.Obsidian">#FF0B0912</Color>
+  <Color x:Key="Umbra.Night">#FF110C1B</Color>
+  <Color x:Key="Umbra.Ink">#FF171124</Color>
+  <Color x:Key="Umbra.Surface">#BF171124</Color>
+  <Color x:Key="Umbra.VioletDeep">#FF2A1A45</Color>
+  <Color x:Key="Umbra.VioletMid">#FF4A2F78</Color>
+  <Color x:Key="Umbra.Violet">#FF6B4FA0</Color>
+  <Color x:Key="Umbra.AmethystStrong">#FFA688F5</Color>
+  <Color x:Key="Umbra.Amethyst">#FFB79BFF</Color>
+  <Color x:Key="Umbra.AmethystLight">#FFC9B5FF</Color>
+  <Color x:Key="Umbra.AmethystPale">#FFD6C6FF</Color>
+  <Color x:Key="Umbra.Rose">#FFC2456B</Color>
+  <Color x:Key="Umbra.RoseLight">#FFE8A2B8</Color>
+  <Color x:Key="Umbra.WhiteViolet">#FFF3EFFF</Color>
+  <Color x:Key="Umbra.Silver">#FFE6E8EC</Color>
+  <Color x:Key="Umbra.Mist">#FFD8D3E6</Color>
+  <Color x:Key="Umbra.MistSoft">#FFA9A1C0</Color>
+  <Color x:Key="Umbra.MistDim">#FF8F88A6</Color>
+  <Color x:Key="Umbra.Green">#FF8FD19E</Color>
+  <Color x:Key="Umbra.MetalWhite">#FFFFFFFF</Color>
+  <Color x:Key="Umbra.MetalLight">#FFEEF0F3</Color>
+  <Color x:Key="Umbra.MetalBase">#FFD9DDE3</Color>
+  <Color x:Key="Umbra.MetalSoft">#FFC9CED6</Color>
+  <Color x:Key="Umbra.MetalShade">#FFA3A9B3</Color>
+  <Color x:Key="Umbra.MetalDark">#FF8D939E</Color>
+  <Color x:Key="Umbra.WingTip">#FF9A7EF0</Color>
+  <Color x:Key="Umbra.GemCore">#FFF4EEFF</Color>
+  <Color x:Key="Umbra.BorderSubtle">#24B79BFF</Color>
+  <Color x:Key="Umbra.BorderDefault">#33B79BFF</Color>
+  <Color x:Key="Umbra.BorderStrong">#47B79BFF</Color>
+  <Color x:Key="Umbra.BorderControl">#8CB79BFF</Color>
+  <Color x:Key="Umbra.GlowOuter">#4CB79BFF</Color>
+  <Color x:Key="Umbra.GlowInner">#33B79BFF</Color>
+  <Color x:Key="Umbra.GlowButton">#D96B4FA0</Color>
+  <Color x:Key="Umbra.RoseWash">#24C2456B</Color>
+  <Color x:Key="Umbra.Scrim">#B807050B</Color>
+  <Color x:Key="Umbra.Shadow">#A6000000</Color>
+  <Color x:Key="Umbra.Transparent">#00000000</Color>
+  <Color x:Key="Umbra.ControlBack">#9E0B0912</Color>
+  <Color x:Key="Umbra.Nebula">#734A2F78</Color>
+  <Color x:Key="Umbra.NebulaDeep">#D92A1A45</Color>
+  <Color x:Key="Umbra.NebulaStrong">#994A2F78</Color>
+  <Color x:Key="Umbra.AuraCore">#38B79BFF</Color>
+  <Color x:Key="Umbra.AuraHalo">#246B4FA0</Color>
+  <Color x:Key="Umbra.Shine">#BFFFFFFF</Color>
+
+  <!-- Solid brushes, one per color -->
+  <SolidColorBrush x:Key="Umbra.Brush.Obsidian" Color="{StaticResource Umbra.Obsidian}" />
+  <SolidColorBrush x:Key="Umbra.Brush.Night" Color="{StaticResource Umbra.Night}" />
+  <SolidColorBrush x:Key="Umbra.Brush.Ink" Color="{StaticResource Umbra.Ink}" />
+  <SolidColorBrush x:Key="Umbra.Brush.Surface" Color="{StaticResource Umbra.Surface}" />
+  <SolidColorBrush x:Key="Umbra.Brush.VioletDeep" Color="{StaticResource Umbra.VioletDeep}" />
+  <SolidColorBrush x:Key="Umbra.Brush.VioletMid" Color="{StaticResource Umbra.VioletMid}" />
+  <SolidColorBrush x:Key="Umbra.Brush.Violet" Color="{StaticResource Umbra.Violet}" />
+  <SolidColorBrush x:Key="Umbra.Brush.AmethystStrong" Color="{StaticResource Umbra.AmethystStrong}" />
+  <SolidColorBrush x:Key="Umbra.Brush.Amethyst" Color="{StaticResource Umbra.Amethyst}" />
+  <SolidColorBrush x:Key="Umbra.Brush.AmethystLight" Color="{StaticResource Umbra.AmethystLight}" />
+  <SolidColorBrush x:Key="Umbra.Brush.AmethystPale" Color="{StaticResource Umbra.AmethystPale}" />
+  <SolidColorBrush x:Key="Umbra.Brush.Rose" Color="{StaticResource Umbra.Rose}" />
+  <SolidColorBrush x:Key="Umbra.Brush.RoseLight" Color="{StaticResource Umbra.RoseLight}" />
+  <SolidColorBrush x:Key="Umbra.Brush.WhiteViolet" Color="{StaticResource Umbra.WhiteViolet}" />
+  <SolidColorBrush x:Key="Umbra.Brush.Silver" Color="{StaticResource Umbra.Silver}" />
+  <SolidColorBrush x:Key="Umbra.Brush.Mist" Color="{StaticResource Umbra.Mist}" />
+  <SolidColorBrush x:Key="Umbra.Brush.MistSoft" Color="{StaticResource Umbra.MistSoft}" />
+  <SolidColorBrush x:Key="Umbra.Brush.MistDim" Color="{StaticResource Umbra.MistDim}" />
+  <SolidColorBrush x:Key="Umbra.Brush.Green" Color="{StaticResource Umbra.Green}" />
+  <SolidColorBrush x:Key="Umbra.Brush.MetalWhite" Color="{StaticResource Umbra.MetalWhite}" />
+  <SolidColorBrush x:Key="Umbra.Brush.MetalLight" Color="{StaticResource Umbra.MetalLight}" />
+  <SolidColorBrush x:Key="Umbra.Brush.MetalBase" Color="{StaticResource Umbra.MetalBase}" />
+  <SolidColorBrush x:Key="Umbra.Brush.MetalSoft" Color="{StaticResource Umbra.MetalSoft}" />
+  <SolidColorBrush x:Key="Umbra.Brush.MetalShade" Color="{StaticResource Umbra.MetalShade}" />
+  <SolidColorBrush x:Key="Umbra.Brush.MetalDark" Color="{StaticResource Umbra.MetalDark}" />
+  <SolidColorBrush x:Key="Umbra.Brush.WingTip" Color="{StaticResource Umbra.WingTip}" />
+  <SolidColorBrush x:Key="Umbra.Brush.GemCore" Color="{StaticResource Umbra.GemCore}" />
+  <SolidColorBrush x:Key="Umbra.Brush.BorderSubtle" Color="{StaticResource Umbra.BorderSubtle}" />
+  <SolidColorBrush x:Key="Umbra.Brush.BorderDefault" Color="{StaticResource Umbra.BorderDefault}" />
+  <SolidColorBrush x:Key="Umbra.Brush.BorderStrong" Color="{StaticResource Umbra.BorderStrong}" />
+  <SolidColorBrush x:Key="Umbra.Brush.BorderControl" Color="{StaticResource Umbra.BorderControl}" />
+  <SolidColorBrush x:Key="Umbra.Brush.GlowOuter" Color="{StaticResource Umbra.GlowOuter}" />
+  <SolidColorBrush x:Key="Umbra.Brush.GlowInner" Color="{StaticResource Umbra.GlowInner}" />
+  <SolidColorBrush x:Key="Umbra.Brush.GlowButton" Color="{StaticResource Umbra.GlowButton}" />
+  <SolidColorBrush x:Key="Umbra.Brush.RoseWash" Color="{StaticResource Umbra.RoseWash}" />
+  <SolidColorBrush x:Key="Umbra.Brush.Scrim" Color="{StaticResource Umbra.Scrim}" />
+  <SolidColorBrush x:Key="Umbra.Brush.Shadow" Color="{StaticResource Umbra.Shadow}" />
+  <SolidColorBrush x:Key="Umbra.Brush.Transparent" Color="{StaticResource Umbra.Transparent}" />
+  <SolidColorBrush x:Key="Umbra.Brush.ControlBack" Color="{StaticResource Umbra.ControlBack}" />
+  <SolidColorBrush x:Key="Umbra.Brush.Nebula" Color="{StaticResource Umbra.Nebula}" />
+  <SolidColorBrush x:Key="Umbra.Brush.NebulaDeep" Color="{StaticResource Umbra.NebulaDeep}" />
+  <SolidColorBrush x:Key="Umbra.Brush.NebulaStrong" Color="{StaticResource Umbra.NebulaStrong}" />
+  <SolidColorBrush x:Key="Umbra.Brush.AuraCore" Color="{StaticResource Umbra.AuraCore}" />
+  <SolidColorBrush x:Key="Umbra.Brush.AuraHalo" Color="{StaticResource Umbra.AuraHalo}" />
+  <SolidColorBrush x:Key="Umbra.Brush.Shine" Color="{StaticResource Umbra.Shine}" />
+
+  <!-- Gradients. Literal values are a palette color with another alpha. -->
+  <LinearGradientBrush x:Key="Umbra.Gradient.Frame" StartPoint="0,0" EndPoint="1,1">
+    <GradientStop Offset="0" Color="{StaticResource Umbra.Silver}" />
+    <GradientStop Offset="0.3" Color="{StaticResource Umbra.MetalDark}" />
+    <GradientStop Offset="0.55" Color="{StaticResource Umbra.Silver}" />
+    <GradientStop Offset="0.78" Color="{StaticResource Umbra.MetalDark}" />
+    <GradientStop Offset="1" Color="{StaticResource Umbra.Silver}" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="Umbra.Gradient.Button" StartPoint="0,0" EndPoint="0,1">
+    <GradientStop Offset="0" Color="{StaticResource Umbra.MetalWhite}" />
+    <GradientStop Offset="0.45" Color="{StaticResource Umbra.Silver}" />
+    <GradientStop Offset="1" Color="{StaticResource Umbra.MetalSoft}" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="Umbra.Gradient.Progress" StartPoint="0,0" EndPoint="1,0">
+    <GradientStop Offset="0" Color="{StaticResource Umbra.Violet}" />
+    <GradientStop Offset="1" Color="{StaticResource Umbra.Amethyst}" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="Umbra.Gradient.ProgressPaused" StartPoint="0,0" EndPoint="1,0">
+    <GradientStop Offset="0" Color="{StaticResource Umbra.VioletMid}" />
+    <GradientStop Offset="1" Color="{StaticResource Umbra.Violet}" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="Umbra.Gradient.ProgressIndeterminate" StartPoint="0,0" EndPoint="1,0">
+    <GradientStop Offset="0" Color="#006B4FA0" />
+    <GradientStop Offset="0.2" Color="{StaticResource Umbra.Violet}" />
+    <GradientStop Offset="0.6" Color="{StaticResource Umbra.Amethyst}" />
+    <GradientStop Offset="1" Color="#00B79BFF" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="Umbra.Gradient.Shine" StartPoint="0,0" EndPoint="1,0">
+    <GradientStop Offset="0" Color="#00FFFFFF" />
+    <GradientStop Offset="0.5" Color="{StaticResource Umbra.Shine}" />
+    <GradientStop Offset="1" Color="#00FFFFFF" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="Umbra.Gradient.PanelBorder" StartPoint="0,0" EndPoint="1,1">
+    <GradientStop Offset="0" Color="{StaticResource Umbra.Silver}" />
+    <GradientStop Offset="0.35" Color="{StaticResource Umbra.BorderStrong}" />
+    <GradientStop Offset="0.7" Color="{StaticResource Umbra.BorderStrong}" />
+    <GradientStop Offset="1" Color="{StaticResource Umbra.Amethyst}" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="Umbra.Gradient.StripEdge" StartPoint="0,0" EndPoint="0,1">
+    <GradientStop Offset="0" Color="{StaticResource Umbra.GlowInner}" />
+    <GradientStop Offset="1" Color="#00B79BFF" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="Umbra.Gradient.LogoSilver" StartPoint="0,0" EndPoint="0,1">
+    <GradientStop Offset="0" Color="{StaticResource Umbra.MetalWhite}" />
+    <GradientStop Offset="0.38" Color="{StaticResource Umbra.MetalBase}" />
+    <GradientStop Offset="0.52" Color="{StaticResource Umbra.MetalDark}" />
+    <GradientStop Offset="0.66" Color="{StaticResource Umbra.MetalLight}" />
+    <GradientStop Offset="1" Color="{StaticResource Umbra.MetalShade}" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="Umbra.Gradient.FeatherLeft" StartPoint="1,0" EndPoint="0,0">
+    <GradientStop Offset="0" Color="{StaticResource Umbra.MetalLight}" />
+    <GradientStop Offset="0.55" Color="{StaticResource Umbra.MetalSoft}" />
+    <GradientStop Offset="1" Color="{StaticResource Umbra.WingTip}" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="Umbra.Gradient.FeatherRight" StartPoint="0,0" EndPoint="1,0">
+    <GradientStop Offset="0" Color="{StaticResource Umbra.MetalLight}" />
+    <GradientStop Offset="0.55" Color="{StaticResource Umbra.MetalSoft}" />
+    <GradientStop Offset="1" Color="{StaticResource Umbra.WingTip}" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="Umbra.Gradient.Sheen" StartPoint="0,0" EndPoint="1,0">
+    <GradientStop Offset="0" Color="#00C9B5FF" />
+    <GradientStop Offset="0.22" Color="#8CC9B5FF" />
+    <GradientStop Offset="0.42" Color="{StaticResource Umbra.MetalWhite}" />
+    <GradientStop Offset="0.64" Color="{StaticResource Umbra.MetalWhite}" />
+    <GradientStop Offset="0.82" Color="#80C9B5FF" />
+    <GradientStop Offset="1" Color="#00C9B5FF" />
+  </LinearGradientBrush>
+  <RadialGradientBrush x:Key="Umbra.Gradient.Gem" Center="0.45,0.35" GradientOrigin="0.45,0.35" RadiusX="0.8" RadiusY="0.8">
+    <GradientStop Offset="0" Color="{StaticResource Umbra.GemCore}" />
+    <GradientStop Offset="0.35" Color="{StaticResource Umbra.AmethystLight}" />
+    <GradientStop Offset="0.75" Color="{StaticResource Umbra.Violet}" />
+    <GradientStop Offset="1" Color="{StaticResource Umbra.VioletDeep}" />
+  </RadialGradientBrush>
+  <RadialGradientBrush x:Key="Umbra.Gradient.Aura">
+    <GradientStop Offset="0" Color="{StaticResource Umbra.AuraCore}" />
+    <GradientStop Offset="0.55" Color="{StaticResource Umbra.AuraHalo}" />
+    <GradientStop Offset="1" Color="#00B79BFF" />
+  </RadialGradientBrush>
+  <RadialGradientBrush x:Key="Umbra.Gradient.PanelGlow" MappingMode="Absolute" Center="684,0" GradientOrigin="684,0" RadiusX="500" RadiusY="300">
+    <GradientStop Offset="0" Color="{StaticResource Umbra.VioletDeep}" />
+    <GradientStop Offset="0.7" Color="#002A1A45" />
+    <GradientStop Offset="1" Color="#002A1A45" />
+  </RadialGradientBrush>
+
+  <!-- Fonts -->
+  <FontFamily x:Key="Umbra.Font.Display">pack://application:,,,/MuDynasty.Launcher.App;component/Assets/Fonts/#Cormorant Unicase</FontFamily>
+  <FontFamily x:Key="Umbra.Font.Body">pack://application:,,,/MuDynasty.Launcher.App;component/Assets/Fonts/#Josefin Sans</FontFamily>
+  <FontFamily x:Key="Umbra.Font.Mono">Consolas, Cascadia Mono, Courier New</FontFamily>
+
+  <!-- Font sizes -->
+  <sys:Double x:Key="Umbra.Text.Title">30</sys:Double>
+  <sys:Double x:Key="Umbra.Text.TitleLine">38</sys:Double>
+  <sys:Double x:Key="Umbra.Text.PanelTitle">26</sys:Double>
+  <sys:Double x:Key="Umbra.Text.Button">19</sys:Double>
+  <sys:Double x:Key="Umbra.Text.ButtonLong">15</sys:Double>
+  <sys:Double x:Key="Umbra.Text.ButtonDisabled">14</sys:Double>
+  <sys:Double x:Key="Umbra.Text.Body">14</sys:Double>
+  <sys:Double x:Key="Umbra.Text.Small">13</sys:Double>
+  <sys:Double x:Key="Umbra.Text.Caption">12</sys:Double>
+  <sys:Double x:Key="Umbra.Text.Tiny">11</sys:Double>
+
+  <!-- Letter spacing in em -->
+  <sys:Double x:Key="Umbra.Tracking.Status">0.18</sys:Double>
+  <sys:Double x:Key="Umbra.Tracking.Button">0.22</sys:Double>
+  <sys:Double x:Key="Umbra.Tracking.ButtonLong">0.16</sys:Double>
+  <sys:Double x:Key="Umbra.Tracking.ButtonSub">0.12</sys:Double>
+  <sys:Double x:Key="Umbra.Tracking.Footer">0.14</sys:Double>
+  <sys:Double x:Key="Umbra.Tracking.Group">0.28</sys:Double>
+  <sys:Double x:Key="Umbra.Tracking.Tag">0.18</sys:Double>
+  <sys:Double x:Key="Umbra.Tracking.Action">0.12</sys:Double>
+  <sys:Double x:Key="Umbra.Tracking.Versions">0.08</sys:Double>
+
+  <!-- Sizes -->
+  <sys:Double x:Key="Umbra.Size.WindowWidth">960</sys:Double>
+  <sys:Double x:Key="Umbra.Size.WindowHeight">560</sys:Double>
+  <sys:Double x:Key="Umbra.Size.PanelWidth">760</sys:Double>
+  <sys:Double x:Key="Umbra.Size.PanelHeight">480</sys:Double>
+  <sys:Double x:Key="Umbra.Size.LogoWidth">340</sys:Double>
+  <sys:Double x:Key="Umbra.Size.LogoHeight">297</sys:Double>
+  <sys:Double x:Key="Umbra.Size.AuraWidth">460</sys:Double>
+  <sys:Double x:Key="Umbra.Size.AuraHeight">320</sys:Double>
+  <sys:Double x:Key="Umbra.Size.ButtonWidth">300</sys:Double>
+  <sys:Double x:Key="Umbra.Size.ButtonHeight">58</sys:Double>
+  <sys:Double x:Key="Umbra.Size.SlotWidth">540</sys:Double>
+  <sys:Double x:Key="Umbra.Size.SlotHeight">62</sys:Double>
+  <sys:Double x:Key="Umbra.Size.StripHeight">152</sys:Double>
+  <sys:Double x:Key="Umbra.Size.StripEdgeHeight">14</sys:Double>
+  <sys:Double x:Key="Umbra.Size.BarHeight">8</sys:Double>
+  <sys:Double x:Key="Umbra.Size.BarGap">9</sys:Double>
+  <sys:Double x:Key="Umbra.Size.ControlWidth">32</sys:Double>
+  <sys:Double x:Key="Umbra.Size.ControlHeight">28</sys:Double>
+  <sys:Double x:Key="Umbra.Size.ControlGlyph">12</sys:Double>
+  <sys:Double x:Key="Umbra.Size.ActionHeight">36</sys:Double>
+  <sys:Double x:Key="Umbra.Size.DangerHeight">32</sys:Double>
+  <sys:Double x:Key="Umbra.Size.FieldHeight">34</sys:Double>
+  <sys:Double x:Key="Umbra.Size.DotSize">8</sys:Double>
+  <sys:Double x:Key="Umbra.Size.SeparatorSize">4</sys:Double>
+  <sys:Double x:Key="Umbra.Size.MessageIcon">18</sys:Double>
+  <sys:Double x:Key="Umbra.Size.SwitchWidth">42</sys:Double>
+  <sys:Double x:Key="Umbra.Size.SwitchHeight">22</sys:Double>
+  <sys:Double x:Key="Umbra.Size.SwitchKnob">14</sys:Double>
+  <sys:Double x:Key="Umbra.Size.SliderHeight">18</sys:Double>
+  <sys:Double x:Key="Umbra.Size.SliderTrack">6</sys:Double>
+  <sys:Double x:Key="Umbra.Size.SliderThumb">12</sys:Double>
+  <sys:Double x:Key="Umbra.Size.HintWidth">330</sys:Double>
+  <sys:Double x:Key="Umbra.Size.LeadWidth">660</sys:Double>
+  <sys:Double x:Key="Umbra.Size.SliderOutputWidth">44</sys:Double>
+  <sys:Double x:Key="Umbra.Size.ColumnGap">36</sys:Double>
+  <sys:Double x:Key="Umbra.Size.ConfirmWidth">460</sys:Double>
+  <sys:Double x:Key="Umbra.Size.ScrollBar">6</sys:Double>
+  <sys:Double x:Key="Umbra.Size.ReportHeight">260</sys:Double>
+  <sys:Double x:Key="Umbra.Size.PathButtonPadding">14</sys:Double>
+  <sys:Double x:Key="Umbra.Size.LeadLine">20</sys:Double>
+  <sys:Double x:Key="Umbra.Size.MessageLine">18</sys:Double>
+  <GridLength x:Key="Umbra.Length.ColumnGap">36</GridLength>
+
+  <!-- Positions of the main window, in device independent pixels from its top left corner -->
+  <sys:Double x:Key="Umbra.Position.LogoLeft">310</sys:Double>
+  <sys:Double x:Key="Umbra.Position.SlotLeft">44</sys:Double>
+  <sys:Double x:Key="Umbra.Position.LogoTop">28</sys:Double>
+  <sys:Double x:Key="Umbra.Position.AuraLeft">250</sys:Double>
+  <sys:Double x:Key="Umbra.Position.AuraTop">8</sys:Double>
+  <sys:Double x:Key="Umbra.Position.TitleTop">350</sys:Double>
+  <sys:Double x:Key="Umbra.Position.StripTop">408</sys:Double>
+  <sys:Double x:Key="Umbra.Position.StatusLeft">44</sys:Double>
+  <sys:Double x:Key="Umbra.Position.StatusTop">424</sys:Double>
+  <sys:Double x:Key="Umbra.Position.SlotTop">444</sys:Double>
+  <sys:Double x:Key="Umbra.Position.ButtonLeft">616</sys:Double>
+  <sys:Double x:Key="Umbra.Position.ButtonTop">442</sys:Double>
+  <sys:Double x:Key="Umbra.Position.FooterLeft">35</sys:Double>
+  <sys:Double x:Key="Umbra.Position.FooterTop">514</sys:Double>
+  <sys:Double x:Key="Umbra.Position.VersionsTop">518</sys:Double>
+  <sys:Double x:Key="Umbra.Position.ControlsRight">34</sys:Double>
+  <sys:Double x:Key="Umbra.Position.ControlsTop">10</sys:Double>
+
+  <!-- Spacing -->
+  <Thickness x:Key="Umbra.Space.None">0</Thickness>
+  <Thickness x:Key="Umbra.Space.PanelBody">28,20,28,18</Thickness>
+  <Thickness x:Key="Umbra.Space.PanelClose">0,14,16,0</Thickness>
+  <Thickness x:Key="Umbra.Space.ActionsTop">0,14,0,0</Thickness>
+  <Thickness x:Key="Umbra.Space.Bottom4">0,0,0,4</Thickness>
+  <Thickness x:Key="Umbra.Space.Bottom8">0,0,0,8</Thickness>
+  <Thickness x:Key="Umbra.Space.Bottom10">0,0,0,10</Thickness>
+  <Thickness x:Key="Umbra.Space.Bottom12">0,0,0,12</Thickness>
+  <Thickness x:Key="Umbra.Space.Top14">0,14,0,0</Thickness>
+  <Thickness x:Key="Umbra.Space.Top16">0,16,0,0</Thickness>
+  <Thickness x:Key="Umbra.Space.Top6">0,6,0,0</Thickness>
+  <Thickness x:Key="Umbra.Space.Top2">0,2,0,0</Thickness>
+  <Thickness x:Key="Umbra.Space.Left12">12,0,0,0</Thickness>
+  <Thickness x:Key="Umbra.Space.Left10">10,0,0,0</Thickness>
+  <Thickness x:Key="Umbra.Space.Left8">8,0,0,0</Thickness>
+  <Thickness x:Key="Umbra.Space.Left6">6,0,0,0</Thickness>
+  <Thickness x:Key="Umbra.Space.Right12">0,0,12,0</Thickness>
+  <Thickness x:Key="Umbra.Space.ContentNudge">0,2,0,0</Thickness>
+  <Thickness x:Key="Umbra.Space.FooterLink">9,3,9,3</Thickness>
+  <Thickness x:Key="Umbra.Space.Message">14,7,14,7</Thickness>
+  <Thickness x:Key="Umbra.Space.Action">20,2,20,0</Thickness>
+  <Thickness x:Key="Umbra.Space.Danger">14,2,14,0</Thickness>
+  <Thickness x:Key="Umbra.Space.Field">10,2,10,0</Thickness>
+  <Thickness x:Key="Umbra.Space.FileRow">14,8,12,8</Thickness>
+  <Thickness x:Key="Umbra.Space.Details">14</Thickness>
+  <Thickness x:Key="Umbra.Space.ComboItem">10,6,10,4</Thickness>
+  <Thickness x:Key="Umbra.Space.Border1">1</Thickness>
+  <Thickness x:Key="Umbra.Space.FileMarker">3,1,1,1</Thickness>
+  <Thickness x:Key="Umbra.Space.TopLine">0,1,0,0</Thickness>
+  <Thickness x:Key="Umbra.Space.Top9">0,9,0,0</Thickness>
+  <Thickness x:Key="Umbra.Space.PercentRoom">0,0,48,0</Thickness>
+  <Thickness x:Key="Umbra.Space.LeftMarker">3,0,0,0</Thickness>
+  <Thickness x:Key="Umbra.Space.AroundMarker">0,1,1,1</Thickness>
+  <Thickness x:Key="Umbra.Space.GlowInset">10,6,10,6</Thickness>
+  <Thickness x:Key="Umbra.Space.Separator">0,0,0,2</Thickness>
+  <Thickness x:Key="Umbra.Space.WindowButtons">0,10,34,0</Thickness>
+  <Thickness x:Key="Umbra.Space.Left4">4,0,0,0</Thickness>
+
+  <!-- Cut corners: top left, top right, bottom right, bottom left -->
+  <CornerRadius x:Key="Umbra.Cut.Panel">28,0,28,0</CornerRadius>
+  <CornerRadius x:Key="Umbra.Cut.PanelBody">27.6,0,27.6,0</CornerRadius>
+  <CornerRadius x:Key="Umbra.Cut.Button">16,0,16,0</CornerRadius>
+
+  <!-- Outline of the 960 x 560 window -->
+  <PathGeometry x:Key="Umbra.Geometry.Window" Figures="M56,0 H932 L960,28 V504 L904,560 H28 L0,532 V56 Z" />
+  <PathGeometry x:Key="Umbra.Geometry.FrameLine" Figures="M56.2,0.5 H931.8 L959.5,28.2 V503.8 L903.8,559.5 H28.2 L0.5,531.8 V56.2 Z" />
+  <PathGeometry x:Key="Umbra.Geometry.FrameInner" Figures="M58.7,6.5 H929.3 L953.5,30.7 V501.3 L901.3,553.5 H30.7 L6.5,529.3 V58.7 Z" />
+  <PathGeometry x:Key="Umbra.Geometry.FrameTicks" Figures="M959,478 V503.6 L903.6,559 H878 M1,82 V56.4 L56.4,1 H82" />
+
+  <!-- Durations of the animations. The motion code reads them. -->
+  <Duration x:Key="Umbra.Duration.Entrance">0:00:01.500</Duration>
+  <Duration x:Key="Umbra.Duration.SheenPeriod">0:00:09.000</Duration>
+  <Duration x:Key="Umbra.Duration.SheenDelay">0:00:01.200</Duration>
+  <Duration x:Key="Umbra.Duration.SheenSweep">0:00:01.260</Duration>
+  <Duration x:Key="Umbra.Duration.Breathe">0:00:06.000</Duration>
+  <Duration x:Key="Umbra.Duration.Aura">0:00:05.000</Duration>
+  <Duration x:Key="Umbra.Duration.Lightning">0:00:00.700</Duration>
+  <Duration x:Key="Umbra.Duration.LightningMinimumGap">0:00:06.000</Duration>
+  <Duration x:Key="Umbra.Duration.LightningMaximumGap">0:00:12.000</Duration>
+  <Duration x:Key="Umbra.Duration.FarClouds">0:04:20.000</Duration>
+  <Duration x:Key="Umbra.Duration.NearClouds">0:02:30.000</Duration>
+  <Duration x:Key="Umbra.Duration.BackFog">0:00:34.000</Duration>
+  <Duration x:Key="Umbra.Duration.FrontFog">0:00:23.000</Duration>
+  <Duration x:Key="Umbra.Duration.Ping">0:00:02.000</Duration>
+  <Duration x:Key="Umbra.Duration.ButtonGlow">0:00:03.200</Duration>
+  <Duration x:Key="Umbra.Duration.BarShine">0:00:02.200</Duration>
+  <Duration x:Key="Umbra.Duration.BarShineFull">0:00:04.500</Duration>
+  <Duration x:Key="Umbra.Duration.BarIndeterminate">0:00:01.600</Duration>
+  <Duration x:Key="Umbra.Duration.Parallax">0:00:00.900</Duration>
+</ResourceDictionary>

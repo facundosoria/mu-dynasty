@@ -1,0 +1,81 @@
+<mu-breadcrumbs [items]="crumbs" />
+<header class="mu-stack">
+  <h1 i18n>Curva de refinamiento</h1>
+  <p i18n>
+    Cada tier tiene su propio rise, y la curva carga el peso al final: el último nivel vale mucho
+    más que el primero.
+  </p>
+</header>
+
+<section class="mu-stack" aria-labelledby="curve-chart">
+  <h2 class="title" id="curve-chart" i18n>Rise físico total por tier de +0 a +15</h2>
+  <mu-line-chart legend table [series]="series()" [label]="chartLabel()" />
+</section>
+
+<section class="mu-stack" aria-labelledby="curve-tiers">
+  <h2 class="title" id="curve-tiers" i18n>Rise a +0, +13 y +15 por tier</h2>
+  <div class="mu-table-wrap" tabindex="0" role="region" aria-label="Rise por tier" i18n-aria-label>
+    <table muTable density="compact">
+      <thead>
+        <tr>
+          <th scope="col" i18n>Tier</th>
+          <th scope="col" i18n>Nivel de drop</th>
+          <th scope="col" data-numeric i18n>Físico +0</th>
+          <th scope="col" data-numeric i18n>Físico +13</th>
+          <th scope="col" data-numeric i18n>Físico +15</th>
+          <th scope="col" data-numeric i18n>Mágico +0</th>
+          <th scope="col" data-numeric i18n>Mágico +13</th>
+          <th scope="col" data-numeric i18n>Mágico +15</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of tiers(); track row.tier) {
+          <tr>
+            <th scope="row" i18n>T{{ row.tier }}</th>
+            <td>{{ row.drop }}</td>
+            @for (figure of row.figures; track $index) {
+              <td data-numeric>{{ figure }}</td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <mu-alert tone="info" i18n>
+    Refinar alto tiene que sentirse como un logro: la curva hace que los últimos niveles pesen mucho
+    más que los primeros.
+  </mu-alert>
+</section>
+
+<section class="mu-stack" aria-labelledby="curve-excellent">
+  <h2 class="title" id="curve-excellent" i18n>Factor de excellent por nivel</h2>
+  <div
+    class="mu-table-wrap"
+    tabindex="0"
+    role="region"
+    aria-label="Factor de excellent"
+    i18n-aria-label
+  >
+    <table muTable density="compact">
+      <thead>
+        <tr>
+          @for (factor of factors(); track factor.level) {
+            <th scope="col" data-numeric>+{{ factor.level }}</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          @for (factor of factors(); track factor.level) {
+            <td data-numeric>{{ factor.percent }}</td>
+          }
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p i18n>
+    Es una fracción del valor propio del item, así que vale lo mismo en cualquier tier. El tope del
+    aumento de daño físico es {{ cap() }}: ahí deja de contar la suma de rise, excellent, sockets y
+    alas.
+  </p>
+</section>

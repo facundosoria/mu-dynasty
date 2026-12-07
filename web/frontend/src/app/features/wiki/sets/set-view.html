@@ -1,0 +1,137 @@
+@if (store.set(); as set) {
+  <mu-breadcrumbs [items]="crumbs()" />
+  <header class="mu-stack">
+    <h1>{{ heading() }}</h1>
+    <p i18n>Piezas sueltas contra set completo. El bonus se calcula con el nivel mínimo del set.</p>
+  </header>
+
+  <div class="choices">
+    <mu-field i18n-label label="Set">
+      <select #choice muSelect (change)="store.choose(+choice.value)">
+        @for (option of store.sets(); track option.number) {
+          <option
+            [value]="option.number"
+            [selected]="option.number === set.number"
+            [attr.selected]="option.number === set.number ? '' : null"
+          >
+            {{ optionText(option) }}
+          </option>
+        }
+      </select>
+    </mu-field>
+    @if (store.comparison(); as comparison) {
+      <mu-level-slider
+        i18n-label
+        label="Nivel del set"
+        [level]="comparison.level"
+        (levelChange)="store.setLevel($event)"
+      />
+    }
+  </div>
+
+  @if (store.comparison(); as comparison) {
+    <div class="columns">
+      <div class="mu-stack">
+        <section class="mu-stack" aria-labelledby="set-pieces">
+          <h2 class="title" id="set-pieces" i18n>Piezas · Tier {{ set.tier }}</h2>
+          <ul class="pieces" role="list">
+            @for (piece of pieces(); track piece.item.id) {
+              <li>
+                <a mu-item-link [itemId]="piece.item.id">
+                  <mu-item-icon [src]="piece.icon" alt="" [cells]="piece.item" />
+                  <span class="name">{{ piece.item.name }}</span>
+                </a>
+                <strong class="mu-display">{{ piece.defense }}</strong>
+                <span class="mu-label" i18n>defensa · +{{ comparison.level }}</span>
+              </li>
+            }
+          </ul>
+        </section>
+        <section class="mu-stack" aria-labelledby="set-chart">
+          <h2 class="title" id="set-chart" i18n>Defensa del set de +0 a +15</h2>
+          <mu-line-chart
+            legend
+            table
+            [series]="series()"
+            [label]="chartLabel()"
+            [mark]="comparison.level"
+          />
+        </section>
+      </div>
+
+      <mu-panel>
+        <h2 class="title" i18n>Comparación</h2>
+        <mu-set-bar
+          i18n-label
+          label="Suma de piezas sueltas"
+          [value]="comparison.looseDefense"
+          [maximum]="comparison.setDefense"
+        />
+        <mu-set-bar
+          data-tone="accent"
+          i18n-label
+          label="Set completo"
+          [value]="comparison.setDefense"
+          [maximum]="comparison.setDefense"
+        />
+        <p class="gain" role="status">{{ gain() }}</p>
+        <dl class="sum">
+          <div>
+            <dt i18n>Defensa sumada</dt>
+            <dd>{{ format(comparison.looseDefense) }}</dd>
+          </div>
+          <div>
+            <dt i18n>Bonus de set completo (nivel mínimo +{{ comparison.level }})</dt>
+            <dd>{{ multiplier(comparison.multiplier) }}</dd>
+          </div>
+          <div>
+            <dt i18n>Defensa final</dt>
+            <dd>{{ format(comparison.setDefense) }}</dd>
+          </div>
+          <div>
+            <dt i18n>Tasa de defensa</dt>
+            <dd>{{ defenseRate }}</dd>
+          </div>
+        </dl>
+        <p i18n>
+          El bonus usa el nivel mínimo del set: si una sola pieza queda en +9, el set entero cobra
+          el bonus de +9, es decir, ninguno.
+        </p>
+        <h3 class="subtitle" i18n>Bonus por nivel</h3>
+        <div
+          class="mu-table-wrap"
+          tabindex="0"
+          role="region"
+          aria-label="Bonus por nivel"
+          i18n-aria-label
+        >
+          <table muTable density="compact">
+            <thead>
+              <tr>
+                <th scope="col" i18n>Nivel</th>
+                <th scope="col" data-numeric i18n>Multiplicador</th>
+                <th scope="col" data-numeric i18n>Defensa</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (row of comparison.bonusLevels; track row.level) {
+                <tr [class.is-current]="row.level === comparison.level">
+                  <th scope="row" [attr.aria-current]="row.level === comparison.level || null">
+                    +{{ row.level }}
+                  </th>
+                  <td data-numeric>{{ multiplier(row.multiplier) }}</td>
+                  <td data-numeric>{{ format(row.defense) }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </mu-panel>
+    </div>
+  }
+} @else {
+  <h1 i18n>Set no encontrado</h1>
+  <mu-empty-state i18n-title title="Ese set no existe" icon="shield">
+    <a mu-button variant="outline" [routerLink]="setsPath" i18n>Ir al comparador</a>
+  </mu-empty-state>
+}

@@ -1,0 +1,30 @@
+<aside class="panel" aria-label="Herramientas de desarrollo" i18n-aria-label>
+  <button
+    #toggle
+    class="panel__toggle"
+    type="button"
+    [attr.aria-controls]="'scenario-list'"
+    [attr.aria-expanded]="open()"
+    (click)="switchPanel()"
+    i18n
+  >
+    Escenarios
+  </button>
+  @if (open()) {
+    <ul id="scenario-list" class="panel__list" role="list">
+      @for (scenario of scenarios; track scenario.name) {
+        <li>
+          <button
+            class="panel__option"
+            type="button"
+            [attr.aria-pressed]="scenario.name === active()"
+            (click)="choose(scenario.name)"
+          >
+            <strong>{{ scenario.name }}</strong>
+            <span>{{ scenario.description }}</span>
+          </button>
+        </li>
+      }
+    </ul>
+  }
+</aside>

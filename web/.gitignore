@@ -1,0 +1,36 @@
+# Dependencies and build output.
+node_modules/
+dist/
+.angular/
+build/
+.gradle/
+
+# Generated code: rebuilt on prestart, prebuild and pretest.
+/frontend/src/app/data-access/generated/
+/frontend/mocks/generated/
+/frontend/src/styles/tokens.generated.css
+/frontend/src/app/shared/ui/tokens.generated.ts
+/frontend/src/app/shared/util/tokens.generated.ts
+/frontend/src/app/features/home/components/hero-scene/hero-fire.generated.css
+/frontend/src/app/features/home/components/hero-scene/hero-storm.generated.css
+
+# Copy of docs/wiki/data/wiki-data.json.
+/frontend/public/wiki/wiki-data.json
+
+# The index of the search, built from the wiki data and the content.
+/frontend/public/search/
+
+# Third party reference art.
+/frontend/public/img/_placeholder/
+
+# Reports and local state.
+.env
+.env.*
+!.env.example
+coverage/
+reports/
+playwright-report/
+test-results/
+blob-report/
+.lighthouseci/
+.stryker-tmp/

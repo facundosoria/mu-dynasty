@@ -1,0 +1,42 @@
+@layer components {
+  :host {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mu-space-4);
+    min-inline-size: 0;
+  }
+
+  /* The padding leaves room for the focus outline, which the scroll box would clip. */
+  .tabs__list {
+    display: flex;
+    gap: var(--mu-space-2);
+    overflow-x: auto;
+    padding: calc(var(--mu-shape-focus-width) + var(--mu-shape-focus-offset));
+    border-block-end: var(--mu-shape-border) solid var(--mu-color-border-default);
+  }
+
+  .tabs__tab {
+    flex: none;
+    min-block-size: var(--mu-size-touch);
+    padding-inline: var(--mu-space-3);
+    background: transparent;
+    border: 0;
+    border-block-end: var(--mu-shape-focus-width) solid transparent;
+    color: var(--mu-color-text-muted);
+  }
+
+  .tabs__tab[data-force='hover'] {
+    color: var(--mu-color-text-heading);
+  }
+
+  @media (hover: hover) {
+    .tabs__tab:hover {
+      color: var(--mu-color-text-heading);
+    }
+  }
+
+  .tabs__tab[aria-selected='true'] {
+    border-block-end-color: var(--mu-color-border-active);
+    color: var(--mu-color-text-heading);
+  }
+}

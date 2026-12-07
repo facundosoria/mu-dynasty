@@ -1,0 +1,70 @@
+/* Colours and tracking are the ones of the approved design. */
+@layer components {
+  :host {
+    display: block;
+  }
+
+  .bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: var(--mu-size-announcement);
+    padding-block: var(--mu-space-2);
+
+    /* Room for the close button, the same on both sides so the text stays centred. */
+    padding-inline: var(--mu-space-12);
+    background: var(--mu-color-bg-announcement);
+  }
+
+  /* Its room without it, out of sight and out of reach. */
+  .spent {
+    visibility: hidden;
+  }
+
+  .text {
+    color: var(--mu-color-text-heading);
+    font-size: var(--mu-font-size-ui-sm);
+    font-weight: var(--mu-font-weight-regular);
+    letter-spacing: 0.06em;
+    text-align: center;
+  }
+
+  .diamond {
+    color: var(--mu-color-text-accent);
+  }
+
+  .strong,
+  .link {
+    font-weight: var(--mu-font-weight-semibold);
+  }
+
+  .link {
+    color: var(--mu-color-text-heading);
+  }
+
+  .close {
+    position: absolute;
+    inset-inline-end: var(--mu-space-1);
+    inset-block-start: 50%;
+    display: grid;
+    place-items: center;
+    inline-size: var(--mu-size-touch);
+    block-size: var(--mu-size-touch);
+    padding: 0;
+    background: transparent;
+    border: 0;
+    color: var(--mu-color-text-default);
+    translate: 0 -50%;
+  }
+
+  .close:focus-visible {
+    outline-offset: calc(-1 * var(--mu-shape-focus-offset));
+  }
+
+  @media (hover: hover) {
+    .close:hover {
+      color: var(--mu-color-text-heading);
+    }
+  }
+}

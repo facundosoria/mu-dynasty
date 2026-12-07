@@ -1,0 +1,15 @@
+<details
+  #details
+  class="disclosure"
+  [attr.name]="group()"
+  [attr.open]="open() ? '' : null"
+  (toggle)="open.set(details.open)"
+>
+  <summary class="disclosure__summary">
+    <span>{{ summary() }}</span>
+    <mu-icon name="chevron-down" />
+  </summary>
+  <div class="disclosure__content">
+    <ng-content />
+  </div>
+</details>

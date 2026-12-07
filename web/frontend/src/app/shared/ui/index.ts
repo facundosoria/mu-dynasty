@@ -1,0 +1,48 @@
+// The door of the pages, which are all lazy. What is in the first download imports each
+// component from its own folder (`@shared/ui/<component>`): the bundler keeps with it every
+// file this one names and any page uses, dialogs and their share of the CDK included.
+export { BREAKPOINTS_PX, DURATIONS_MS } from './tokens.generated';
+export * from './button';
+export * from './link';
+export * from './icon';
+export * from './logo';
+export * from './card';
+export * from './panel';
+export * from './badge';
+export * from './chip';
+export * from './stat';
+export * from './stat-strip';
+export * from './section-header';
+export * from './countdown';
+export * from './rolling-digit';
+export * from './skeleton';
+export * from './async-view';
+export * from './empty-state';
+export * from './error-state';
+export * from './alert';
+export * from './rich-text';
+export * from './picture';
+export * from './zoned-time';
+export * from './ornament';
+export { BackToTop } from './back-to-top/back-to-top';
+export { Breadcrumbs, type Breadcrumb } from './breadcrumbs/breadcrumbs';
+export { Checkbox } from './checkbox/checkbox';
+export { COPY_HANDLER, CopyButton } from './copy-button/copy-button';
+export { DIALOG_DATA, DialogRef, MuDialog, type MuDialogConfig } from './dialog/mu-dialog';
+export { Disclosure } from './disclosure/disclosure';
+export { Drawer } from './drawer/drawer';
+export { Field } from './field/field';
+export { Input } from './input/input';
+export { LoadMore } from './load-more/load-more';
+export { Pagination } from './pagination/pagination';
+export { PasswordInput } from './password-input/password-input';
+export { SearchInput } from './search-input/search-input';
+export { Select } from './select/select';
+export { Slider } from './slider/slider';
+export { StrengthMeter, type StrengthScore } from './strength-meter/strength-meter';
+export { Table } from './table/table';
+export { Tab, Tabs } from './tabs/tabs';
+export { ToastOutlet } from './toast/toast-outlet';
+export { ToastService, type ToastTone } from './toast/toast.service';
+export { Toc, type TocEntry } from './toc/toc';
+export { Toggle } from './toggle/toggle';

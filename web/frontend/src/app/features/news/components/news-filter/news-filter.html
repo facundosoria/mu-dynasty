@@ -1,0 +1,10 @@
+@for (option of options; track option.value) {
+  <button
+    mu-chip
+    #chip
+    [selected]="option.value === selected()"
+    (selectedChange)="press(option.value, chip)"
+  >
+    {{ option.label }}
+  </button>
+}

@@ -1,0 +1,29 @@
+<mu-async-view [state]="state()" (retry)="retry.emit()">
+  <ng-template [muReady]="state()" let-page>
+    <div class="results">
+      @if (podium().length > 0) {
+        <mu-ranking-podium [entries]="podium()" [highlight]="highlight()" />
+      }
+      <mu-ranking-table
+        [caption]="caption()"
+        [columns]="columns()"
+        [rows]="rows()"
+        [cell]="cell()"
+        [page]="page.page"
+        [totalPages]="page.totalPages"
+        [highlight]="highlight()"
+        (pageChange)="pageChange.emit($event)"
+      />
+    </div>
+  </ng-template>
+
+  <ng-template muLoading>
+    <mu-ranking-skeleton [podium]="withPodium()" />
+  </ng-template>
+
+  <ng-template muEmpty>
+    <mu-ranking-empty [title]="emptyTitle()">
+      <ng-content select="[muEmptyAction]" />
+    </mu-ranking-empty>
+  </ng-template>
+</mu-async-view>

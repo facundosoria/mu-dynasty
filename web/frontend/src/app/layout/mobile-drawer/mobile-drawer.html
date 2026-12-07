@@ -1,0 +1,41 @@
+<mu-drawer label="Menú" i18n-label [(open)]="open">
+  <div id="mu-menu" class="content">
+    <nav aria-label="Principal" i18n-aria-label>
+      <ul class="menu" role="list">
+        @for (item of items; track item.path) {
+          <li>
+            <a
+              mu-link
+              variant="nav"
+              [routerLink]="item.path"
+              routerLinkActive
+              [ariaCurrentWhenActive]="'page'"
+              [routerLinkActiveOptions]="{ exact: item.path === '/' }"
+              (click)="close()"
+              >{{ item.label }}</a
+            >
+          </li>
+        }
+      </ul>
+    </nav>
+    <button mu-button variant="quiet" type="button" block (click)="openSearch()">
+      <mu-icon name="search" />
+      <ng-container i18n>Buscar</ng-container>
+    </button>
+    <div class="account">
+      <a
+        mu-button
+        variant="outline"
+        routerLink="/acceder"
+        routerLinkActive
+        [ariaCurrentWhenActive]="'page'"
+        (click)="close()"
+        i18n
+        >Acceder</a
+      >
+    </div>
+    @if (site.community(); as community) {
+      <mu-community-links [community]="community" variant="buttons" />
+    }
+  </div>
+</mu-drawer>

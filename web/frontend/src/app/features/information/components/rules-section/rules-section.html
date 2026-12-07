@@ -1,0 +1,11 @@
+<mu-async-view [state]="state()" (retry)="retry.emit()">
+  <ng-template muReady>
+    <div class="mu-stack">
+      <mu-rich-text [html]="excerpt()" />
+      <p>
+        <a mu-link variant="accent" routerLink="/legal/reglas" i18n>Ver las reglas completas</a>
+      </p>
+    </div>
+  </ng-template>
+  <ng-template muLoading><mu-skeleton lines="8" /></ng-template>
+</mu-async-view>

@@ -1,0 +1,211 @@
+{
+  "color": {
+    "$type": "color",
+    "palette": {
+      "$type": "color",
+      "obsidian": {
+        "$value": "#0b0912"
+      },
+      "night": {
+        "$value": "#110c1b"
+      },
+      "abyss": {
+        "$value": "#07050b"
+      },
+      "ink": {
+        "$value": "#171124"
+      },
+      "violet-deep": {
+        "$value": "#2a1a45"
+      },
+      "violet-mid": {
+        "$value": "#4a2f78"
+      },
+      "violet": {
+        "$value": "#6b4fa0"
+      },
+      "amethyst-strong": {
+        "$value": "#a688f5"
+      },
+      "amethyst": {
+        "$value": "#b79bff"
+      },
+      "amethyst-light": {
+        "$value": "#c9b5ff"
+      },
+      "amethyst-pale": {
+        "$value": "#d6c6ff"
+      },
+      "rose": {
+        "$value": "#c2456b"
+      },
+      "rose-light": {
+        "$value": "#e8a2b8"
+      },
+      "white-violet": {
+        "$value": "#f3efff"
+      },
+      "silver": {
+        "$value": "#e6e8ec"
+      },
+      "mist-bright": {
+        "$value": "#e6e1f2"
+      },
+      "mist": {
+        "$value": "#d8d3e6"
+      },
+      "mist-body": {
+        "$value": "#bfb7d4"
+      },
+      "mist-soft": {
+        "$value": "#a9a1c0"
+      },
+      "mist-dim": {
+        "$value": "#8f88a6"
+      },
+      "green": {
+        "$value": "#8fd19e"
+      },
+      "amber": {
+        "$value": "#e6c27a"
+      }
+    },
+    "bg": {
+      "$type": "color",
+      "page": {
+        "$value": "{color.palette.obsidian}"
+      },
+      "section": {
+        "$value": "{color.palette.night}"
+      },
+      "footer": {
+        "$value": "{color.palette.abyss}"
+      },
+      "header": {
+        "$value": "rgb(11 9 18 / 0.85)"
+      },
+      "surface": {
+        "$value": "rgb(23 17 36 / 0.75)"
+      },
+      "surface-strong": {
+        "$value": "rgb(23 17 36 / 0.78)"
+      },
+      "surface-quiet": {
+        "$value": "rgb(23 17 36 / 0.7)"
+      },
+      "strip": {
+        "$value": "rgb(17 12 27 / 0.9)"
+      },
+      "announcement": {
+        "$type": "gradient",
+        "$value": "linear-gradient(90deg, #2a1a45, #4a2f78 50%, #2a1a45)"
+      },
+      "action": {
+        "$type": "gradient",
+        "$value": "linear-gradient(180deg, #d6c6ff, #a688f5)"
+      },
+      "tag": {
+        "$value": "{color.palette.rose-light}"
+      }
+    },
+    "text": {
+      "$type": "color",
+      "heading": {
+        "$value": "{color.palette.white-violet}"
+      },
+      "default": {
+        "$value": "{color.palette.mist}"
+      },
+      "body": {
+        "$value": "{color.palette.mist-body}"
+      },
+      "muted": {
+        "$value": "{color.palette.mist-soft}"
+      },
+      "dim": {
+        "$value": "{color.palette.mist-dim}"
+      },
+      "link": {
+        "$value": "{color.palette.amethyst-light}"
+      },
+      "link-hover": {
+        "$value": "{color.palette.white-violet}"
+      },
+      "accent": {
+        "$value": "{color.palette.amethyst}"
+      },
+      "rose": {
+        "$value": "{color.palette.rose-light}"
+      },
+      "on-action": {
+        "$value": "{color.palette.obsidian}"
+      },
+      "success": {
+        "$value": "{color.palette.green}"
+      }
+    },
+    "border": {
+      "$type": "color",
+      "subtle": {
+        "$value": "rgb(183 155 255 / 0.14)"
+      },
+      "default": {
+        "$value": "rgb(183 155 255 / 0.2)"
+      },
+      "strong": {
+        "$value": "rgb(183 155 255 / 0.28)"
+      },
+      "control": {
+        "$value": "rgb(183 155 255 / 0.52)"
+      },
+      "neutral": {
+        "$value": "rgb(216 211 230 / 0.41)"
+      },
+      "active": {
+        "$value": "{color.palette.amethyst}"
+      },
+      "rose": {
+        "$value": "{color.palette.rose}"
+      }
+    },
+    "focus": {
+      "$type": "color",
+      "ring": {
+        "$value": "{color.palette.amethyst}"
+      }
+    },
+    "glow": {
+      "$type": "color",
+      "outer": {
+        "$value": "rgb(183 155 255 / 0.3)"
+      },
+      "inner": {
+        "$value": "rgb(183 155 255 / 0.2)"
+      },
+      "inner-soft": {
+        "$value": "rgb(183 155 255 / 0.12)"
+      }
+    },
+    "status": {
+      "$type": "color",
+      "online": {
+        "$value": "{color.palette.green}"
+      },
+      "offline": {
+        "$value": "{color.palette.rose}"
+      },
+      "maintenance": {
+        "$value": "{color.palette.amber}"
+      }
+    },
+    "item": {
+      "$type": "color",
+      "excellent": {
+        "$value": "{color.palette.amethyst}"
+      },
+      "ancient": {
+        "$value": "{color.palette.rose-light}"
+      }
+    }
+  }
+}

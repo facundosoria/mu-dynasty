@@ -1,0 +1,20 @@
+@layer components {
+  :host {
+    display: block;
+    padding: var(--mu-space-6);
+    background: var(--mu-color-bg-surface);
+    border: var(--mu-shape-border) solid var(--mu-color-border-default);
+  }
+
+  :host([data-padding='sm']) {
+    padding: var(--mu-space-4);
+  }
+
+  :host([data-padding='lg']) {
+    padding: var(--mu-space-8);
+  }
+
+  :host([data-tone='strip']) {
+    background: var(--mu-color-bg-strip);
+  }
+}

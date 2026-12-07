@@ -1,0 +1,43 @@
+<h3 id="controles-avisos" i18n>Cajón, diálogo y avisos</h3>
+<div class="demo__row">
+  <button type="button" class="mu-quiet-button" (click)="endOpen.set(true)" i18n>
+    Abrir cajón
+  </button>
+  <button type="button" class="mu-quiet-button" (click)="startOpen.set(true)" i18n>
+    Abrir cajón a la izquierda
+  </button>
+  <button type="button" class="mu-quiet-button" (click)="confirm()" i18n>Abrir diálogo</button>
+  <p role="status">
+    @if (answer() === 'ok') {
+      <ng-container i18n>Aceptaste.</ng-container>
+    }
+  </p>
+</div>
+<div class="demo__row">
+  <button type="button" class="mu-quiet-button" (click)="notify('info')" i18n>
+    Aviso informativo
+  </button>
+  <button type="button" class="mu-quiet-button" (click)="notify('success')" i18n>
+    Aviso de éxito
+  </button>
+  <button type="button" class="mu-quiet-button" (click)="notify('danger')" i18n>
+    Aviso de error
+  </button>
+  <button type="button" class="mu-quiet-button" [muCopy]="address" i18n>Copiar dirección</button>
+  <button type="button" class="mu-quiet-button" [muCopy]="address" disabled i18n>
+    Copiar deshabilitado
+  </button>
+</div>
+
+<mu-drawer label="Menú de ejemplo" i18n-label [(open)]="endOpen">
+  <div class="demo">
+    <p i18n>El foco queda dentro del cajón. Se cierra con Esc o tocando afuera.</p>
+    <button type="button" class="mu-quiet-button" (click)="notify('success')" i18n>
+      Avisar desde el cajón
+    </button>
+    <button type="button" class="mu-quiet-button" (click)="endOpen.set(false)" i18n>Listo</button>
+  </div>
+</mu-drawer>
+<mu-drawer label="Cajón izquierdo" i18n-label [side]="'start'" [(open)]="startOpen">
+  <p i18n>Entra desde el inicio de la línea.</p>
+</mu-drawer>

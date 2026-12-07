@@ -1,0 +1,5 @@
+@layer components {
+  .band {
+    padding-block-end: var(--mu-size-section-gap);
+  }
+}

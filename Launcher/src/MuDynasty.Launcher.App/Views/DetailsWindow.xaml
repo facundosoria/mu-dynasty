@@ -1,0 +1,61 @@
+<views:PanelWindow x:Class="MuDynasty.Launcher.App.Views.DetailsWindow"
+                   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:res="clr-namespace:MuDynasty.Launcher.App.Resources"
+                   xmlns:views="clr-namespace:MuDynasty.Launcher.App.Views"
+                   Title="{x:Static res:Strings.DetailsTitle}"
+                   AutomationProperties.Name="{x:Static res:Strings.DetailsTitle}">
+  <DockPanel>
+    <TextBlock DockPanel.Dock="Top" Style="{StaticResource Umbra.Lead}" Text="{Binding Lead}" />
+
+    <Border DockPanel.Dock="Bottom"
+            BorderBrush="{StaticResource Umbra.Brush.BorderSubtle}"
+            BorderThickness="{StaticResource Umbra.Space.TopLine}"
+            Padding="{StaticResource Umbra.Space.ActionsTop}">
+      <DockPanel>
+        <Button DockPanel.Dock="Left"
+                Style="{StaticResource Umbra.Button}"
+                Content="{x:Static res:Strings.SettingsOpenLogs}"
+                AutomationProperties.Name="{x:Static res:Strings.SettingsOpenLogs}"
+                Click="OnOpenLogsClick"
+                TabIndex="1" />
+        <Button DockPanel.Dock="Right"
+                Style="{StaticResource Umbra.Button.Primary}"
+                Content="{x:Static res:Strings.Close}"
+                AutomationProperties.Name="{x:Static res:Strings.DetailsClose}"
+                Command="ApplicationCommands.Close"
+                IsDefault="True"
+                TabIndex="3" />
+        <Button DockPanel.Dock="Right"
+                Margin="{StaticResource Umbra.Space.Right12}"
+                Style="{StaticResource Umbra.Button}"
+                Content="{x:Static res:Strings.DetailsCopy}"
+                AutomationProperties.Name="{x:Static res:Strings.DetailsCopy}"
+                Click="OnCopyClick"
+                TabIndex="2" />
+        <TextBlock x:Name="Notice"
+                   Style="{StaticResource Umbra.Hint}"
+                   Margin="{StaticResource Umbra.Space.Left12}"
+                   AutomationProperties.LiveSetting="Polite" />
+      </DockPanel>
+    </Border>
+
+    <TextBox Margin="{StaticResource Umbra.Space.Top16}"
+             VerticalAlignment="Top"
+             Padding="{StaticResource Umbra.Space.Details}"
+             IsReadOnly="True"
+             TextWrapping="Wrap"
+             MaxHeight="{StaticResource Umbra.Size.ReportHeight}"
+             VerticalScrollBarVisibility="Auto"
+             FontFamily="{StaticResource Umbra.Font.Mono}"
+             FontSize="{StaticResource Umbra.Text.Caption}"
+             Background="{StaticResource Umbra.Brush.Obsidian}"
+             Foreground="{StaticResource Umbra.Brush.Mist}"
+             BorderBrush="{StaticResource Umbra.Brush.BorderDefault}"
+             CaretBrush="{StaticResource Umbra.Brush.Mist}"
+             SelectionBrush="{StaticResource Umbra.Brush.Violet}"
+             Text="{Binding Report, Mode=OneWay}"
+             AutomationProperties.Name="{x:Static res:Strings.DetailsTitle}"
+             TabIndex="0" />
+  </DockPanel>
+</views:PanelWindow>

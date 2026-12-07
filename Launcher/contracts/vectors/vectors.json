@@ -1,0 +1,282 @@
+{
+  "now": "2026-12-01T00:00:00Z",
+  "clockSkewHours": 24,
+  "channel": "stable",
+  "rootKeys": [
+    {
+      "keyId": "test-root-1",
+      "publicKey": "cx/d4UQVU6qbJxow3TAIqZPUtGBGJpk9tcwWtdk9yUw="
+    },
+    {
+      "keyId": "test-root-2",
+      "publicKey": "PhqtJnvB9JYT5uq2ETnDAT05VmbkVjhv3pn15juLvZM="
+    }
+  ],
+  "keys": "keys/keys-valid.json",
+  "vectors": [
+    {
+      "file": "dll-as-data.json",
+      "type": "manifest",
+      "expected": "InconsistentFile"
+    },
+    {
+      "file": "duplicate-key-in-json.json",
+      "type": "manifest",
+      "expected": "MalformedPayload"
+    },
+    {
+      "file": "entry-missing.json",
+      "type": "manifest",
+      "expected": "InvalidEntry"
+    },
+    {
+      "file": "envelope-garbage.json",
+      "type": "manifest",
+      "expected": "MalformedEnvelope"
+    },
+    {
+      "file": "expired.json",
+      "type": "manifest",
+      "expected": "Expired"
+    },
+    {
+      "file": "keys/keys-expired.json",
+      "type": "keys",
+      "expected": "Expired"
+    },
+    {
+      "file": "keys/keys-key-with-client-and-exec.json",
+      "type": "keys",
+      "expected": "InvalidKey"
+    },
+    {
+      "file": "keys/keys-manifest-domain.json",
+      "type": "keys",
+      "expected": "NoTrustedRootSignature"
+    },
+    {
+      "file": "keys/keys-root-as-publishing.json",
+      "type": "keys",
+      "expected": "InvalidKey"
+    },
+    {
+      "file": "keys/keys-second-root.json",
+      "type": "keys",
+      "expected": "valid",
+      "keyId": "test-root-2"
+    },
+    {
+      "file": "keys/keys-signed-by-publishing-key.json",
+      "type": "keys",
+      "expected": "NoTrustedRootSignature"
+    },
+    {
+      "file": "keys/keys-valid.json",
+      "type": "keys",
+      "expected": "valid",
+      "keyId": "test-root-1"
+    },
+    {
+      "file": "keys/keys-version-rollback.json",
+      "type": "keys",
+      "expected": "VersionRollback",
+      "minimumVersion": 5
+    },
+    {
+      "file": "keys/manifest-below-keys-minimum.json",
+      "type": "manifest",
+      "expected": "SequenceRollback"
+    },
+    {
+      "file": "keys/manifest-key-expired.json",
+      "type": "manifest",
+      "expected": "KeyExpired"
+    },
+    {
+      "file": "keys/manifest-keys-domain.json",
+      "type": "manifest",
+      "expected": "NoTrustedSignature"
+    },
+    {
+      "file": "keys/manifest-launcher-without-role.json",
+      "type": "manifest",
+      "expected": "KeyMissingRole"
+    },
+    {
+      "file": "keys/manifest-revoked-key.json",
+      "type": "manifest",
+      "expected": "KeyRevoked"
+    },
+    {
+      "file": "keys/manifest-test-key-on-stable.json",
+      "type": "manifest",
+      "expected": "KeyNotAllowedForChannel"
+    },
+    {
+      "file": "not-yet-valid.json",
+      "type": "manifest",
+      "expected": "NotYetValid"
+    },
+    {
+      "file": "pack-missing.json",
+      "type": "manifest",
+      "expected": "InconsistentFile"
+    },
+    {
+      "file": "pack-overlap.json",
+      "type": "manifest",
+      "expected": "OverlappingPackRange"
+    },
+    {
+      "file": "pack-range-out-of-bounds.json",
+      "type": "manifest",
+      "expected": "InconsistentFile"
+    },
+    {
+      "file": "pack-shared-range-mismatch.json",
+      "type": "manifest",
+      "expected": "OverlappingPackRange"
+    },
+    {
+      "file": "pack-unused.json",
+      "type": "manifest",
+      "expected": "InconsistentFile"
+    },
+    {
+      "file": "path-ads.json",
+      "type": "manifest",
+      "expected": "InvalidPath"
+    },
+    {
+      "file": "path-case-duplicate.json",
+      "type": "manifest",
+      "expected": "DuplicatePath"
+    },
+    {
+      "file": "path-dotdot.json",
+      "type": "manifest",
+      "expected": "InvalidPath"
+    },
+    {
+      "file": "path-format-character.json",
+      "type": "manifest",
+      "expected": "InvalidPath"
+    },
+    {
+      "file": "path-hangul-filler.json",
+      "type": "manifest",
+      "expected": "InvalidPath"
+    },
+    {
+      "file": "path-line-separator.json",
+      "type": "manifest",
+      "expected": "InvalidPath"
+    },
+    {
+      "file": "path-no-break-space.json",
+      "type": "manifest",
+      "expected": "InvalidPath"
+    },
+    {
+      "file": "path-reserved.json",
+      "type": "manifest",
+      "expected": "InvalidPath"
+    },
+    {
+      "file": "path-short-name.json",
+      "type": "manifest",
+      "expected": "InvalidPath"
+    },
+    {
+      "file": "path-typographic-space.json",
+      "type": "manifest",
+      "expected": "InvalidPath"
+    },
+    {
+      "file": "schema-2.json",
+      "type": "manifest",
+      "expected": "UnsupportedSchema"
+    },
+    {
+      "file": "script-as-data.json",
+      "type": "manifest",
+      "expected": "InconsistentFile"
+    },
+    {
+      "file": "sequence-rollback.json",
+      "type": "manifest",
+      "expected": "SequenceRollback",
+      "minimumSequence": 10
+    },
+    {
+      "file": "single-signature-client-only.json",
+      "type": "manifest",
+      "expected": "KeyMissingRole"
+    },
+    {
+      "file": "single-signature-exec-only.json",
+      "type": "manifest",
+      "expected": "KeyMissingRole"
+    },
+    {
+      "file": "tampered-payload-byte.json",
+      "type": "manifest",
+      "expected": "NoTrustedSignature"
+    },
+    {
+      "file": "tampered-signature-bit.json",
+      "type": "manifest",
+      "expected": "NoTrustedSignature"
+    },
+    {
+      "file": "unknown-key.json",
+      "type": "manifest",
+      "expected": "NoTrustedSignature"
+    },
+    {
+      "file": "valid-dedup-shared-range.json",
+      "type": "manifest",
+      "expected": "valid",
+      "keyId": "test-pub-stable"
+    },
+    {
+      "file": "valid-minimal.json",
+      "type": "manifest",
+      "expected": "valid",
+      "keyId": "test-pub-stable"
+    },
+    {
+      "file": "valid-rotated-key.json",
+      "type": "manifest",
+      "expected": "valid",
+      "keyId": "test-pub-stable-next"
+    },
+    {
+      "file": "valid-script-as-critical.json",
+      "type": "manifest",
+      "expected": "valid",
+      "keyId": "test-pub-stable"
+    },
+    {
+      "file": "valid-two-signatures.json",
+      "type": "manifest",
+      "expected": "valid",
+      "keyId": "test-pub-stable"
+    },
+    {
+      "file": "wrong-channel.json",
+      "type": "manifest",
+      "expected": "WrongChannel"
+    },
+    {
+      "file": "wrong-domain.json",
+      "type": "manifest",
+      "expected": "NoTrustedSignature"
+    },
+    {
+      "file": "wrong-product.json",
+      "type": "manifest",
+      "expected": "WrongProduct"
+    }
+  ]
+}

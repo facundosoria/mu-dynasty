@@ -1,0 +1,15 @@
+<section class="mu-container block special mu-reveal" [attr.data-reveal]="'rise'">
+  <mu-section-header title="Qué tiene de especial" i18n-title>
+    <a muSectionAction mu-link variant="accent" routerLink="/informacion" i18n
+      >Ver toda la info del servidor</a
+    >
+  </mu-section-header>
+  <div class="mu-grid-auto special-grid">
+    @for (feature of features; track feature.href) {
+      <mu-card [eyebrow]="feature.eyebrow" [tone]="feature.tone" [href]="feature.href">
+        <h3 muCardTitle>{{ feature.title }}</h3>
+        <p>{{ feature.text }}</p>
+      </mu-card>
+    }
+  </div>
+</section>

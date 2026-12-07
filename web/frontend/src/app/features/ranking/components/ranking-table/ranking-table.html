@@ -1,0 +1,118 @@
+<ng-template #value let-row let-column="column">
+  @switch (column) {
+    @case ('rank') {
+      {{ formatNumber(row.rank) }}
+    }
+    @case ('name') {
+      {{ row.name }}
+    }
+    @default {
+      <ng-container
+        *ngTemplateOutlet="cell().template; context: { $implicit: row, column: column }"
+      />
+    }
+  }
+</ng-template>
+
+<ng-template #data let-row let-columns="columns">
+  <dl class="data">
+    @for (column of columns; track column.id) {
+      <div class="datum">
+        <dt class="mu-label">{{ column.header }}</dt>
+        <dd>
+          <ng-container *ngTemplateOutlet="value; context: { $implicit: row, column: column.id }" />
+        </dd>
+      </div>
+    }
+  </dl>
+</ng-template>
+
+@if (pastTheEnd()) {
+  <div class="past mu-stack">
+    <p i18n>Esta página no tiene puestos.</p>
+    <button mu-button variant="outline" size="sm" type="button" (click)="pageChange.emit(1)" i18n>
+      Ir a la primera página
+    </button>
+  </div>
+} @else if (rows().length > 0) {
+  <div class="wide mu-table-wrap" tabindex="0" role="region" [attr.aria-label]="caption()">
+    <table muTable>
+      <caption class="mu-sr-only">
+        {{
+          caption()
+        }}
+      </caption>
+      <thead>
+        <tr>
+          @for (column of columns(); track column.id) {
+            <th [attr.scope]="'col'" [attr.data-numeric]="column.numeric ? '' : null">
+              @if (column.id === 'rank') {
+                <span aria-hidden="true">#</span><span class="mu-sr-only">{{ column.header }}</span>
+              } @else {
+                {{ column.header }}
+              }
+            </th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows(); track row.name) {
+          <tr
+            [attr.data-found]="row.name === highlight() ? '' : null"
+            [attr.aria-current]="row.name === highlight() ? 'true' : null"
+          >
+            @for (column of columns(); track column.id) {
+              @if (column.rowHeader) {
+                <th [attr.scope]="'row'" class="name">
+                  <ng-container
+                    *ngTemplateOutlet="value; context: { $implicit: row, column: column.id }"
+                  />
+                </th>
+              } @else {
+                <td [attr.data-numeric]="column.numeric ? '' : null">
+                  <ng-container
+                    *ngTemplateOutlet="value; context: { $implicit: row, column: column.id }"
+                  />
+                </td>
+              }
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <ul class="narrow" role="list" [attr.aria-label]="caption()">
+    @for (row of rows(); track row.name) {
+      <li
+        class="card mu-box"
+        [attr.data-found]="row.name === highlight() ? '' : null"
+        [attr.aria-current]="row.name === highlight() ? 'true' : null"
+      >
+        <div class="line">
+          @for (column of head(); track column.id) {
+            <span [class]="column.rowHeader ? 'name' : column.id">
+              <ng-container
+                *ngTemplateOutlet="value; context: { $implicit: row, column: column.id }"
+              />
+            </span>
+          }
+        </div>
+        <ng-container *ngTemplateOutlet="data; context: { $implicit: row, columns: main() }" />
+        @if (more().length > 0) {
+          <mu-disclosure i18n-summary summary="Más datos">
+            <ng-container *ngTemplateOutlet="data; context: { $implicit: row, columns: more() }" />
+          </mu-disclosure>
+        }
+      </li>
+    }
+  </ul>
+}
+
+<mu-pagination
+  i18n-label
+  label="Páginas del ranking"
+  [page]="page()"
+  [totalPages]="pastTheEnd() ? 0 : totalPages()"
+  (pageChange)="pageChange.emit($event)"
+/>

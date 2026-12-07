@@ -1,0 +1,137 @@
+@layer components {
+  :host {
+    display: block;
+  }
+
+  .hero {
+    position: relative;
+    overflow: clip;
+    background: var(--mu-color-bg-page);
+    isolation: isolate;
+  }
+
+  /* On a phone and on a tablet the strip follows the hero. */
+  .facts {
+    position: relative;
+    z-index: var(--mu-layer-raised);
+    margin-block-start: var(--mu-space-10);
+  }
+
+  /* The margins of the board of the tablet; lying down, the five facts take one row. */
+  @media (768px <= width <= 1024px) {
+    :host {
+      --mu-size-gutter: 2.5rem;
+    }
+
+    .facts {
+      margin-block-start: var(--mu-space-12);
+    }
+  }
+
+  @media (960px <= width <= 1024px) {
+    /* Just under the 32 px of the screen: the strip needs 960 px to draw five columns. */
+    :host {
+      --mu-size-gutter: 1.875rem;
+    }
+
+    .facts {
+      margin-block-start: var(--mu-space-14);
+    }
+  }
+
+  @media (width >= 1025px) {
+    .hero {
+      min-block-size: var(--mu-size-hero);
+    }
+
+    /* The art fills the hero; the content, in the flow, can make it taller than that. */
+    .hero mu-hero {
+      min-block-size: var(--mu-size-hero);
+    }
+
+    /* The strip rides over the lower edge of the hero. */
+    .facts {
+      margin-block-start: calc(var(--mu-space-10) * -1);
+    }
+  }
+
+  /* What the blocks still to arrive are expected to take. */
+  .home__special-room {
+    min-block-size: 24rem;
+  }
+
+  .home__community-room {
+    min-block-size: 16rem;
+  }
+
+  /* The heights the blocks take once they have arrived, with their padding. */
+  .home__news-room {
+    min-block-size: 86rem;
+  }
+
+  .home__faq-room {
+    min-block-size: 28rem;
+  }
+
+  .home__ranking-room {
+    min-block-size: 48rem;
+  }
+
+  .home__next-event-room {
+    min-block-size: 25rem;
+  }
+
+  @media (width >= 768px) {
+    .home__news-room {
+      min-block-size: 65rem;
+    }
+
+    .home__faq-room {
+      min-block-size: 30rem;
+    }
+
+    .home__ranking-room {
+      min-block-size: 50rem;
+    }
+
+    .home__next-event-room {
+      min-block-size: 26rem;
+    }
+  }
+
+  @media (width >= 960px) {
+    .home__news-room {
+      min-block-size: 37rem;
+    }
+
+    .home__faq-room {
+      min-block-size: 28rem;
+    }
+
+    .home__ranking-room {
+      min-block-size: 33rem;
+    }
+
+    .home__next-event-room {
+      min-block-size: 27rem;
+    }
+  }
+
+  @media (width >= 1025px) {
+    .home__news-room {
+      min-block-size: 41rem;
+    }
+
+    .home__faq-room {
+      min-block-size: 30rem;
+    }
+
+    .home__ranking-room {
+      min-block-size: 35rem;
+    }
+
+    .home__next-event-room {
+      min-block-size: 29rem;
+    }
+  }
+}

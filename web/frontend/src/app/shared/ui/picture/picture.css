@@ -1,0 +1,10 @@
+/* `width` and `height` of the image reserve its proportion before it arrives. */
+@layer components {
+  :host {
+    display: block;
+  }
+
+  img {
+    inline-size: 100%;
+  }
+}

@@ -1,0 +1,75 @@
+@if (showFilters()) {
+  <div class="filters">
+    <mu-ranking-chips
+      i18n-label
+      label="Filtrar por clase"
+      [options]="familyOptions"
+      [selected]="query.family()"
+      (choose)="query.filterByFamily($event)"
+    />
+    <div class="toolbar">
+      @if (onlineKnown()) {
+        <button
+          mu-toggle
+          [pressed]="query.onlineOnly()"
+          (pressedChange)="query.filterByOnline($event)"
+          i18n
+        >
+          Solo en línea
+        </button>
+      }
+      <mu-character-search class="search" [family]="family()" (found)="point($event)" />
+      @if (updatedAt(); as when) {
+        <mu-ranking-freshness [updatedAt]="when" />
+      }
+    </div>
+  </div>
+}
+<p class="mu-sr-only" role="status">{{ announcement() }}</p>
+
+<mu-ranking-board
+  i18n-caption
+  caption="Ranking de personajes"
+  [state]="state()"
+  [columns]="columns()"
+  [rows]="board()?.rows ?? []"
+  [podium]="board()?.podium ?? []"
+  withPodium
+  [highlight]="searched.name()"
+  [emptyTitle]="emptyTitle()"
+  (retry)="ranking.reload()"
+  (pageChange)="query.goToPage($event)"
+>
+  <ng-template [muRankingCell]="board()?.rows ?? []" let-entry let-column="column">
+    @switch (column) {
+      @case ('class') {
+        <mu-class-badge [characterClass]="entry.class" />
+      }
+      @case ('level') {
+        {{ formatNumber(entry.level) }}
+      }
+      @case ('master') {
+        {{ formatNumber(entry.masterLevel) }}
+      }
+      @case ('guild') {
+        <mu-guild-tag [guild]="entry.guild" />
+      }
+      @case ('status') {
+        <mu-online-dot [online]="entry.online" />
+      }
+    }
+  </ng-template>
+
+  @if (filtered()) {
+    <button
+      muEmptyAction
+      mu-button
+      variant="outline"
+      type="button"
+      (click)="query.clearFilters()"
+      i18n
+    >
+      Quitar filtros
+    </button>
+  }
+</mu-ranking-board>

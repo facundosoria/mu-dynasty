@@ -1,0 +1,8 @@
+<mu-icon class="mark" [name]="icon()" />
+<div class="body">
+  <span class="mu-sr-only">{{ kind() }}</span>
+  @if (title(); as text) {
+    <p class="title">{{ text }}</p>
+  }
+  <ng-content />
+</div>

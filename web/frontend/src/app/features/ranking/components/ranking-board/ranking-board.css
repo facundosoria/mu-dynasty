@@ -1,0 +1,17 @@
+@layer components {
+  :host {
+    display: block;
+    min-inline-size: 0;
+  }
+
+  .results {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mu-space-6);
+  }
+
+  /* While another page or filter is on its way, what was there stays, dimmed. */
+  mu-async-view[aria-busy='true'] .results {
+    opacity: 0.6;
+  }
+}

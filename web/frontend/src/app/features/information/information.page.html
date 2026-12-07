@@ -1,0 +1,83 @@
+<h1 i18n>Información del servidor</h1>
+
+<div class="layout">
+  @if (wide()) {
+    <mu-toc class="index" [entries]="toc" i18n-label label="Secciones de la página" />
+  }
+  <div class="content">
+    @for (section of sections; track section.id; let first = $first) {
+      @if (wide()) {
+        <section
+          #anchor
+          class="section mu-stack"
+          [id]="section.id"
+          [attr.aria-labelledby]="section.id + '-title'"
+        >
+          <h2 [id]="section.id + '-title'">{{ section.title }}</h2>
+          <ng-container *ngTemplateOutlet="slot; context: { $implicit: section, first }" />
+        </section>
+      } @else {
+        <div #anchor class="section" [id]="section.id">
+          <mu-disclosure [summary]="section.title" [open]="first || fragment() === section.id">
+            <h2 class="mu-sr-only">{{ section.title }}</h2>
+            <ng-container *ngTemplateOutlet="slot; context: { $implicit: section, first }" />
+          </mu-disclosure>
+        </div>
+      }
+    }
+  </div>
+</div>
+
+<div class="end">
+  <a mu-button routerLink="/registro" i18n>Crear cuenta</a>
+</div>
+
+<!-- Everything below the first screen hydrates later; the server renders it all. -->
+<ng-template #slot let-section let-first="first">
+  @if (first) {
+    <ng-container *ngTemplateOutlet="body; context: { $implicit: section.id }" />
+  } @else if (section.prose) {
+    @defer (on immediate; hydrate on idle) {
+      <ng-container *ngTemplateOutlet="body; context: { $implicit: section.id }" />
+    } @placeholder {
+      <mu-skeleton shape="block" />
+    }
+  } @else {
+    @defer (on immediate; hydrate on viewport) {
+      <ng-container *ngTemplateOutlet="body; context: { $implicit: section.id }" />
+    } @placeholder {
+      <mu-skeleton shape="block" />
+    }
+  }
+</ng-template>
+
+<ng-template #body let-id>
+  @switch (id) {
+    @case ('rates') {
+      <mu-rates-section [state]="info()" (retry)="infoResource.reload()" />
+    }
+    @case ('version') {
+      <mu-version-section [state]="info()" (retry)="infoResource.reload()" />
+    }
+    @case ('sistema') {
+      <mu-system-section [state]="system()" (retry)="systemResource.reload()" />
+    }
+    @case ('eventos') {
+      <mu-events-section
+        [state]="events()"
+        [now]="launch.now()"
+        (retry)="eventsResource.reload()"
+        (outdated)="eventsResource.reload()"
+      />
+    }
+    @case ('comandos') {
+      <mu-commands-section [state]="info()" (retry)="infoResource.reload()" />
+    }
+    @case ('reglas') {
+      <mu-rules-section [state]="rules()" (retry)="rulesResource.reload()" />
+    }
+    @case ('faq') {
+      <mu-faq-section [state]="faq()" [discordUrl]="discordUrl()" (retry)="faqResource.reload()" />
+    }
+  }
+</ng-template>

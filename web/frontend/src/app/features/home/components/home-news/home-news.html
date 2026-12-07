@@ -1,0 +1,22 @@
+<section class="mu-container mu-section block mu-reveal" [attr.data-reveal]="'rise'">
+  <mu-section-header title="Noticias" i18n-title>
+    <a muSectionAction mu-link variant="accent" routerLink="/noticias" i18n>Ver todas</a>
+  </mu-section-header>
+  <mu-async-view [state]="state()" (retry)="news.reload()">
+    <ng-template [muReady]="state()" let-page>
+      <div class="mu-grid-auto news-grid">
+        @for (article of page.items; track article.slug) {
+          <mu-news-card [article]="article" variant="default" [headingLevel]="3" />
+        }
+      </div>
+    </ng-template>
+    <ng-template muLoading><mu-news-card-skeleton class="news-grid" [count]="count" /></ng-template>
+    <ng-template muEmpty>
+      <mu-empty-state icon="scroll" i18n-title title="Todavía no hay noticias">
+        @if (discordUrl(); as url) {
+          <a mu-link external [href]="url" i18n>Seguinos en Discord</a>
+        }
+      </mu-empty-state>
+    </ng-template>
+  </mu-async-view>
+</section>

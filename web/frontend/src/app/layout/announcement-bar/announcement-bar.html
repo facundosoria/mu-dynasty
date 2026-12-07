@@ -1,0 +1,35 @@
+@if (drawn(); as notice) {
+  <!-- `data-notice` is what the script of `index.html` hides before the first paint. -->
+  <aside
+    class="bar"
+    [class.spent]="notice.spent"
+    [attr.data-notice]="notice.id"
+    aria-label="Aviso del sitio"
+    i18n-aria-label
+    (animate.leave)="leave($event)"
+  >
+    <p class="text">
+      <span class="diamond" aria-hidden="true">◆ </span>
+      @for (part of notice.parts; track $index) {
+        <span [class.strong]="part.strong">{{ part.text }}</span>
+      }
+      @if (notice.link; as link) {
+        <span aria-hidden="true"> · </span>
+        @if (notice.internal) {
+          <a mu-link class="link" [routerLink]="link.href">{{ link.label }}</a>
+        } @else {
+          <a mu-link class="link" external [href]="link.href">{{ link.label }}</a>
+        }
+      }
+    </p>
+    <button
+      type="button"
+      class="close"
+      aria-label="Cerrar aviso"
+      i18n-aria-label
+      (click)="close(notice.id)"
+    >
+      <mu-icon name="close" size="sm" />
+    </button>
+  </aside>
+}

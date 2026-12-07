@@ -1,0 +1,33 @@
+<a class="mu-skip-link" [href]="skipHref()" (click)="skip($event)" i18n>Saltar al contenido</a>
+<mu-announcement-bar />
+<mu-header />
+<main #main id="contenido" tabindex="-1">
+  <router-outlet />
+</main>
+<!--
+  Far below the first screen: its script is fetched when it is about to be seen, or at once for
+  a player who asked for less motion, whose choice its toggle has to show.
+-->
+@defer (
+  on immediate;
+  hydrate on viewport;
+  hydrate on interaction;
+  hydrate when preferences.reducedMotion()
+) {
+  <mu-footer />
+}
+<mu-bottom-bar />
+<!-- CSS alone shows it while scrolling: its script is only needed once it is pressed. -->
+@defer (on immediate; hydrate on interaction) {
+  <mu-back-to-top />
+}
+<!--
+  Fetched for the first toast, or ahead once the player acts: the notice of an error must not
+  depend on the network that may have just failed. Its place is there from the start: a modal
+  makes inert what it finds, and must find what stays usable above it.
+-->
+<div class="mu-toast-slot" data-mu-above-modal>
+  @defer (when toasts.current() !== null) {
+    <mu-toast-outlet />
+  }
+</div>

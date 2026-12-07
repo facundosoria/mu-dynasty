@@ -1,0 +1,88 @@
+@layer components {
+  :host {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--mu-space-3);
+    min-inline-size: 0;
+  }
+
+  .plot {
+    inline-size: 100%;
+    block-size: auto;
+  }
+
+  .grid {
+    stroke: var(--mu-color-border-subtle);
+    stroke-width: 1;
+  }
+
+  .series {
+    --series: var(--mu-color-text-accent);
+  }
+
+  .series[data-series='1'] {
+    --series: var(--mu-color-text-rose);
+  }
+
+  .series[data-series='2'] {
+    --series: var(--mu-color-text-success);
+  }
+
+  .series[data-series='3'] {
+    --series: var(--mu-color-status-maintenance);
+  }
+
+  .series[data-series='4'] {
+    --series: var(--mu-color-text-heading);
+  }
+
+  .series[data-series='5'] {
+    --series: var(--mu-color-text-muted);
+  }
+
+  .series[data-series='6'] {
+    --series: var(--mu-color-border-rose);
+  }
+
+  polyline,
+  .sample line {
+    fill: none;
+    stroke: var(--series);
+    stroke-width: 2;
+  }
+
+  .marker {
+    fill: var(--series);
+  }
+
+  .mark {
+    stroke: var(--mu-color-border-control);
+    stroke-dasharray: 3 3;
+  }
+
+  .mark-point {
+    fill: none;
+    stroke: var(--mu-color-text-heading);
+    stroke-width: 2;
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--mu-space-2) var(--mu-space-4);
+    font-size: var(--mu-font-size-ui-sm);
+  }
+
+  .legend li {
+    display: flex;
+    gap: var(--mu-space-2);
+    align-items: center;
+  }
+
+  .sample {
+    flex: none;
+    inline-size: var(--mu-space-10);
+    block-size: var(--mu-space-3);
+  }
+}

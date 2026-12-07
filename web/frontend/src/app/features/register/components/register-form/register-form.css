@@ -1,0 +1,35 @@
+@layer components {
+  :host {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mu-space-6);
+  }
+
+  .form {
+    --stack-gap: var(--mu-space-5);
+  }
+
+  /* The suggestions belong to the field above them. */
+  mu-login-name-suggestions {
+    margin-block-start: calc(-1 * var(--mu-space-3));
+  }
+
+  .challenge__space {
+    min-block-size: 65px;
+  }
+
+  .send {
+    --stack-gap: var(--mu-space-2);
+  }
+
+  .waiting {
+    min-block-size: 1lh;
+    color: var(--mu-color-text-muted);
+    font-size: var(--mu-font-size-ui-sm);
+    text-align: center;
+  }
+
+  .after {
+    text-align: center;
+  }
+}

@@ -1,0 +1,16 @@
+/* The layout and the title are the ones of the empty state. */
+@layer components {
+  .mark {
+    color: var(--mu-color-text-rose);
+  }
+
+  :host(.is-offline) .mark {
+    color: var(--mu-color-status-maintenance);
+  }
+
+  .code {
+    color: var(--mu-color-text-muted);
+    font-size: var(--mu-font-size-ui-sm);
+    overflow-wrap: anywhere;
+  }
+}

@@ -1,0 +1,15 @@
+<ul role="list">
+  @for (item of items(); track item.id) {
+    <li>
+      <!-- A summary cannot hold a heading: this one lets screen readers jump by question. -->
+      @if (headingLevel() === 3) {
+        <h3 class="mu-sr-only">{{ item.question }}</h3>
+      } @else {
+        <h4 class="mu-sr-only">{{ item.question }}</h4>
+      }
+      <mu-disclosure [summary]="item.question" [group]="group()">
+        <mu-rich-text [html]="item.answerHtml" />
+      </mu-disclosure>
+    </li>
+  }
+</ul>

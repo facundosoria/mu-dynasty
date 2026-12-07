@@ -1,0 +1,36 @@
+@layer components {
+  mu-legal-page .legal__date {
+    color: var(--mu-color-text-muted);
+    font-size: var(--mu-font-size-ui-sm);
+  }
+
+  mu-legal-page .legal__layout {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mu-space-6);
+  }
+
+  mu-legal-page .legal__body {
+    min-inline-size: 0;
+  }
+
+  /* The shell already scrolls below its header: this is the room left under it. */
+  mu-legal-page .legal__body :is(h2, h3) {
+    scroll-margin-top: var(--mu-space-4);
+  }
+
+  /* The server draws the wide layout: a narrow window shows the index above the text. */
+  @media (--mu-lg) {
+    mu-legal-page .legal__layout {
+      display: grid;
+      grid-template-columns: 16rem minmax(0, var(--mu-size-prose));
+      align-items: start;
+      gap: var(--mu-space-12);
+    }
+
+    mu-legal-page .legal__index {
+      position: sticky;
+      inset-block-start: calc(var(--mu-size-header) + var(--mu-space-4));
+    }
+  }
+}

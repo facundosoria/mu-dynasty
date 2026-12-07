@@ -1,0 +1,282 @@
+/*
+ * Sizes and gaps are the ones of the approved boards: AperturaCelular (below 768 px),
+ * AperturaTablet (768 to 1024 px, in two columns from 960) and Apertura (wider). Below the
+ * desktop the art stays at the top and the column goes under it, centred. The widgets of the
+ * date and the countdown take their sizes from the tokens, set here for each board.
+ */
+@layer components {
+  :host {
+    position: relative;
+    display: block;
+  }
+
+  .hero-content,
+  .hero-lead,
+  .hero-rest,
+  .hero-mode,
+  .hero-call {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /*
+   * Full width whatever they hold: a half that shrank to its content would move sideways as
+   * the opening changes it.
+   */
+  .hero-lead,
+  .hero-rest,
+  .hero-mode,
+  .hero-call {
+    inline-size: 100%;
+  }
+
+  .hero-title {
+    display: flex;
+  }
+
+  .hero-tagline {
+    font-size: var(--mu-font-size-body-lg);
+  }
+
+  .hero-unknown {
+    font-size: var(--mu-font-size-heading-md);
+  }
+
+  .hero-mode mu-launch-countdown,
+  .hero-call mu-launch-countdown {
+    inline-size: 100%;
+  }
+
+  .hero-date-skeleton {
+    --skeleton-block-size: 8rem;
+  }
+
+  .hero-countdown-skeleton {
+    --skeleton-block-size: 5.5rem;
+  }
+
+  .hero-status-skeleton {
+    --skeleton-inline-size: 14rem;
+    --skeleton-block-size: var(--mu-size-touch);
+  }
+
+  /* Where the fixed bar of the site is, it already offers these. */
+  .hero-quick {
+    display: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.625rem;
+  }
+
+  .hero-quick mu-community-links {
+    display: contents;
+  }
+
+  .mu-enter-rise.hero-rest,
+  .mu-enter-rise.hero-call {
+    animation-delay: var(--mu-duration-base);
+  }
+
+  .mu-enter-rise.hero-title {
+    animation-delay: calc(var(--mu-duration-base) * 1.5);
+  }
+
+  /* Phone. */
+  @media (width <= 1024px) {
+    .hero-content {
+      gap: 0.75rem;
+      max-inline-size: 26.25rem;
+      margin-inline: auto;
+      padding-block-start: 19.25rem;
+      text-align: center;
+    }
+
+    .hero-lead,
+    .hero-rest,
+    .hero-mode {
+      gap: 0.625rem;
+    }
+
+    .hero-call {
+      gap: 0.875rem;
+    }
+
+    /* The drawing of the logo in a box 176 to 196 px wide. */
+    .hero-title {
+      --logo-block-size: clamp(7.3125rem, 33.33vw, 8.1875rem);
+
+      margin-block: 0.1875rem;
+    }
+
+    .hero-mode .mu-eyebrow {
+      padding-inline-start: var(--mu-font-tracking-eyebrow);
+      font-size: var(--mu-font-size-ui-sm);
+      line-height: normal;
+    }
+
+    .hero-mode mu-launch-date {
+      --mu-font-size-display-xl: clamp(4.25rem, 20vw, 5rem);
+      --mu-font-size-heading-md: clamp(1.75rem, 8.4vw, 2.0625rem);
+      --mu-font-size-body: 0.9375rem;
+      --mu-space-2: 0.25rem;
+      --mu-space-3: 0.625rem;
+      --mu-space-4: 0.875rem;
+      --launch-date-column: 10.5rem;
+      --launch-date-align: center;
+
+      align-items: center;
+      line-height: 1.35;
+
+      /* The month and the times read from their own edge, next to the day. */
+      text-align: start;
+    }
+
+    /* The first step of the space is what sets the figure and its name apart in a cell. */
+    .hero-call mu-launch-countdown {
+      --mu-font-size-display-md: clamp(2.25rem, 11vw, 2.75rem);
+      --mu-font-size-label: 0.6875rem;
+      --mu-space-1: 0.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+      align-items: stretch;
+      inline-size: 100%;
+    }
+
+    .hero-actions > [data-variant='primary'] {
+      min-block-size: 3.5rem;
+    }
+
+    .hero-actions > [data-variant='outline'],
+    .hero-actions > [data-variant='glow'] {
+      min-block-size: 3rem;
+    }
+  }
+
+  /* Tablet. */
+  @media (768px <= width <= 1024px) {
+    .hero-content {
+      gap: 1rem;
+      max-inline-size: 35rem;
+      padding-block-start: 32.25rem;
+    }
+
+    .hero-lead,
+    .hero-rest,
+    .hero-mode {
+      gap: 0.875rem;
+    }
+
+    .hero-title {
+      --logo-block-size: 11.6875rem;
+
+      margin-block: 0.25rem;
+    }
+
+    .hero-mode mu-launch-date {
+      --mu-font-size-display-xl: 6.25rem;
+      --mu-font-size-heading-md: 2.375rem;
+      --mu-font-size-body: 1rem;
+      --mu-space-3: 0.875rem;
+      --launch-date-column: 11.75rem;
+    }
+
+    .hero-call mu-launch-countdown {
+      --mu-font-size-display-md: 3.25rem;
+      --mu-font-size-label: 0.75rem;
+      --mu-space-1: 0.6875rem;
+    }
+
+    .hero-actions {
+      flex-direction: row;
+    }
+
+    .hero-actions > * {
+      flex: 1;
+    }
+  }
+
+  /* A tablet lying down: the opening on the left, the countdown and the actions on the right. */
+  @media (960px <= width <= 1024px) {
+    .hero-content {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      column-gap: 3rem;
+      max-inline-size: 54rem;
+      padding-block-start: 31.5rem;
+    }
+
+    .hero-call {
+      gap: 1.125rem;
+    }
+
+    .hero-actions {
+      flex-direction: column;
+    }
+
+    .hero-actions > * {
+      flex: none;
+    }
+  }
+
+  /* The bar at the bottom ends here, so the hero offers its quick links again. */
+  @media (--mu-lg) {
+    .hero-quick {
+      display: flex;
+    }
+  }
+
+  /* Desktop: a column of 600 px at 64 px from the left, over the art. */
+  @media (width >= 1025px) {
+    .hero-content {
+      gap: var(--mu-space-4);
+      align-items: flex-start;
+      max-inline-size: 37.5rem;
+
+      /*
+       * The room the facts ride over, and no more: with the fallback fonts the content is some
+       * pixels taller, and past the height of the hero it would rescale the art as they arrive.
+       */
+      padding-block: var(--mu-space-8) var(--mu-space-10);
+    }
+
+    .hero-lead,
+    .hero-rest,
+    .hero-mode,
+    .hero-call {
+      gap: var(--mu-space-4);
+      align-items: flex-start;
+    }
+
+    /* The drawing of the logo, as large as the 300 × 208 box of the design draws it. */
+    .hero-title {
+      --logo-block-size: 12.5rem;
+
+      margin-inline-start: var(--mu-space-5);
+    }
+
+    .hero-mode mu-launch-date {
+      align-items: flex-start;
+    }
+
+    .hero-call mu-launch-countdown {
+      margin-block-start: var(--mu-space-1);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.875rem;
+      align-items: center;
+      margin-block-start: var(--mu-space-2);
+    }
+
+    .hero-quick {
+      justify-content: flex-start;
+    }
+  }
+}

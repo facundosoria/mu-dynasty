@@ -1,0 +1,10 @@
+<div class="date">
+  <span class="day mu-display">{{ date().day }}</span>
+  <div class="rest">
+    <span class="month mu-display">{{ date().monthYear }}</span>
+    <mu-zoned-time [instant]="opensAt()" [timeZone]="timeZone()" [zoneLabel]="zoneLabel()" />
+  </div>
+</div>
+@if (!confirmed()) {
+  <mu-badge tone="rose" solid i18n>Fecha de ejemplo · a confirmar</mu-badge>
+}

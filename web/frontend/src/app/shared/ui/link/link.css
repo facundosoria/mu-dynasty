@@ -1,0 +1,76 @@
+/* Sizes and tracking are the ones of the approved design. */
+@layer components {
+  :host {
+    color: var(--mu-color-text-link);
+  }
+
+  :host(:not([data-variant='default'])) {
+    display: inline-flex;
+    gap: var(--mu-space-2);
+    align-items: center;
+    min-block-size: var(--mu-size-touch);
+    line-height: normal;
+    text-decoration: none;
+  }
+
+  :host([data-variant='default']) mu-icon {
+    margin-inline-start: var(--mu-space-1);
+    vertical-align: text-bottom;
+  }
+
+  :host([data-variant='nav']) {
+    color: var(--mu-color-text-muted);
+    font-size: var(--mu-font-size-ui-sm);
+    letter-spacing: var(--mu-font-tracking-nav);
+    text-transform: uppercase;
+  }
+
+  :host([data-variant='nav'][aria-current='page']) {
+    color: var(--mu-color-text-heading);
+  }
+
+  :host([data-variant='accent']) {
+    font-size: var(--mu-font-size-ui);
+    font-weight: var(--mu-font-weight-semibold);
+    letter-spacing: var(--mu-font-tracking-nav);
+    text-decoration: underline;
+    text-transform: uppercase;
+  }
+
+  :host([data-variant='rose']) {
+    padding: var(--mu-space-4) var(--mu-space-1);
+    border-block-end: var(--mu-shape-border) solid var(--mu-color-border-rose);
+    color: var(--mu-color-text-rose);
+    font-size: var(--mu-font-size-ui);
+    font-weight: var(--mu-font-weight-semibold);
+    letter-spacing: var(--mu-font-tracking-button);
+    text-transform: uppercase;
+  }
+
+  :host([data-variant='muted']) {
+    color: var(--mu-color-text-muted);
+    font-size: var(--mu-font-size-ui-sm);
+  }
+
+  :host(:active) {
+    translate: 0 1px;
+  }
+
+  :host([aria-disabled='true']) {
+    opacity: 0.5;
+    cursor: default;
+    pointer-events: none;
+  }
+
+  @media (hover: hover) {
+    :host([data-variant]:hover) {
+      color: var(--mu-color-text-link-hover);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :host {
+      transition: translate var(--mu-duration-instant);
+    }
+  }
+}

@@ -1,0 +1,45 @@
+@layer components {
+  .register {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mu-space-6);
+    max-inline-size: 30rem;
+    margin-inline: auto;
+  }
+
+  .intro {
+    --stack-gap: var(--mu-space-3);
+  }
+
+  .title {
+    view-transition-name: mu-page-title;
+  }
+
+  .closed {
+    align-items: flex-start;
+  }
+
+  .skeleton {
+    --stack-gap: var(--mu-space-5);
+  }
+
+  .skeleton__field {
+    --stack-gap: var(--mu-space-2);
+  }
+
+  .skeleton__label {
+    --skeleton-inline-size: 8rem;
+  }
+
+  .skeleton__control {
+    --skeleton-block-size: var(--mu-size-touch);
+  }
+
+  .skeleton__challenge {
+    --skeleton-block-size: 65px;
+  }
+
+  .skeleton__button {
+    --skeleton-block-size: var(--mu-space-14);
+  }
+}

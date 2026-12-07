@@ -1,0 +1,6 @@
+<mu-async-view [state]="state()" (retry)="retry.emit()">
+  <ng-template [muReady]="state()" let-page>
+    <mu-rich-text [html]="page.bodyHtml" />
+  </ng-template>
+  <ng-template muLoading><mu-skeleton lines="8" /></ng-template>
+</mu-async-view>

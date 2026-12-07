@@ -1,0 +1,181 @@
+/*
+ * The motion engine of the site (02-frontend.md §7, ADR 0016). Only transform, opacity and
+ * stroke-dashoffset are animated, and this is the only style sheet that may use !important.
+ */
+@layer motion {
+  /* The shared keyframes. The art of a page declares its own next to the page. */
+  @keyframes mu-rise {
+    from {
+      opacity: 0;
+      transform: translateY(var(--mu-distance-rise));
+    }
+  }
+
+  @keyframes mu-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes mu-fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+
+  /* A highlight that crosses its clipping parent from side to side. */
+  @keyframes mu-shimmer {
+    from {
+      transform: translateX(-100%);
+    }
+
+    to {
+      transform: translateX(100%);
+    }
+  }
+
+  @keyframes mu-spin {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+
+  /* Two stacked faces, the next one below: both slide up by their own height. */
+  @keyframes mu-roll-up {
+    to {
+      transform: translateY(-100%);
+    }
+  }
+
+  /* Entrance and exit, for animate.enter and animate.leave. */
+  .mu-enter-rise {
+    animation: mu-rise var(--mu-duration-slow) var(--mu-ease-out-soft) backwards;
+  }
+
+  .mu-enter-fade {
+    animation: mu-fade-in var(--mu-duration-quick) var(--mu-ease-out-soft) backwards;
+  }
+
+  .mu-leave-fade {
+    animation: mu-fade-out var(--mu-duration-quick) var(--mu-ease-out-soft) forwards;
+  }
+
+  /*
+   * Reveal on scroll: .mu-reveal with data-reveal="rise" or "fade". The content is visible
+   * unless the browser can tie the animation to the scroll position, so nothing waits for a
+   * script. --reveal-delay is the share of the entry (0% to 90%) that passes before it
+   * starts; the range always ends when the element has fully entered, so it can be reached.
+   */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .mu-reveal[data-reveal] {
+        animation: mu-rise linear both;
+        animation-timeline: view();
+        animation-range: entry var(--reveal-delay, 0%) entry 100%;
+      }
+
+      .mu-reveal[data-reveal='fade'] {
+        animation-name: mu-fade-in;
+      }
+    }
+  }
+
+  /* A layer of a muParallaxScene: --depth scales how far it travels. */
+  .mu-parallax-layer {
+    translate: calc(var(--px, 0) * var(--depth, 1) * var(--mu-parallax-max))
+      calc(var(--py, 0) * var(--depth, 1) * var(--mu-parallax-max));
+  }
+
+  /* muAmbient: important, because the animations it pauses are declared by components. */
+  [data-ambient='paused'],
+  [data-ambient='paused']::before,
+  [data-ambient='paused']::after,
+  [data-ambient='paused'] *,
+  [data-ambient='paused'] *::before,
+  [data-ambient='paused'] *::after {
+    animation-play-state: paused !important;
+  }
+
+  /*
+   * Page transitions: a short cross fade. mu-logo (header logo) and mu-page-title (main
+   * heading of a page) are the view-transition-name values that travel between pages.
+   */
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: var(--mu-duration-quick);
+  }
+
+  ::view-transition-group(mu-logo),
+  ::view-transition-group(mu-page-title) {
+    animation-timing-function: var(--mu-ease-emphasis);
+  }
+
+  /*
+   * Reduced motion (02-frontend.md §7.4). The first rule works before any script runs.
+   * data-motion="state" marks an element whose animation only says in which state it is,
+   * for instance shown or hidden by the scroll position: it keeps running. Such an
+   * animation may change visibility and opacity, in one step, and nothing else.
+   */
+  @media (prefers-reduced-motion: reduce) {
+    /* stylelint-disable-next-line selector-no-unmatchable -- kept as in 02-frontend.md §7.4 */
+    :root:not([data-motion='full']) :is(*, *::before, *::after):not([data-motion='state']) {
+      animation: none !important;
+    }
+
+    /* stylelint-disable-next-line selector-no-unmatchable -- kept as in 02-frontend.md §7.4 */
+    :root:not([data-motion='full']) :is(*, *::before, *::after) {
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+
+    :root:not([data-motion='full']) .mu-motion-only {
+      display: none !important;
+    }
+  }
+
+  /* stylelint-disable-next-line selector-no-unmatchable -- kept as in 02-frontend.md §7.4 */
+  :root[data-motion='reduced'] :is(*, *::before, *::after):not([data-motion='state']) {
+    animation: none !important;
+  }
+
+  /* stylelint-disable-next-line selector-no-unmatchable -- kept as in 02-frontend.md §7.4 */
+  :root[data-motion='reduced'] :is(*, *::before, *::after) {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  :root[data-motion='reduced'] .mu-motion-only {
+    display: none !important;
+  }
+
+  /*
+   * :is() cannot hold pseudo elements, so the rules above reach neither ::before and
+   * ::after nor the page transition. These do, under the same conditions.
+   */
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-motion='full']) *::before,
+    :root:not([data-motion='full']) *::after {
+      animation: none !important;
+      transition-duration: 0.01ms !important;
+    }
+
+    :root:not([data-motion='full'])::view-transition-group(*),
+    :root:not([data-motion='full'])::view-transition-old(*),
+    :root:not([data-motion='full'])::view-transition-new(*) {
+      animation: none !important;
+    }
+  }
+
+  :root[data-motion='reduced'] *::before,
+  :root[data-motion='reduced'] *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  :root[data-motion='reduced']::view-transition-group(*),
+  :root[data-motion='reduced']::view-transition-old(*),
+  :root[data-motion='reduced']::view-transition-new(*) {
+    animation: none !important;
+  }
+}

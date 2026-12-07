@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2023"],
+    "types": ["node"],
+    "moduleResolution": "bundler",
+    "noEmit": true
+  },
+  "include": [
+    "src/app/core/config/build-flags.d.ts",
+    "mocks/**/*.ts",
+    "scripts/**/*.ts",
+    "e2e/**/*.ts",
+    "tools/*.ts",
+    "*.config.ts"
+  ]
+}

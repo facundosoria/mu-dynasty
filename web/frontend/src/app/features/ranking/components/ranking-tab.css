@@ -1,0 +1,20 @@
+/* What the three tabs of the ranking share. */
+@layer components {
+  :host {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mu-space-6);
+    min-inline-size: 0;
+  }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--mu-space-3) var(--mu-space-4);
+  }
+
+  .toolbar mu-ranking-freshness {
+    margin-inline-start: auto;
+  }
+}

@@ -1,0 +1,6 @@
+<div class="meter" aria-hidden="true">
+  @for (segment of segments; track segment) {
+    <span class="meter__segment" [class.is-active]="segment <= score()"></span>
+  }
+</div>
+<p class="meter__label" role="status">{{ label() }}</p>

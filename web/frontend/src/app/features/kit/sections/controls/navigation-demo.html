@@ -1,0 +1,44 @@
+<h3 id="controles-navegacion" i18n>Navegación</h3>
+<mu-breadcrumbs [items]="crumbs" />
+
+<mu-tabs label="Tipo de ranking" i18n-label [(selected)]="tab">
+  <mu-tab value="level" label="Nivel" i18n-label>
+    <p i18n>Los personajes con más nivel.</p>
+  </mu-tab>
+  <mu-tab value="resets" label="Resets" i18n-label>
+    <p i18n>Los personajes con más resets.</p>
+  </mu-tab>
+  <mu-tab value="guilds" label="Guilds" i18n-label>
+    <p i18n>Las guilds con más puntos.</p>
+  </mu-tab>
+</mu-tabs>
+
+<div>
+  <mu-disclosure summary="¿Cuándo abre el servidor?" i18n-summary [group]="'faq'">
+    <p i18n>La fecha se anuncia en la portada.</p>
+  </mu-disclosure>
+  <mu-disclosure summary="¿Es gratis?" i18n-summary [group]="'faq'">
+    <p i18n>Sí, jugar es gratis.</p>
+  </mu-disclosure>
+  <mu-disclosure summary="Abierto de entrada" i18n-summary [open]="true">
+    <p i18n>Este desplegable no es parte del grupo.</p>
+  </mu-disclosure>
+</div>
+
+<h4 i18n>Índice</h4>
+<mu-toc label="Índice de los controles" i18n-label [entries]="entries" />
+
+<h4 i18n>Paginación</h4>
+<mu-pagination
+  label="Páginas del ejemplo"
+  i18n-label
+  [page]="page()"
+  [totalPages]="50"
+  (pageChange)="page.set($event)"
+/>
+<mu-pagination label="Dos páginas" i18n-label [page]="1" [totalPages]="2" />
+
+<h4 i18n>Cargar más</h4>
+<p><ng-container i18n>Resultados en pantalla:</ng-container> {{ count() }}</p>
+<mu-load-more [count]="count()" [hasMore]="count() < total" (more)="loadMore()" />
+<mu-load-more [loading]="true" [hasMore]="true" />

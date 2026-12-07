@@ -1,0 +1,211 @@
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    min-block-size: 100dvh;
+    background: var(--mu-color-bg-page);
+    color: var(--mu-color-text-default);
+    font-family: var(--mu-font-family-body);
+    font-size: var(--mu-font-size-body);
+    font-weight: var(--mu-font-weight-regular);
+    line-height: var(--mu-font-line-body);
+    font-variant-numeric: tabular-nums;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--mu-color-text-heading);
+    font-family: var(--mu-font-family-display);
+    line-height: var(--mu-font-line-heading);
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: var(--mu-font-size-heading-md);
+    font-weight: var(--mu-font-weight-display-bold);
+  }
+
+  h2 {
+    font-size: var(--mu-font-size-heading-lg);
+    font-weight: var(--mu-font-weight-display-medium);
+  }
+
+  h3 {
+    font-size: var(--mu-font-size-heading-sm);
+    font-weight: var(--mu-font-weight-display-medium);
+  }
+
+  h4 {
+    font-size: var(--mu-font-size-body-lg);
+    font-weight: var(--mu-font-weight-display-medium);
+  }
+
+  p {
+    color: var(--mu-color-text-body);
+    text-wrap: pretty;
+  }
+
+  strong,
+  b {
+    font-weight: var(--mu-font-weight-semibold);
+  }
+
+  a {
+    color: var(--mu-color-text-link);
+    text-underline-offset: 0.2em;
+  }
+
+  :focus-visible {
+    outline: var(--mu-shape-focus-width) solid var(--mu-color-focus-ring);
+    outline-offset: var(--mu-shape-focus-offset);
+  }
+
+  /* The second name is the class of the announcer of the CDK, whose own sheet only arrives
+     with a focus trap: without this one its text shows at the foot of the page. */
+  .mu-sr-only,
+  .cdk-visually-hidden {
+    position: absolute;
+    overflow: hidden;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .mu-skip-link {
+    position: absolute;
+    z-index: var(--mu-layer-toast);
+    inset-block-start: var(--mu-space-2);
+    inset-inline-start: var(--mu-space-2);
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--mu-size-touch);
+    padding-inline: var(--mu-space-4);
+    background: var(--mu-color-bg-section);
+    border: var(--mu-shape-border) solid var(--mu-color-border-active);
+    translate: 0 calc(-100% - var(--mu-space-4));
+  }
+
+  .mu-skip-link:focus {
+    translate: 0;
+  }
+
+  /* Text styles of the design system (05-sistema-de-diseno.md §2.2). */
+  .mu-display {
+    color: var(--mu-color-text-heading);
+    font-family: var(--mu-font-family-display);
+    font-weight: var(--mu-font-weight-display-bold);
+    line-height: var(--mu-font-line-heading);
+  }
+
+  .mu-eyebrow {
+    color: var(--mu-color-text-accent);
+    font-size: var(--mu-font-size-ui);
+    font-weight: var(--mu-font-weight-semibold);
+    letter-spacing: var(--mu-font-tracking-eyebrow);
+    text-transform: uppercase;
+  }
+
+  /* A flat box that holds a card or a picture. */
+  .mu-box {
+    padding: var(--mu-space-4);
+    background: var(--mu-color-bg-surface);
+    border: var(--mu-shape-border) solid var(--mu-color-border-default);
+  }
+
+  /* Running text that arrives as HTML. */
+  .mu-prose {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mu-space-4);
+    max-inline-size: var(--mu-size-prose);
+    overflow-wrap: break-word;
+  }
+
+  .mu-prose :is(ul, ol) {
+    padding-inline-start: var(--mu-space-6);
+    color: var(--mu-color-text-body);
+  }
+
+  .mu-prose li + li {
+    margin-block-start: var(--mu-space-2);
+  }
+
+  .mu-prose :is(h2, h3, h4):not(:first-child) {
+    margin-block-start: var(--mu-space-4);
+  }
+
+  .mu-prose blockquote {
+    padding-inline-start: var(--mu-space-4);
+    border-inline-start: var(--mu-space-1) solid var(--mu-color-border-active);
+  }
+
+  .mu-prose aside {
+    padding: var(--mu-space-4);
+    background: var(--mu-color-bg-surface);
+    border: var(--mu-shape-border) solid var(--mu-color-border-default);
+    border-inline-start: var(--mu-space-1) solid var(--mu-color-border-active);
+  }
+
+  .mu-prose aside.warning {
+    border-inline-start-color: var(--mu-color-status-maintenance);
+  }
+
+  .mu-prose aside.tip {
+    border-inline-start-color: var(--mu-color-status-online);
+  }
+
+  .mu-prose pre {
+    overflow-x: auto;
+    padding: var(--mu-space-4);
+    background: var(--mu-color-bg-section);
+    border: var(--mu-shape-border) solid var(--mu-color-border-subtle);
+  }
+
+  .mu-prose img {
+    block-size: auto;
+  }
+
+  .mu-prose table {
+    display: block;
+    overflow-x: auto;
+  }
+
+  .mu-prose :is(th, td) {
+    padding: var(--mu-space-2) var(--mu-space-3);
+    border-block-end: var(--mu-shape-border) solid var(--mu-color-border-subtle);
+    text-align: start;
+  }
+
+  .mu-prose th {
+    color: var(--mu-color-text-heading);
+    font-weight: var(--mu-font-weight-semibold);
+  }
+
+  .mu-prose hr {
+    inline-size: 100%;
+    border: 0;
+    border-block-start: var(--mu-shape-border) solid var(--mu-color-border-default);
+  }
+
+  /* The heads of the tables are labels too. */
+  .mu-label,
+  .mu-table thead th {
+    color: var(--mu-color-text-muted);
+    font-size: var(--mu-font-size-label);
+    font-weight: var(--mu-font-weight-semibold);
+    letter-spacing: var(--mu-font-tracking-label);
+    text-transform: uppercase;
+  }
+
+  @media (hover: hover) {
+    a:hover {
+      color: var(--mu-color-text-link-hover);
+    }
+  }
+}

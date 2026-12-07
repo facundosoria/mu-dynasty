@@ -1,0 +1,40 @@
+@layer components {
+  :host {
+    --tone: var(--mu-color-border-active);
+
+    display: flex;
+    gap: var(--mu-space-3);
+    padding: var(--mu-space-4);
+    background: var(--mu-color-bg-surface);
+    border: var(--mu-shape-border) solid var(--mu-color-border-default);
+    border-inline-start: var(--mu-space-1) solid var(--tone);
+  }
+
+  :host([data-tone='success']) {
+    --tone: var(--mu-color-status-online);
+  }
+
+  :host([data-tone='warning']) {
+    --tone: var(--mu-color-status-maintenance);
+  }
+
+  :host([data-tone='danger']) {
+    --tone: var(--mu-color-text-rose);
+  }
+
+  .mark {
+    color: var(--tone);
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mu-space-1);
+    min-inline-size: 0;
+  }
+
+  .title {
+    color: var(--mu-color-text-heading);
+    font-weight: var(--mu-font-weight-semibold);
+  }
+}

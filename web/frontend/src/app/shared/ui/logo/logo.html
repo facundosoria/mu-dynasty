@@ -1,0 +1,139 @@
+<!-- The drawings of `arte/logo`, pasted so that they take part in the page. The outlines of the
+  letters never move nor change, and weigh more than the rest together: they wait in
+  `index.html`, once per page and outside the scripts, and are drawn here with `use`. -->
+<!--
+  muAmbient: the beat moves parts of an SVG, which the browser can only repaint, together
+  with the whole page around it, so it must not go on while the logo is off screen.
+-->
+@let box = frame();
+<svg
+  muAmbient
+  [attr.viewBox]="box.viewBox"
+  [attr.width]="box.width"
+  [attr.height]="box.height"
+  role="img"
+  [attr.aria-label]="label()"
+>
+  <defs>
+    <linearGradient [attr.id]="uid + '-silver'" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset=".38" stop-color="#d9dde3" />
+      <stop offset=".52" stop-color="#8d939e" />
+      <stop offset=".66" stop-color="#eef0f3" />
+      <stop offset="1" stop-color="#a3a9b3" />
+    </linearGradient>
+  </defs>
+  @if (variant() === 'horizontal') {
+    <g class="wing wing-left" fill="#c9ced6">
+      <path d="M44 52 Q22 10 2 26 Q26 22 42 58Z" />
+      <path d="M44 56 Q26 40 8 52 Q28 50 42 62Z" />
+    </g>
+    <g class="wing wing-right" fill="#c9ced6">
+      <path d="M66 52 Q88 10 108 26 Q84 22 68 58Z" />
+      <path d="M66 56 Q84 40 102 52 Q82 50 68 62Z" />
+    </g>
+    <path
+      d="M55 26 L76 55 L55 84 L34 55Z"
+      fill="#110c1b"
+      [attr.stroke]="'url(#' + uid + '-silver)'"
+      stroke-width="2.5"
+    />
+    <use href="#mu-art-horizontal-mark" [attr.fill]="'url(#' + uid + '-silver)'" />
+    <use href="#mu-art-horizontal-name" [attr.fill]="'url(#' + uid + '-silver)'" />
+    <use href="#mu-art-horizontal-motto" fill="#c9b5ff" />
+  } @else {
+    <defs>
+      <linearGradient [attr.id]="uid + '-featherL'" x1="1" y1="0" x2="0" y2="0">
+        <stop offset="0" stop-color="#eef0f3" />
+        <stop offset=".55" stop-color="#c9ced6" />
+        <stop offset="1" stop-color="#9a7ef0" />
+      </linearGradient>
+      <linearGradient [attr.id]="uid + '-featherR'" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#eef0f3" />
+        <stop offset=".55" stop-color="#c9ced6" />
+        <stop offset="1" stop-color="#9a7ef0" />
+      </linearGradient>
+      <radialGradient [attr.id]="uid + '-gem'" cx=".45" cy=".35" r=".8">
+        <stop offset="0" stop-color="#f4eeff" />
+        <stop offset=".35" stop-color="#c9b5ff" />
+        <stop offset=".75" stop-color="#6b4fa0" />
+        <stop offset="1" stop-color="#2a1a45" />
+      </radialGradient>
+      <radialGradient [attr.id]="uid + '-halo'">
+        <stop offset="0" stop-color="#b79bff" stop-opacity=".45" />
+        <stop offset="1" stop-color="#b79bff" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+    @if (variant() === 'mono') {
+      <!-- Cuts the wings away behind the diamond, which has no fill to cover them. -->
+      <mask
+        [attr.id]="uid + '-hole'"
+        maskUnits="userSpaceOnUse"
+        x="0"
+        y="0"
+        width="800"
+        height="600"
+      >
+        <rect width="800" height="600" fill="#fff" />
+        <path
+          d="M400 150 L470 245 L400 340 L330 245Z"
+          fill="#000"
+          stroke="#000"
+          stroke-width="12"
+        />
+      </mask>
+    } @else if (animated()) {
+      <ellipse class="aura" cx="400" cy="230" rx="300" ry="170" [attr.fill]="ref('halo')" />
+    }
+    <g [attr.mask]="variant() === 'mono' ? ref('hole') : null">
+      <g
+        class="wing wing-left"
+        [attr.fill]="paint().leftWing"
+        [attr.stroke]="paint().edge"
+        stroke-width="1.5"
+      >
+        <path d="M360 240 Q283 48 170 118 Q293 70 356 252Z" />
+        <path d="M360 240 Q300 130 183 194 Q310 152 356 252Z" />
+        <path d="M360 240 Q317 195 216 253 Q327 217 356 252Z" />
+        <path d="M360 240 Q334 238 263 290 Q344 260 356 252Z" />
+        <path d="M360 240 Q351 257 313 303 Q361 279 356 252Z" />
+      </g>
+      <g
+        class="wing wing-right"
+        [attr.fill]="paint().rightWing"
+        [attr.stroke]="paint().edge"
+        stroke-width="1.5"
+      >
+        <path d="M440 240 Q517 48 630 118 Q507 70 444 252Z" />
+        <path d="M440 240 Q500 130 617 194 Q490 152 444 252Z" />
+        <path d="M440 240 Q483 195 584 253 Q473 217 444 252Z" />
+        <path d="M440 240 Q466 238 537 290 Q456 260 444 252Z" />
+        <path d="M440 240 Q449 257 487 303 Q439 279 444 252Z" />
+      </g>
+    </g>
+    <path
+      d="M400 150 L470 245 L400 340 L330 245Z"
+      [attr.fill]="paint().core"
+      [attr.stroke]="paint().silver"
+      [attr.stroke-width]="paint().frame"
+    />
+    <path
+      d="M400 166 L458 245 L400 324 L342 245Z"
+      fill="none"
+      [attr.stroke]="paint().accent"
+      stroke-opacity=".6"
+      stroke-width="1.2"
+    />
+    <use href="#mu-art-mark" [attr.fill]="paint().silver" />
+    <path d="M400 300 L410 314 L400 328 L390 314Z" [attr.fill]="paint().gem" />
+    @if (variant() !== 'emblem') {
+      <use href="#mu-art-name" [attr.fill]="paint().silver" />
+      <path
+        d="M209.0 496 H307.0 M493.0 496 H591.0"
+        [attr.stroke]="paint().accent"
+        stroke-width="1.2"
+      />
+      <use href="#mu-art-motto" [attr.fill]="paint().letters" />
+    }
+  }
+</svg>

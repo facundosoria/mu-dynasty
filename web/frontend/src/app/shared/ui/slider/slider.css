@@ -1,0 +1,70 @@
+@layer components {
+  .mu-slider {
+    --slider-track: linear-gradient(
+      90deg,
+      var(--mu-color-border-active) var(--slider-fill, 0%),
+      var(--mu-color-border-control) var(--slider-fill, 0%)
+    );
+
+    inline-size: 100%;
+    block-size: var(--mu-size-touch);
+    margin: 0;
+    background: transparent;
+    appearance: none;
+    cursor: pointer;
+  }
+
+  .mu-slider::-webkit-slider-runnable-track {
+    block-size: var(--mu-space-1);
+    background: var(--slider-track);
+  }
+
+  .mu-slider::-moz-range-track {
+    block-size: var(--mu-space-1);
+    background: var(--slider-track);
+  }
+
+  /* A diamond of 20 px. The two engines need their own rule: a joint selector is dropped. */
+  .mu-slider::-webkit-slider-thumb {
+    inline-size: var(--mu-space-5);
+    block-size: var(--mu-space-5);
+    margin-block-start: calc((var(--mu-space-1) - var(--mu-space-5)) / 2);
+    background: var(--mu-color-border-active);
+    border: 0;
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+    appearance: none;
+  }
+
+  .mu-slider::-moz-range-thumb {
+    inline-size: var(--mu-space-5);
+    block-size: var(--mu-space-5);
+    background: var(--mu-color-border-active);
+    border: 0;
+    border-radius: 0;
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  }
+
+  /* One rule per engine, as above. */
+  .mu-slider[data-force='hover']::-webkit-slider-thumb {
+    background: var(--mu-color-text-heading);
+  }
+
+  .mu-slider[data-force='hover']::-moz-range-thumb {
+    background: var(--mu-color-text-heading);
+  }
+
+  @media (hover: hover) {
+    .mu-slider:hover:enabled::-webkit-slider-thumb {
+      background: var(--mu-color-text-heading);
+    }
+
+    .mu-slider:hover:enabled::-moz-range-thumb {
+      background: var(--mu-color-text-heading);
+    }
+  }
+
+  .mu-slider:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

@@ -1,0 +1,52 @@
+# Project rules for the back (Stage B). Same terms as typescript.yml.
+rules:
+  - id: mu-no-log-credentials-java
+    severity: ERROR
+    languages: [java]
+    message: Passwords, tokens, keys and the registration request are never logged.
+    patterns:
+      - pattern-either:
+          - pattern: $LOG.$LEVEL(..., $SECRET, ...)
+          - pattern: $LOG.$LEVEL(..., $HOLDER.$SECRET(), ...)
+      - metavariable-regex:
+          metavariable: $LEVEL
+          regex: ^(trace|debug|info|warn|error)$
+      - metavariable-regex:
+          metavariable: $SECRET
+          regex: (?i)^\w*(password|turnstileToken|apiKey|createAccountRequest)\w*$
+
+  - id: mu-no-string-sql
+    severity: ERROR
+    languages: [java]
+    message: SQL is a constant; values travel as parameters.
+    patterns:
+      - pattern: $CLIENT.sql($LEFT + $RIGHT)
+      - pattern-not: $CLIENT.sql("..." + "...")
+
+  - id: mu-no-user-url-java
+    severity: ERROR
+    languages: [java]
+    message: The address of a RestClient never comes from data of the request.
+    mode: taint
+    pattern-sources:
+      - patterns:
+          - pattern-either:
+              - pattern-inside: |
+                  $RETURN $METHOD(..., @RequestParam $TYPE $PARAMETER, ...) { ... }
+              - pattern-inside: |
+                  $RETURN $METHOD(..., @PathVariable $TYPE $PARAMETER, ...) { ... }
+          - pattern: $PARAMETER
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              - pattern: $CLIENT.uri($URL, ...)
+              - pattern: $CLIENT.uri($URL)
+          - focus-metavariable: $URL
+
+  - id: mu-no-open-redirect-java
+    severity: ERROR
+    languages: [java]
+    message: A redirect never takes its target from the request.
+    pattern-either:
+      - pattern: '"redirect:" + $TARGET'
+      - pattern: $RESPONSE.sendRedirect($REQUEST.getParameter(...))

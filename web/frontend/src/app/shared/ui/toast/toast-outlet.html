@@ -1,0 +1,37 @@
+<div
+  #region
+  class="toasts"
+  [attr.popover]="preview ? null : 'manual'"
+  role="status"
+  [attr.aria-live]="'polite'"
+  [attr.data-mu-above-modal]="preview ? null : ''"
+>
+  @if (active() && settled() && toasts.current(); as toast) {
+    <div
+      class="toast"
+      [attr.data-tone]="toast.tone"
+      (mouseenter)="toasts.hold('pointer')"
+      (mouseleave)="toasts.release('pointer')"
+      (focusin)="toasts.hold('focus')"
+      (focusout)="leave($event)"
+    >
+      @if (toast.tone === 'danger') {
+        <mu-icon name="alert" />
+      } @else if (toast.tone === 'success') {
+        <mu-icon name="check" />
+      } @else {
+        <mu-icon name="info" />
+      }
+      <p class="toast__message">{{ toast.message }}</p>
+      <button
+        type="button"
+        class="mu-icon-button"
+        aria-label="Cerrar aviso"
+        i18n-aria-label
+        (click)="toasts.dismiss()"
+      >
+        <mu-icon name="close" />
+      </button>
+    </div>
+  }
+</div>

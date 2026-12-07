@@ -1,0 +1,63 @@
+<svg class="plot" [attr.viewBox]="view" role="img" [attr.aria-label]="label()">
+  @for (height of grid(); track $index) {
+    <line class="grid" [attr.x1]="left" [attr.x2]="right" [attr.y1]="height" [attr.y2]="height" />
+  }
+  @for (line of lines(); track line.index) {
+    <g class="series" [attr.data-series]="line.index">
+      <polyline [attr.points]="line.path" [attr.stroke-dasharray]="line.dashes" />
+      @for (point of line.points; track $index) {
+        <path
+          class="marker"
+          [attr.d]="line.marker"
+          [attr.transform]="'translate(' + point.x + ' ' + point.y + ')'"
+        />
+      }
+    </g>
+  }
+  @if (marked(); as point) {
+    <line class="mark" [attr.x1]="point.x" [attr.x2]="point.x" [attr.y1]="top" [attr.y2]="bottom" />
+    <circle class="mark-point" [attr.cx]="point.x" [attr.cy]="point.y" r="7" />
+  }
+</svg>
+@if (legend()) {
+  <ul class="legend" role="list">
+    @for (line of lines(); track line.index) {
+      <li class="series" [attr.data-series]="line.index">
+        <svg class="sample" viewBox="0 0 40 12" aria-hidden="true">
+          <line x1="0" x2="40" y1="6" y2="6" [attr.stroke-dasharray]="line.dashes" />
+          <path class="marker" [attr.d]="line.marker" [attr.transform]="'translate(20 6)'" />
+        </svg>
+        {{ line.name }}
+      </li>
+    }
+  </ul>
+}
+@if (table()) {
+  <div class="mu-sr-only">
+    <table muTable>
+      <caption>
+        {{
+          label()
+        }}
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col" i18n>Nivel</th>
+          @for (line of lines(); track line.index) {
+            <th scope="col">{{ line.name }}</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (level of levels; track level) {
+          <tr>
+            <th scope="row">+{{ level }}</th>
+            @for (line of lines(); track line.index) {
+              <td>{{ line.values[level] }}</td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

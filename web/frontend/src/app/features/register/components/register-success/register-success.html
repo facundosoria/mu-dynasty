@@ -1,0 +1,34 @@
+<h1 #heading class="title" tabindex="-1" i18n>¡Listo, {{ loginName() }}!</h1>
+<p>
+  @if (phase() === 'pre-launch') {
+    <ng-container i18n
+      >Tu cuenta ya está creada. Vas a poder entrar el día de la apertura.</ng-container
+    >
+  } @else {
+    <ng-container i18n>Tu cuenta ya está creada. Ya podés entrar al juego.</ng-container>
+  }
+</p>
+<section class="mu-stack next" aria-labelledby="register-next">
+  <h2 id="register-next" i18n>Qué sigue</h2>
+  <ol class="steps">
+    <li i18n><a mu-link routerLink="/descargas">Descargá el cliente</a> e instalalo.</li>
+    <li i18n>Sumate al Discord para enterarte de las novedades.</li>
+    <li i18n>Leé las <a mu-link routerLink="/legal/reglas">reglas</a> antes de entrar.</li>
+  </ol>
+</section>
+<div class="mu-stack actions">
+  <a mu-button block routerLink="/descargas" i18n>Descargar cliente</a>
+  @if (discordUrl(); as url) {
+    <a
+      mu-button
+      block
+      variant="glow"
+      target="_blank"
+      [attr.rel]="'noopener noreferrer'"
+      [href]="url"
+    >
+      <ng-container i18n>Unirme al Discord</ng-container>
+      <span class="mu-sr-only" i18n>(se abre en otra pestaña)</span>
+    </a>
+  }
+</div>

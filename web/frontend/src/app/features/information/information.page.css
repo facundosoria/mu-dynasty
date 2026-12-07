@@ -1,0 +1,75 @@
+@layer components {
+  .content {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+
+  /* The shell already scrolls below its header: this is the room left under it. */
+  .section {
+    scroll-margin-top: var(--mu-space-4);
+  }
+
+  /*
+   * The server draws the wide layout, with `section` elements. Until the browser replaces it,
+   * a narrow window shows it as the folded one that comes next, so that nothing moves.
+   */
+  .index {
+    display: none;
+  }
+
+  @media not all and (--mu-lg) {
+    section.section {
+      --stack-gap: 0rem;
+
+      border-block-end: var(--mu-shape-border) solid var(--mu-color-border-default);
+    }
+
+    section.section > h2 {
+      display: flex;
+      align-items: center;
+      min-block-size: var(--mu-size-touch);
+      padding-block: var(--mu-space-3);
+      font-family: var(--mu-font-family-body);
+      font-size: var(--mu-font-size-body);
+      font-weight: var(--mu-font-weight-semibold);
+      line-height: var(--mu-font-line-body);
+    }
+
+    section.section > h2 ~ * {
+      padding-block-end: var(--mu-space-4);
+    }
+
+    /* Folded, except the first one and the one of the address. */
+    section.section:not(:first-child, :target) > h2 ~ * {
+      display: none;
+    }
+  }
+
+  @media (--mu-lg) {
+    .layout {
+      display: grid;
+      grid-template-columns: 16rem minmax(0, 1fr);
+      align-items: start;
+      gap: var(--mu-space-12);
+    }
+
+    /* Wider than the offset of the anchors, so that a section jumped to is the only one
+       in sight at the top, and the index marks it. */
+    section.section + section.section {
+      margin-block-start: var(--mu-space-24);
+    }
+
+    .index {
+      display: block;
+      position: sticky;
+      inset-block-start: calc(var(--mu-size-header) + var(--mu-space-4));
+    }
+  }
+
+  .end {
+    display: flex;
+    justify-content: center;
+    padding-block-start: var(--mu-space-8);
+  }
+}

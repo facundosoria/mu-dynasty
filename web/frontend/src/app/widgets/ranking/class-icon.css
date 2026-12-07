@@ -1,0 +1,13 @@
+@layer components {
+  :host {
+    display: inline-block;
+    flex: none;
+    inline-size: var(--class-icon-size, var(--mu-space-5));
+    block-size: var(--class-icon-size, var(--mu-space-5));
+  }
+
+  svg {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+}

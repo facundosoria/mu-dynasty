@@ -1,0 +1,116 @@
+<div class="search-palette__head">
+  <mu-icon name="search" />
+  <input
+    #field
+    muInput
+    class="search-palette__field"
+    type="text"
+    role="combobox"
+    [attr.inputmode]="'search'"
+    [attr.enterkeyhint]="'search'"
+    autocomplete="off"
+    spellcheck="false"
+    [attr.aria-autocomplete]="'list'"
+    aria-label="Buscar en el sitio"
+    i18n-aria-label
+    placeholder="Items, sets, noticias y páginas"
+    i18n-placeholder
+    [attr.aria-expanded]="expanded()"
+    [attr.aria-controls]="expanded() ? listId : null"
+    [attr.aria-activedescendant]="activeId()"
+    [value]="store.query()"
+    (input)="store.setQuery(field.value)"
+    (keydown)="key($event)"
+  />
+  <button
+    mu-button
+    variant="quiet"
+    size="sm"
+    type="button"
+    class="search-palette__close"
+    aria-label="Cerrar la búsqueda"
+    i18n-aria-label
+    (click)="close()"
+  >
+    <mu-icon name="close" />
+  </button>
+</div>
+
+<div class="search-palette__body">
+  <mu-async-view [state]="store.indexState()" (retry)="store.load()">
+    <ng-template muLoading>
+      <div class="search-palette__loading">
+        @for (row of [1, 2, 3]; track row) {
+          <mu-skeleton shape="block" />
+        }
+      </div>
+    </ng-template>
+    <ng-template muReady>
+      @if (nothingFound()) {
+        <p class="search-palette__nothing" i18n>
+          No encontramos nada para “{{ store.searched() }}”
+        </p>
+      }
+    </ng-template>
+  </mu-async-view>
+
+  <div
+    #list
+    class="search-palette__list"
+    role="listbox"
+    aria-label="Resultados"
+    i18n-aria-label
+    [id]="listId"
+    [hidden]="!expanded()"
+  >
+    @for (group of groups(); track group.key) {
+      <div role="group" [attr.aria-labelledby]="listId + '-' + group.key">
+        <div
+          class="search-palette__group mu-eyebrow"
+          role="presentation"
+          [id]="listId + '-' + group.key"
+        >
+          {{ group.title }}
+        </div>
+        @for (option of group.options; track option.hit.id) {
+          <div
+            class="search-palette__option"
+            role="option"
+            tabindex="-1"
+            [id]="optionId(option.position)"
+            [attr.aria-selected]="option.position === store.activeIndex()"
+            (pointermove)="store.activate(option.position)"
+            (mousedown)="$event.preventDefault()"
+            (click)="pick(option.position)"
+            (keydown.enter)="pick(option.position)"
+          >
+            <span class="search-palette__icon">
+              @if (option.hit.icon; as src) {
+                @if (option.hit.cells; as cells) {
+                  <!-- Decorative: the name of the item is written next to it. -->
+                  <mu-item-icon size="sm" alt="" [src]="src" [cells]="cells" />
+                }
+              } @else {
+                <mu-icon [name]="option.icon" />
+              }
+            </span>
+            <span class="search-palette__text">
+              <span class="search-palette__title">
+                @for (part of option.title; track $index) {
+                  @if (part.match) {
+                    <mark>{{ part.text }}</mark>
+                  } @else {
+                    <span>{{ part.text }}</span>
+                  }
+                }
+              </span>
+              <span class="search-palette__subtitle">{{ option.hit.subtitle }}</span>
+            </span>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>
+
+<p class="mu-sr-only" role="status" aria-live="polite">{{ announcement() }}</p>

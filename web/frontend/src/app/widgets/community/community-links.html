@@ -1,0 +1,53 @@
+@for (link of links(); track link.icon) {
+  @switch (variant()) {
+    @case ('band') {
+      <mu-panel tone="strip">
+        <div class="band">
+          <mu-icon [name]="link.icon" size="lg" />
+          <p class="band-name mu-display">{{ link.name }}</p>
+          @if (link.detail) {
+            <p class="band-detail">{{ link.detail }}</p>
+          }
+          <a
+            mu-button
+            variant="glow"
+            class="band-action"
+            target="_blank"
+            [rel]="'noopener noreferrer'"
+            [href]="link.href"
+            [attr.aria-label]="link.label.band"
+            >{{ link.text.band }}</a
+          >
+        </div>
+      </mu-panel>
+    }
+    @case ('bar') {
+      <a
+        class="mu-bar-item"
+        target="_blank"
+        [rel]="'noopener noreferrer'"
+        [href]="link.href"
+        [attr.aria-label]="link.label.bar"
+      >
+        <ng-container *ngTemplateOutlet="content; context: { $implicit: link }" />
+      </a>
+    }
+    @default {
+      <a
+        mu-button
+        variant="quiet"
+        target="_blank"
+        [rel]="'noopener noreferrer'"
+        [href]="link.href"
+        [attr.aria-label]="link.label.buttons"
+      >
+        <ng-container *ngTemplateOutlet="content; context: { $implicit: link }" />
+      </a>
+    }
+  }
+}
+
+<ng-template #content let-link>
+  <mu-icon [name]="link.icon" />
+  <span>{{ link.text[variant()] }}</span>
+</ng-template>

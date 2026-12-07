@@ -1,0 +1,87 @@
+<label class="motion__switch">
+  <input type="checkbox" [checked]="preferences.reducedMotion()" (change)="reduce($event)" />
+  <span i18n>Reducir animaciones</span>
+</label>
+<p class="mu-cluster" role="status">
+  @if (motion.reduced()) {
+    <span i18n>Movimiento reducido.</span>
+  } @else {
+    <span i18n>Movimiento completo.</span>
+  }
+  @if (motion.finePointer()) {
+    <span i18n>Puntero fino.</span>
+  } @else {
+    <span i18n>Sin puntero fino.</span>
+  }
+</p>
+
+<h3 i18n>Entrada y salida</h3>
+<button class="motion__card motion__button" type="button" (click)="togglePresence()">
+  @if (present()) {
+    <ng-container i18n>Quitar los elementos</ng-container>
+  } @else {
+    <ng-container i18n>Poner los elementos</ng-container>
+  }
+</button>
+<div class="mu-cluster motion__stage">
+  @if (present()) {
+    <p class="motion__card" [animate.enter]="'mu-enter-rise'" [animate.leave]="'mu-leave-fade'">
+      <code>{{ 'mu-enter-rise' }}</code>
+    </p>
+    <p class="motion__card" [animate.enter]="'mu-enter-fade'" [animate.leave]="'mu-leave-fade'">
+      <code>{{ 'mu-enter-fade' }}</code>
+    </p>
+  }
+</div>
+
+<h3 i18n>Transiciones</h3>
+<div class="mu-cluster">
+  <button class="motion__card motion__button" type="button" (click)="swap()" i18n>
+    Cambiar con transición
+  </button>
+  <a href="/ranking" (click)="visit($event)" i18n>Ir al ranking con transición de página</a>
+</div>
+<p class="motion__card">
+  @if (alternate()) {
+    <ng-container i18n>Segundo estado</ng-container>
+  } @else {
+    <ng-container i18n>Primer estado</ng-container>
+  }
+</p>
+
+<h3 i18n>Parallax con el puntero</h3>
+<div class="motion__scene" muParallaxScene muAmbient>
+  @for (depth of depths; track depth) {
+    <div class="mu-parallax-layer motion__layer" [attr.data-depth]="depth" aria-hidden="true">
+      <span class="motion__gem"></span>
+    </div>
+  }
+</div>
+
+<h3 i18n>Animaciones de ambiente</h3>
+<p class="mu-cluster">
+  <span i18n>Animaciones en curso en la página:</span>
+  <output>{{ running() }}</output>
+  <button class="motion__card motion__button" type="button" (click)="count()" i18n>
+    Volver a contar
+  </button>
+</p>
+<div class="mu-cluster motion__stage" muAmbient>
+  <span class="motion__spinner" aria-hidden="true"></span>
+  <span class="motion__shimmer" aria-hidden="true"></span>
+  <span class="motion__roll" aria-hidden="true">
+    <span class="motion__face">1</span>
+    <span class="motion__face">2</span>
+  </span>
+  <span class="mu-motion-only" i18n>Solo existe con movimiento</span>
+</div>
+
+<h3 i18n>Revelado con scroll</h3>
+<ol class="motion__column" role="list">
+  @for (reveal of reveals; track $index) {
+    <li class="mu-reveal motion__card motion__block" [attr.data-reveal]="reveal">
+      <span i18n>Bloque {{ $index + 1 }}</span>
+      <code>{{ reveal }}</code>
+    </li>
+  }
+</ol>

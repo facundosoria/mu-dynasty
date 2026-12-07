@@ -1,0 +1,492 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="WindowTitle" xml:space="preserve">
+    <value>MU Dynasty</value>
+  </data>
+  <data name="LauncherName" xml:space="preserve">
+    <value>Launcher de MU Dynasty</value>
+  </data>
+  <data name="LogoName" xml:space="preserve">
+    <value>MU Dynasty Reforge</value>
+  </data>
+  <data name="Title" xml:space="preserve">
+    <value>Tu leyenda empieza acá</value>
+  </data>
+  <data name="Minimize" xml:space="preserve">
+    <value>Minimizar</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
+  <data name="Progress" xml:space="preserve">
+    <value>Progreso</value>
+  </data>
+  <data name="ViewDetails" xml:space="preserve">
+    <value>Ver detalles</value>
+  </data>
+  <data name="FooterSettings" xml:space="preserve">
+    <value>Ajustes</value>
+  </data>
+  <data name="FooterRepair" xml:space="preserve">
+    <value>Reparar</value>
+  </data>
+  <data name="FooterWeb" xml:space="preserve">
+    <value>Web</value>
+  </data>
+  <data name="FooterDiscord" xml:space="preserve">
+    <value>Discord</value>
+  </data>
+  <data name="ButtonStarting" xml:space="preserve">
+    <value>Iniciando…</value>
+  </data>
+  <data name="ButtonInstall" xml:space="preserve">
+    <value>Instalar</value>
+  </data>
+  <data name="ButtonChecking" xml:space="preserve">
+    <value>Verificando…</value>
+  </data>
+  <data name="ButtonVerifying" xml:space="preserve">
+    <value>Verificando archivos…</value>
+  </data>
+  <data name="ButtonPause" xml:space="preserve">
+    <value>Pausar</value>
+  </data>
+  <data name="ButtonResume" xml:space="preserve">
+    <value>Reanudar</value>
+  </data>
+  <data name="ButtonApplying" xml:space="preserve">
+    <value>Aplicando…</value>
+  </data>
+  <data name="ButtonUpdate" xml:space="preserve">
+    <value>Actualizar</value>
+  </data>
+  <data name="ButtonPlay" xml:space="preserve">
+    <value>Jugar</value>
+  </data>
+  <data name="ButtonPlaying" xml:space="preserve">
+    <value>En juego</value>
+  </data>
+  <data name="ButtonReview" xml:space="preserve">
+    <value>Revisar</value>
+  </data>
+  <data name="ButtonUpdateLauncher" xml:space="preserve">
+    <value>Actualizar launcher</value>
+  </data>
+  <data name="ButtonRetry" xml:space="preserve">
+    <value>Reintentar</value>
+  </data>
+  <data name="TextStarting" xml:space="preserve">
+    <value>Preparando el launcher…</value>
+  </data>
+  <data name="TextNotInstalled" xml:space="preserve">
+    <value>Se descarga una sola vez</value>
+  </data>
+  <data name="TextChecking" xml:space="preserve">
+    <value>Buscando la última versión…</value>
+  </data>
+  <data name="TextVerifying" xml:space="preserve">
+    <value>Verificando · {0} de {1} archivos</value>
+  </data>
+  <data name="TextVerifyingUnknown" xml:space="preserve">
+    <value>Verificando los archivos del juego…</value>
+  </data>
+  <data name="TextDownloadingVersion" xml:space="preserve">
+    <value>Actualizando {0}</value>
+  </data>
+  <data name="TextDownloading" xml:space="preserve">
+    <value>Descargando</value>
+  </data>
+  <data name="TextFiles" xml:space="preserve">
+    <value>{0} de {1} archivos</value>
+  </data>
+  <data name="TextPaused" xml:space="preserve">
+    <value>En pausa</value>
+  </data>
+  <data name="TextRemaining" xml:space="preserve">
+    <value>faltan {0}</value>
+  </data>
+  <data name="TextApplying" xml:space="preserve">
+    <value>Instalando los archivos. No cierres el launcher.</value>
+  </data>
+  <data name="TextApplyingVerify" xml:space="preserve">
+    <value>Verificando la descarga · {0} de {1} archivos</value>
+  </data>
+  <data name="TextApplyingFiles" xml:space="preserve">
+    <value>Instalando · {0} de {1} archivos. No cierres el launcher.</value>
+  </data>
+  <data name="TextUpdateAvailable" xml:space="preserve">
+    <value>Hay una actualización disponible</value>
+  </data>
+  <data name="TextYouHave" xml:space="preserve">
+    <value>tenés la {0}</value>
+  </data>
+  <data name="TextRepairNeeded" xml:space="preserve">
+    <value>Hay archivos para reparar</value>
+  </data>
+  <data name="TextReady" xml:space="preserve">
+    <value>Todo al día</value>
+  </data>
+  <data name="TextVersion" xml:space="preserve">
+    <value>versión {0}</value>
+  </data>
+  <data name="TextRepairedOne" xml:space="preserve">
+    <value>Se reparó 1 archivo</value>
+  </data>
+  <data name="TextRepairedMany" xml:space="preserve">
+    <value>Se repararon {0} archivos</value>
+  </data>
+  <data name="TextPlaying" xml:space="preserve">
+    <value>El juego está abierto. Cerralo para actualizar o reparar.</value>
+  </data>
+  <data name="TextLauncherOutdatedVersion" xml:space="preserve">
+    <value>Hay un launcher nuevo ({0}). Actualizalo para seguir.</value>
+  </data>
+  <data name="TextLauncherOutdated" xml:space="preserve">
+    <value>Hay un launcher nuevo. Actualizalo para seguir.</value>
+  </data>
+  <data name="MessageExtraFilesOne" xml:space="preserve">
+    <value>Hay 1 archivo que no es del juego. Revisalo para poder jugar.</value>
+  </data>
+  <data name="MessageExtraFilesMany" xml:space="preserve">
+    <value>Hay {0} archivos que no son del juego. Revisalos para poder jugar.</value>
+  </data>
+  <data name="MessageProcess" xml:space="preserve">
+    <value>Cerrá {0} para poder jugar.</value>
+  </data>
+  <data name="MessageProcessUnknown" xml:space="preserve">
+    <value>Hay un programa abierto que no deja jugar. Revisalo.</value>
+  </data>
+  <data name="MessageMaintenance" xml:space="preserve">
+    <value>Servidor en mantenimiento: podés abrir el juego, pero quizá no puedas entrar.</value>
+  </data>
+  <data name="MessageOffline" xml:space="preserve">
+    <value>El servidor está fuera de línea: podés abrir el juego, pero quizá no puedas entrar.</value>
+  </data>
+  <data name="ServerOnline" xml:space="preserve">
+    <value>En línea</value>
+  </data>
+  <data name="ServerOffline" xml:space="preserve">
+    <value>Fuera de línea</value>
+  </data>
+  <data name="ServerMaintenance" xml:space="preserve">
+    <value>Mantenimiento</value>
+  </data>
+  <data name="ServerUnknown" xml:space="preserve">
+    <value>Estado del servidor desconocido</value>
+  </data>
+  <data name="ServerPlayersOne" xml:space="preserve">
+    <value>1 jugador</value>
+  </data>
+  <data name="ServerPlayersMany" xml:space="preserve">
+    <value>{0} jugadores</value>
+  </data>
+  <data name="Versions" xml:space="preserve">
+    <value>Cliente {0} · Launcher {1}</value>
+  </data>
+  <data name="ClientNotInstalled" xml:space="preserve">
+    <value>sin instalar</value>
+  </data>
+  <data name="ClientUnknown" xml:space="preserve">
+    <value>sin datos</value>
+  </data>
+  <data name="ErrorNoTrustedKeys" xml:space="preserve">
+    <value>Este launcher no tiene claves de confianza. Descargalo de nuevo desde la web.</value>
+  </data>
+  <data name="ErrorManifestUnavailable" xml:space="preserve">
+    <value>No se pudo consultar la última versión. Revisá tu conexión.</value>
+  </data>
+  <data name="ErrorManifestRejected" xml:space="preserve">
+    <value>La información de la versión no es válida. Probá en unos minutos.</value>
+  </data>
+  <data name="ErrorClockSkew" xml:space="preserve">
+    <value>La fecha de tu PC está mal. Corregila y reintentá.</value>
+  </data>
+  <data name="ErrorInsufficientDiskSpace" xml:space="preserve">
+    <value>No hay espacio suficiente en el disco. Liberá espacio y reintentá.</value>
+  </data>
+  <data name="ErrorDownloadFailed" xml:space="preserve">
+    <value>No se pudo descargar la actualización. Revisá tu conexión.</value>
+  </data>
+  <data name="ErrorApplyFailed" xml:space="preserve">
+    <value>No se pudieron instalar los archivos. Reintentá.</value>
+  </data>
+  <data name="ErrorGameRunning" xml:space="preserve">
+    <value>El juego está abierto. Cerralo y reintentá.</value>
+  </data>
+  <data name="ErrorExecutableMismatch" xml:space="preserve">
+    <value>Un archivo del juego cambió y no se abrió. Reintentá para repararlo.</value>
+  </data>
+  <data name="ErrorLaunchFailed" xml:space="preserve">
+    <value>No se pudo abrir el juego. Reintentá.</value>
+  </data>
+  <data name="ErrorUnsafeInstallPath" xml:space="preserve">
+    <value>La carpeta del juego está dentro de OneDrive o tiene un enlace: movela a otra carpeta.</value>
+  </data>
+  <data name="ErrorUnexpected" xml:space="preserve">
+    <value>Algo salió mal. Reintentá.</value>
+  </data>
+  <data name="SettingsTitle" xml:space="preserve">
+    <value>Ajustes</value>
+  </data>
+  <data name="SettingsGame" xml:space="preserve">
+    <value>Juego</value>
+  </data>
+  <data name="SettingsLauncher" xml:space="preserve">
+    <value>Launcher</value>
+  </data>
+  <data name="SettingsResolution" xml:space="preserve">
+    <value>Resolución</value>
+  </data>
+  <data name="SettingsScreen" xml:space="preserve">
+    <value>Pantalla</value>
+  </data>
+  <data name="SettingsWindowed" xml:space="preserve">
+    <value>Ventana</value>
+  </data>
+  <data name="SettingsFullScreen" xml:space="preserve">
+    <value>Pantalla completa</value>
+  </data>
+  <data name="SettingsLanguage" xml:space="preserve">
+    <value>Idioma</value>
+  </data>
+  <data name="SettingsSound" xml:space="preserve">
+    <value>Volumen de sonido</value>
+  </data>
+  <data name="SettingsMusic" xml:space="preserve">
+    <value>Volumen de música</value>
+  </data>
+  <data name="SettingsFolder" xml:space="preserve">
+    <value>Carpeta de instalación</value>
+  </data>
+  <data name="SettingsChangeFolder" xml:space="preserve">
+    <value>Cambiar</value>
+  </data>
+  <data name="SettingsSpeed" xml:space="preserve">
+    <value>Límite de velocidad de descarga</value>
+  </data>
+  <data name="SettingsNoLimit" xml:space="preserve">
+    <value>Sin límite</value>
+  </data>
+  <data name="SettingsAnimations" xml:space="preserve">
+    <value>Animaciones del launcher</value>
+  </data>
+  <data name="SettingsOpenLogs" xml:space="preserve">
+    <value>Abrir carpeta de registros</value>
+  </data>
+  <data name="SettingsHint" xml:space="preserve">
+    <value>Los cambios del juego se aplican la próxima vez que lo abras.</value>
+  </data>
+  <data name="SettingsGameUnavailable" xml:space="preserve">
+    <value>Los ajustes del juego se habilitan con el juego instalado y verificado.</value>
+  </data>
+  <data name="SettingsSaveFailed" xml:space="preserve">
+    <value>No se pudieron guardar los ajustes. Cerrá el juego y probá de nuevo.</value>
+  </data>
+  <data name="SettingsReadFailed" xml:space="preserve">
+    <value>No se pudieron leer los ajustes del juego.</value>
+  </data>
+  <data name="OpenFolderFailed" xml:space="preserve">
+    <value>No se pudo abrir la carpeta.</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Guardar</value>
+  </data>
+  <data name="LanguageSpanish" xml:space="preserve">
+    <value>Español</value>
+  </data>
+  <data name="LanguageEnglish" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="LanguagePortuguese" xml:space="preserve">
+    <value>Português</value>
+  </data>
+  <data name="Resolution" xml:space="preserve">
+    <value>{0} × {1}</value>
+  </data>
+  <data name="SpeedLimit" xml:space="preserve">
+    <value>{0} MB/s</value>
+  </data>
+  <data name="Percent" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
+  <data name="ReviewTitle" xml:space="preserve">
+    <value>Revisar archivos extra</value>
+  </data>
+  <data name="ReviewProcessesTitle" xml:space="preserve">
+    <value>Revisar programas abiertos</value>
+  </data>
+  <data name="ReviewLead" xml:space="preserve">
+    <value>En la carpeta del juego hay archivos que no son parte de MU Dynasty. El juego carga primero lo que encuentra ahí, y así es como se meten las trampas. No podés jugar mientras estén ahí.</value>
+  </data>
+  <data name="ReviewProcessLead" xml:space="preserve">
+    <value>Estos programas no pueden estar abiertos mientras jugás. Cerralos y volvé a verificar.</value>
+  </data>
+  <data name="ReviewEmpty" xml:space="preserve">
+    <value>No quedan archivos bloqueados. Volvé a verificar para jugar.</value>
+  </data>
+  <data name="ReviewHint" xml:space="preserve">
+    <value>«Eliminar» borra el archivo para siempre. Si no lo pusiste vos, pasá un antivirus.</value>
+  </data>
+  <data name="ReviewDelete" xml:space="preserve">
+    <value>Eliminar</value>
+  </data>
+  <data name="ReviewDeleteName" xml:space="preserve">
+    <value>Eliminar {0}</value>
+  </data>
+  <data name="ReviewDeleteAll" xml:space="preserve">
+    <value>Eliminar todos</value>
+  </data>
+  <data name="ReviewRecheck" xml:space="preserve">
+    <value>Volver a verificar</value>
+  </data>
+  <data name="ReviewConfirmTitle" xml:space="preserve">
+    <value>Eliminar para siempre</value>
+  </data>
+  <data name="ReviewConfirmOne" xml:space="preserve">
+    <value>¿Eliminar {0}? No se puede deshacer.</value>
+  </data>
+  <data name="ReviewConfirmMany" xml:space="preserve">
+    <value>¿Eliminar {0} archivos? No se puede deshacer.</value>
+  </data>
+  <data name="ReviewDeleteFailed" xml:space="preserve">
+    <value>No se pudo eliminar. Cerrá los programas que lo usen y probá de nuevo.</value>
+  </data>
+  <data name="ReviewFailed" xml:space="preserve">
+    <value>No se pudo verificar. Probá de nuevo.</value>
+  </data>
+  <data name="TagBlocking" xml:space="preserve">
+    <value>Bloqueante</value>
+  </data>
+  <data name="TagQuarantine" xml:space="preserve">
+    <value>Sospechoso</value>
+  </data>
+  <data name="TagWarning" xml:space="preserve">
+    <value>Solo aviso</value>
+  </data>
+  <data name="TagProcess" xml:space="preserve">
+    <value>Programa abierto</value>
+  </data>
+  <data name="ReasonAllowed" xml:space="preserve">
+    <value>No afecta al juego. Podés dejarlo.</value>
+  </data>
+  <data name="ReasonBlockedPattern" xml:space="preserve">
+    <value>Es un programa, una DLL o un script que no es del juego: así se suelen inyectar trampas.</value>
+  </data>
+  <data name="ReasonPortableExecutable" xml:space="preserve">
+    <value>Es un programa de Windows, aunque su nombre diga otra cosa.</value>
+  </data>
+  <data name="ReasonDllRedirection" xml:space="preserve">
+    <value>Le dice a Windows que cargue otras DLL en lugar de las originales.</value>
+  </data>
+  <data name="ReasonAlternateDataStream" xml:space="preserve">
+    <value>Un archivo del juego tiene datos ocultos pegados.</value>
+  </data>
+  <data name="ReasonReparsePoint" xml:space="preserve">
+    <value>Es un enlace que apunta fuera de la carpeta del juego.</value>
+  </data>
+  <data name="ReasonUnlistedData" xml:space="preserve">
+    <value>Son datos que no vienen en la versión oficial.</value>
+  </data>
+  <data name="ReasonCaseSensitiveDirectory" xml:space="preserve">
+    <value>Esta carpeta distingue mayúsculas y el launcher no puede arreglarlo. Borrá a mano el archivo sobrante (el que solo cambia en mayúsculas) y después, desde la carpeta de instalación, ejecutá fsutil file setCaseSensitiveInfo "{0}" disable, empezando por la carpeta más profunda hasta game: fsutil falla mientras queden gemelos.</value>
+  </data>
+  <data name="ReasonUnknown" xml:space="preserve">
+    <value>No es parte del juego.</value>
+  </data>
+  <data name="ProcessWhy" xml:space="preserve">
+    <value>Cerralo y volvé a verificar.</value>
+  </data>
+  <data name="GameFolder" xml:space="preserve">
+    <value>game</value>
+  </data>
+  <data name="GameFolderPrefix" xml:space="preserve">
+    <value>game\{0}</value>
+  </data>
+  <data name="DetailsTitle" xml:space="preserve">
+    <value>Detalles del error</value>
+  </data>
+  <data name="DetailsClose" xml:space="preserve">
+    <value>Cerrar detalles</value>
+  </data>
+  <data name="DetailsCode" xml:space="preserve">
+    <value>Código:</value>
+  </data>
+  <data name="DetailsVersion" xml:space="preserve">
+    <value>Versión:</value>
+  </data>
+  <data name="DetailsLauncher" xml:space="preserve">
+    <value>Launcher:</value>
+  </data>
+  <data name="DetailsArgument" xml:space="preserve">
+    <value>Dato:</value>
+  </data>
+  <data name="DetailsDetail" xml:space="preserve">
+    <value>Detalle:</value>
+  </data>
+  <data name="DetailsDate" xml:space="preserve">
+    <value>Fecha:</value>
+  </data>
+  <data name="DetailsCopy" xml:space="preserve">
+    <value>Copiar</value>
+  </data>
+  <data name="DetailsCopied" xml:space="preserve">
+    <value>Detalles copiados.</value>
+  </data>
+  <data name="DetailsCopyFailed" xml:space="preserve">
+    <value>No se pudo copiar. Probá de nuevo.</value>
+  </data>
+  <data name="Kilobytes" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="Megabytes" xml:space="preserve">
+    <value>{0} MB</value>
+  </data>
+  <data name="Gigabytes" xml:space="preserve">
+    <value>{0} GB</value>
+  </data>
+  <data name="PerSecond" xml:space="preserve">
+    <value>{0}/s</value>
+  </data>
+  <data name="Seconds" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="Minutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="HoursMinutes" xml:space="preserve">
+    <value>{0} h {1} min</value>
+  </data>
+  <data name="LauncherUpdateRejected" xml:space="preserve">
+    <value>La actualización del launcher no pasó la verificación y no se instaló. Probá más tarde o descargalo de nuevo desde la web oficial.</value>
+  </data>
+  <data name="LauncherUpdateFailed" xml:space="preserve">
+    <value>No se pudo actualizar el launcher. Revisá tu conexión y probá de nuevo.</value>
+  </data>
+  <data name="LauncherUpdateNotInstalled" xml:space="preserve">
+    <value>Esta copia del launcher no se puede actualizar sola. Instalalo con el instalador de la web oficial.</value>
+  </data>
+  <data name="LauncherUpdateNotPublished" xml:space="preserve">
+    <value>La actualización del launcher todavía no está disponible. Probá en unos minutos.</value>
+  </data>
+  <data name="UninstallTitle" xml:space="preserve">
+    <value>Desinstalar MU Dynasty</value>
+  </data>
+  <data name="UninstallQuestion" xml:space="preserve">
+    <value>¿Querés borrar también el juego y sus datos ({0})? Si elegiste otra carpeta para el juego, esa no se borra. La configuración del juego se conserva.</value>
+  </data>
+</root>

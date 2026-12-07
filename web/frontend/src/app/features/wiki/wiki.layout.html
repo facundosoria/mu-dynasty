@@ -1,0 +1,19 @@
+<nav class="sections" aria-label="Secciones de la wiki" i18n-aria-label>
+  <ul class="mu-container" role="list">
+    @for (section of sections; track section.path) {
+      <li>
+        <a
+          mu-link
+          variant="nav"
+          [routerLink]="section.path"
+          routerLinkActive
+          ariaCurrentWhenActive="page"
+          [routerLinkActiveOptions]="section.match"
+        >
+          {{ section.label }}
+        </a>
+      </li>
+    }
+  </ul>
+</nav>
+<router-outlet />

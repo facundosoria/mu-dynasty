@@ -1,0 +1,56 @@
+/*
+ * How the approved boards lay the facts out. The strip counts two, three or five columns by its
+ * own width; the first fact, the version, takes the room its long value needs.
+ */
+@layer components {
+  :host {
+    display: block;
+  }
+
+  @container (width < 36rem) {
+    mu-stat {
+      --mu-font-size-heading-sm: clamp(1.375rem, 6.4vw, 1.5625rem);
+
+      padding: 0.875rem var(--mu-space-4);
+    }
+
+    mu-stat:first-child,
+    mu-stat:last-child:nth-child(even) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @container (36rem <= width < 60rem) {
+    mu-stat {
+      --mu-font-size-heading-sm: 1.625rem;
+
+      padding: 1.125rem 1.375rem;
+    }
+
+    mu-stat:first-child {
+      grid-column: span 2;
+    }
+
+    mu-stat:last-child:nth-child(6) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @container (60rem <= width < 70rem) {
+    mu-stat {
+      --mu-font-size-heading-sm: 1.5rem;
+
+      padding-inline: var(--mu-space-4);
+    }
+  }
+
+  /*
+   * The strip has five columns when it is wide: a sixth fact, alone on its row, would leave
+   * the rest of it empty. It takes a column of its own at the end instead.
+   */
+  @container (width >= 60rem) {
+    mu-stat:nth-child(6):last-child {
+      grid-area: 1 / 6;
+    }
+  }
+}

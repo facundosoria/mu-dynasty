@@ -1,0 +1,19 @@
+@layer components {
+  .strip {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--mu-space-4);
+  }
+
+  /* The eyebrow is the heading of the block, for the outline of the page. */
+  h2 {
+    font-family: var(--mu-font-family-body);
+    font-size: var(--mu-font-size-ui);
+  }
+
+  /* The height of the strip with an upcoming event. */
+  .strip-skeleton {
+    --skeleton-block-size: 20rem;
+  }
+}

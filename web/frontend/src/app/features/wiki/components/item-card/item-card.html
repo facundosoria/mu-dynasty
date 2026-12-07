@@ -1,0 +1,27 @@
+<mu-card [href]="href()">
+  <h4 muCardTitle class="name">{{ item().name }}</h4>
+  <div class="body">
+    <mu-item-icon [src]="icon()" alt="" [cells]="item()" />
+    <div class="facts">
+      <p class="tags">
+        <span i18n>Tier {{ item().tier }}</span>
+        <span i18n>Nivel de drop {{ item().dropLevel }}</span>
+      </p>
+      @if (item().masterOnly || item().sockets) {
+        <p class="tags">
+          @if (item().masterOnly) {
+            <mu-badge tone="rose" i18n>Master</mu-badge>
+          }
+          @if (item().sockets) {
+            <mu-badge tone="neutral" i18n>{{ item().sockets }} sockets</mu-badge>
+          }
+        </p>
+      }
+      <p class="fact">{{ fact() }}</p>
+      @if (rise(); as value) {
+        <p class="fact" i18n>Rise {{ value }}</p>
+      }
+      <p class="classes">{{ classes() }}</p>
+    </div>
+  </div>
+</mu-card>

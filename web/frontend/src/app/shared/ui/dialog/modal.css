@@ -1,0 +1,83 @@
+@layer components {
+  .cdk-overlay-container {
+    z-index: var(--mu-layer-overlay);
+  }
+
+  html.cdk-global-scrollblock {
+    scrollbar-gutter: stable;
+  }
+
+  .mu-backdrop {
+    background: color-mix(in srgb, var(--mu-color-bg-footer) 70%, transparent);
+  }
+
+  .mu-modal > :is(cdk-dialog-container, .mu-modal-surface) {
+    display: block;
+    inline-size: 100%;
+    overflow: auto;
+    overscroll-behavior: contain;
+    background: var(--mu-color-bg-section);
+  }
+
+  .mu-dialog {
+    --cut: var(--mu-shape-cut-xl);
+
+    inline-size: min(36rem, 100vw - 2 * var(--mu-space-4));
+  }
+
+  .mu-dialog > :is(cdk-dialog-container, .mu-modal-surface) {
+    max-block-size: calc(100dvh - 2 * var(--mu-space-4));
+    padding: var(--mu-space-6);
+  }
+
+  .mu-drawer {
+    inline-size: min(22rem, 88vw);
+    block-size: 100dvh;
+  }
+
+  .mu-drawer > :is(cdk-dialog-container, .mu-modal-surface) {
+    block-size: 100%;
+    padding-block: max(var(--mu-space-4), env(safe-area-inset-top))
+      max(var(--mu-space-4), env(safe-area-inset-bottom));
+    padding-inline: var(--mu-space-5);
+  }
+
+  .mu-drawer-start > :is(cdk-dialog-container, .mu-modal-surface) {
+    --drawer-from: -100%;
+
+    border-inline-end: var(--mu-shape-border) solid var(--mu-color-border-default);
+  }
+
+  .mu-drawer-end > :is(cdk-dialog-container, .mu-modal-surface) {
+    --drawer-from: 100%;
+
+    border-inline-start: var(--mu-shape-border) solid var(--mu-color-border-default);
+  }
+
+  /* A panel drawn in place by the design kit. */
+  .mu-modal.mu-specimen {
+    display: block;
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .mu-drawer > cdk-dialog-container {
+      animation: mu-drawer-enter var(--mu-duration-base) var(--mu-ease-emphasis);
+    }
+
+    .mu-dialog > cdk-dialog-container {
+      animation: mu-rise var(--mu-duration-quick) var(--mu-ease-out-soft);
+    }
+  }
+
+  :root[data-motion='reduced'] .mu-modal > cdk-dialog-container {
+    animation: none;
+  }
+
+  @keyframes mu-drawer-enter {
+    from {
+      translate: var(--drawer-from) 0;
+    }
+  }
+}

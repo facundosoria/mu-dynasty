@@ -1,0 +1,118 @@
+@if (store.item(); as item) {
+  @if (data(); as wiki) {
+    <mu-breadcrumbs [items]="crumbs()" />
+
+    <div class="sheet" [class.is-simulated]="item.kind !== 'orb'">
+      <header class="head mu-stack">
+        <h1 [attr.data-quality]="quality()">{{ item.name }}</h1>
+        <!-- The line is there without a badge too: a shared link must not push the page down. -->
+        <p class="quality">
+          @if (quality() === 'ancient') {
+            <mu-badge tone="rose" i18n>Ancient</mu-badge>
+          } @else if (quality() === 'excellent') {
+            <mu-badge i18n>Excellent</mu-badge>
+          } @else {
+            <mu-badge tone="neutral" i18n>Normal</mu-badge>
+          }
+        </p>
+        <div class="portrait mu-box" [attr.data-quality]="quality()">
+          <mu-item-icon size="lg" [src]="store.iconPath()" [alt]="item.name" [cells]="item" />
+        </div>
+        <p class="meta" i18n>
+          {{ item.weaponType }} · grupo {{ item.group }} · nº {{ item.number }}
+        </p>
+        <p class="tags">
+          <mu-badge tone="neutral" i18n>Tier {{ item.tier }}</mu-badge>
+          <mu-badge tone="neutral" i18n>Nivel de drop {{ item.dropLevel }}</mu-badge>
+          @if (item.masterOnly) {
+            <mu-badge tone="rose" i18n>Solo master</mu-badge>
+          }
+          @if (item.sockets) {
+            <mu-badge tone="neutral" i18n>{{ item.sockets }} sockets</mu-badge>
+          }
+          <mu-badge tone="neutral">{{ item.source }}</mu-badge>
+        </p>
+        <p class="meta">{{ classes() }}</p>
+        @if (item.kind === 'weapon' && item.noWeaponFlag) {
+          <mu-alert tone="warning" i18n>
+            El servidor no le asigna flag de maza ni de cetro, así que las skills que exigen una de
+            las dos no funcionan con esta arma.
+          </mu-alert>
+        }
+      </header>
+
+      @if (item.kind !== 'orb') {
+        <div class="controls mu-stack">
+          <mu-simulator-controls />
+          <mu-alert tone="info">{{ excellentNote() }}</mu-alert>
+        </div>
+      }
+
+      <div class="figures mu-stack">
+        <mu-stat-grid [stats]="store.stats()" />
+
+        @if (item.kind === 'orb') {
+          <mu-panel>
+            <h2 class="title" i18n>Requisitos para aprender la skill</h2>
+            <p>{{ requirements() }}</p>
+            <p i18n>El personaje tiene que cumplirlos para usar el item; no cambian.</p>
+          </mu-panel>
+        }
+
+        @if (chart(); as progress) {
+          <section class="mu-stack" aria-labelledby="item-progression">
+            <h2 class="title" id="item-progression" i18n>Progresión de +0 a +15</h2>
+            <mu-line-chart
+              [series]="progress.series"
+              [label]="progress.label"
+              [mark]="store.config().level"
+            />
+          </section>
+          <section class="mu-stack">
+            <h2 class="title" i18n>Tabla de niveles</h2>
+            <mu-level-table
+              [rows]="store.levelTable()"
+              [level]="store.config().level"
+              (levelChange)="store.setLevel($event)"
+            />
+          </section>
+        }
+      </div>
+
+      @if (item.kind !== 'orb') {
+        <div class="extras mu-stack">
+          @if (item.kind === 'transformation' && item.effects.length) {
+            <mu-panel>
+              <h2 class="title" i18n>Efectos fijos</h2>
+              @if (item.skin) {
+                <p i18n>Transforma en {{ item.skin }}.</p>
+              }
+              <ul>
+                @for (effect of item.effects; track effect) {
+                  <li>{{ effect }}</li>
+                }
+              </ul>
+              <p i18n>Estos efectos no cambian con el nivel ni admiten excellent.</p>
+            </mu-panel>
+          }
+          @if (store.set(); as set) {
+            <mu-set-panel
+              [set]="set"
+              [itemsById]="itemsById()"
+              [tables]="wiki.tables"
+              [level]="store.config().level"
+            />
+          } @else if (item.kind !== 'transformation') {
+            <p class="meta" i18n>Este item no pertenece a un set de armadura.</p>
+          }
+          <mu-calculation [item]="item" [tables]="wiki.tables" />
+        </div>
+      }
+    </div>
+  }
+} @else {
+  <h1 i18n>Item no encontrado</h1>
+  <mu-empty-state i18n-title title="Ese item no existe" icon="search">
+    <a mu-button variant="outline" [routerLink]="catalogPath" i18n>Ir al catálogo</a>
+  </mu-empty-state>
+}

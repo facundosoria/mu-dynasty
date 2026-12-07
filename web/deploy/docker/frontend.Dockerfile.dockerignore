@@ -1,0 +1,18 @@
+# The context is the root of the repository: nothing goes in unless it is listed here.
+*
+!web/api
+!web/content
+!web/frontend
+!docs/wiki/data/wiki-data.json
+
+**/node_modules
+**/dist
+**/.angular
+**/coverage
+**/reports
+**/playwright-report
+**/test-results
+**/.env
+**/.env.*
+web/frontend/src/app/data-access/generated
+web/frontend/mocks/generated

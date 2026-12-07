@@ -1,0 +1,124 @@
+<form class="mu-stack form" novalidate (submit)="send($event)">
+  <mu-field
+    label="Usuario"
+    i18n-label
+    hint="De {{ limits.loginName.min }} a {{
+      limits.loginName.max
+    }} letras o números. Es con el que entrás al juego."
+    i18n-hint
+    [error]="errorOf('loginName')"
+    [required]="true"
+  >
+    <input
+      muInput
+      autocomplete="username"
+      [attr.autocapitalize]="'none'"
+      spellcheck="false"
+      [formField]="fields.loginName"
+    />
+  </mu-field>
+  @if (suggestions().length > 0) {
+    <mu-login-name-suggestions [suggestions]="suggestions()" (pick)="choose($event)" />
+  }
+
+  <mu-field
+    label="Email"
+    i18n-label
+    hint="Lo usamos solo para ayudarte a recuperar la cuenta."
+    i18n-hint
+    [error]="errorOf('email')"
+    [required]="true"
+  >
+    <input
+      muInput
+      type="email"
+      [attr.inputmode]="'email'"
+      autocomplete="email"
+      [formField]="fields.email"
+    />
+  </mu-field>
+
+  <mu-field
+    label="Contraseña"
+    i18n-label
+    hint="De {{ limits.password.min }} a {{
+      limits.password.max
+    }} caracteres. No uses una que tengas en otro sitio."
+    i18n-hint
+    [error]="errorOf('password')"
+    [required]="true"
+  >
+    <mu-password-input autocomplete="new-password" [formField]="fields.password" />
+    @if (fields.password().value() !== '') {
+      <mu-strength-meter [score]="strength().score" [label]="strength().label" />
+    }
+  </mu-field>
+
+  <mu-field
+    label="Repetir contraseña"
+    i18n-label
+    [error]="errorOf('passwordRepeat')"
+    [required]="true"
+  >
+    <mu-password-input autocomplete="new-password" [formField]="fields.passwordRepeat" />
+  </mu-field>
+
+  <mu-field label="Términos y reglas" i18n-label [error]="errorOf('acceptedTerms')">
+    <mu-checkbox [formField]="fields.acceptedTerms">
+      <ng-container i18n
+        >Acepto los <a mu-link external href="/legal/terminos">términos</a> y las
+        <a mu-link external href="/legal/reglas">reglas</a></ng-container
+      >
+    </mu-checkbox>
+  </mu-field>
+
+  <div class="challenge">
+    @defer (on viewport) {
+      <mu-turnstile [siteKey]="siteKey()" (token)="token.set($event)" />
+    } @placeholder {
+      <div class="challenge__space"></div>
+    }
+  </div>
+
+  @if (notice(); as shown) {
+    <mu-alert #noticeBox tone="danger" tabindex="-1">
+      @if (shown.kind === 'wait') {
+        <!-- The count that moves is only seen: read aloud, it would be said every second. -->
+        <p aria-hidden="true" i18n>
+          Demasiados intentos. Podés volver a probar en {{ secondsLeft() }} segundos.
+        </p>
+        <p class="mu-sr-only" i18n>
+          Demasiados intentos. Podés volver a probar en {{ shown.seconds }} segundos.
+        </p>
+      } @else {
+        <p>{{ shown.text }}</p>
+        @if (shown.supportCode) {
+          <p i18n>Código de soporte: {{ shown.supportCode }}</p>
+        }
+      }
+    </mu-alert>
+  }
+
+  <div class="mu-stack send">
+    <button
+      mu-button
+      type="submit"
+      size="lg"
+      block
+      [loading]="sending()"
+      [attr.aria-disabled]="secondsLeft() > 0 ? 'true' : null"
+      [attr.aria-describedby]="token() === null ? waitingId : null"
+      i18n
+    >
+      Crear cuenta
+    </button>
+    <p class="waiting" role="status" [id]="waitingId">
+      @if (token() === null) {
+        <ng-container i18n>Esperando la verificación…</ng-container>
+      }
+    </p>
+  </div>
+</form>
+<p class="after" i18n>
+  ¿Ya tenés cuenta? <a mu-link routerLink="/descargas">Descargá el cliente</a>
+</p>

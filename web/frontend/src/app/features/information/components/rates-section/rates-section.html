@@ -1,0 +1,29 @@
+<mu-async-view [state]="state()" (retry)="retry.emit()">
+  <ng-template [muReady]="state()" let-info>
+    <table muTable>
+      <caption class="mu-sr-only" i18n>
+        Rates del servidor
+      </caption>
+      <thead>
+        <tr>
+          <th [attr.scope]="'col'" i18n>Dato</th>
+          <th [attr.scope]="'col'" i18n>Valor</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (rate of info.rates; track rate.key) {
+          <tr>
+            <th [attr.scope]="'row'">{{ rate.label }}</th>
+            <td>
+              <span class="value">{{ rate.value }}</span>
+              @if (rate.note; as note) {
+                <span class="note">{{ note }}</span>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </ng-template>
+  <ng-template muLoading><mu-table-skeleton [rows]="6" /></ng-template>
+</mu-async-view>

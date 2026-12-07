@@ -1,0 +1,25 @@
+@layer components {
+  :host {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mu-space-2);
+    min-inline-size: 0;
+  }
+
+  .field__required {
+    color: var(--mu-color-text-rose);
+  }
+
+  .field__hint {
+    color: var(--mu-color-text-muted);
+    font-size: var(--mu-font-size-ui-sm);
+  }
+
+  .field__error {
+    display: flex;
+    align-items: center;
+    gap: var(--mu-space-2);
+    color: var(--mu-color-text-rose);
+    font-size: var(--mu-font-size-ui-sm);
+  }
+}

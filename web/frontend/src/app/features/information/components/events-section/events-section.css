@@ -1,0 +1,41 @@
+@layer components {
+  :host {
+    display: block;
+  }
+
+  th[scope='row'] {
+    min-inline-size: 12rem;
+    vertical-align: top;
+  }
+
+  td {
+    vertical-align: top;
+  }
+
+  .name {
+    display: block;
+    color: var(--mu-color-text-heading);
+    font-weight: var(--mu-font-weight-semibold);
+  }
+
+  .description {
+    display: block;
+    color: var(--mu-color-text-muted);
+    font-size: var(--mu-font-size-ui-sm);
+    font-weight: var(--mu-font-weight-regular);
+  }
+
+  /* The row or the card already names the event. */
+  .next {
+    --event-name-display: none;
+
+    min-inline-size: 9rem;
+  }
+
+  .list li {
+    --stack-gap: var(--mu-space-2);
+
+    padding-block: var(--mu-space-4);
+    border-block-end: var(--mu-shape-border) solid var(--mu-color-border-subtle);
+  }
+}

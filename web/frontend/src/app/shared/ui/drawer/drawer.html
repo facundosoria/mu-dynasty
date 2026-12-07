@@ -1,0 +1,22 @@
+@if (preview) {
+  <div class="mu-modal mu-drawer mu-specimen" [class]="'mu-drawer-' + side()">
+    <div class="mu-modal-surface">
+      <ng-container [ngTemplateOutlet]="panel" />
+    </div>
+  </div>
+}
+<ng-template #panel>
+  <div class="drawer__header">
+    <p class="mu-label">{{ label() }}</p>
+    <button
+      type="button"
+      class="mu-icon-button drawer__close"
+      aria-label="Cerrar"
+      i18n-aria-label
+      (click)="open.set(false)"
+    >
+      <mu-icon name="close" />
+    </button>
+  </div>
+  <ng-content />
+</ng-template>

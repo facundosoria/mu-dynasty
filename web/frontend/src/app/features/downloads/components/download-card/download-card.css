@@ -1,0 +1,29 @@
+@layer components {
+  :host {
+    display: block;
+    min-inline-size: 0;
+  }
+
+  :host([data-size='compact']) .title {
+    font-size: var(--mu-font-size-heading-sm);
+  }
+
+  .meta {
+    color: var(--mu-color-text-muted);
+    font-size: var(--mu-font-size-ui-sm);
+  }
+
+  .sum {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--mu-space-3);
+  }
+
+  .sum code {
+    flex: 1 1 16rem;
+    min-inline-size: 0;
+    color: var(--mu-color-text-heading);
+    overflow-wrap: anywhere;
+  }
+}

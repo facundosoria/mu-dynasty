@@ -1,0 +1,19 @@
+@layer components {
+  .title {
+    --skeleton-inline-size: 16rem;
+    --skeleton-block-size: var(--mu-space-8);
+
+    max-inline-size: 100%;
+  }
+
+  .button {
+    --skeleton-inline-size: 20rem;
+    --skeleton-block-size: var(--mu-space-14);
+
+    max-inline-size: 100%;
+  }
+
+  .requirements {
+    --skeleton-block-size: var(--mu-space-8);
+  }
+}

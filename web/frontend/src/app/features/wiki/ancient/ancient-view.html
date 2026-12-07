@@ -1,0 +1,35 @@
+<mu-breadcrumbs [items]="crumbs" />
+<header class="mu-stack">
+  <h1 i18n>Ancient sets</h1>
+  <p i18n>{{ count() }} sets. Las opciones se activan según cuántas piezas tengas equipadas.</p>
+</header>
+
+<ul class="sets" role="list">
+  @for (set of sets(); track set.slug) {
+    <li [id]="set.slug">
+      <mu-card tone="rose" i18n-eyebrow eyebrow="Ancient">
+        <h2 muCardTitle class="name">{{ set.name }}</h2>
+        <p class="count" i18n>{{ set.pieces.length }} piezas</p>
+        <ul class="pieces" role="list" aria-label="Piezas" i18n-aria-label>
+          @for (piece of set.pieces; track $index) {
+            <li>
+              @if (piece.item; as item) {
+                <a mu-item-link [itemId]="item.id">{{ item.name }}</a>
+              } @else {
+                <span i18n>{{ piece.group }} nº {{ piece.number }}</span>
+              }
+            </li>
+          }
+        </ul>
+        <ol class="options" role="list" aria-label="Opciones" i18n-aria-label>
+          @for (option of set.options; track $index) {
+            <li [class.is-key]="option.key">
+              <strong i18n>{{ option.pieces }} piezas</strong> → {{ option.text }}
+            </li>
+          }
+        </ol>
+        <p class="bonus" i18n>Bonus por pieza: nivel 1 = +5 · nivel 2 = +10.</p>
+      </mu-card>
+    </li>
+  }
+</ul>

@@ -1,0 +1,18 @@
+@layer components {
+  :host {
+    --stack-gap: var(--mu-space-6);
+    --grid-min: 20rem;
+  }
+
+  .title {
+    view-transition-name: mu-page-title;
+  }
+
+  mu-async-view .mu-stack {
+    --stack-gap: var(--mu-space-4);
+  }
+
+  .cell {
+    display: grid;
+  }
+}

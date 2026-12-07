@@ -1,0 +1,69 @@
+<h1 class="title" i18n>Noticias</h1>
+<mu-news-filter [selected]="filter()" (choose)="filter.set($event)" />
+
+<mu-async-view [state]="state()" (retry)="retry()">
+  <ng-template [muReady]="state()">
+    @let notes = listing();
+    <div class="mu-stack">
+      @if (notes.featured; as featured) {
+        <mu-news-card [article]="featured" variant="featured" [headingLevel]="2" />
+      }
+      @if (notes.rest.length > 0) {
+        <ul class="grid mu-grid-auto" role="list">
+          @for (note of notes.rest; track note.slug) {
+            <li class="cell">
+              <mu-news-card [article]="note" [headingLevel]="2" />
+            </li>
+          }
+        </ul>
+      }
+      <mu-load-more
+        [loading]="news.isLoading()"
+        [hasMore]="hasMore()"
+        [count]="count()"
+        [buttonLabel]="moreLabel"
+        [announce]="announceMore"
+        (more)="loadMore()"
+      />
+      @if (moreFailed()) {
+        <mu-alert tone="danger" i18n-title title="No pudimos cargar más noticias">
+          <button mu-button variant="outline" size="sm" type="button" (click)="retry()" i18n>
+            Reintentar
+          </button>
+        </mu-alert>
+      }
+    </div>
+  </ng-template>
+
+  <ng-template muLoading>
+    <span class="mu-sr-only" role="status" i18n>Cargando noticias</span>
+    <div class="mu-stack">
+      <mu-news-card-skeleton variant="featured" count="1" />
+      <mu-news-card-skeleton count="6" />
+    </div>
+  </ng-template>
+
+  <ng-template muEmpty>
+    @if (filter() === 'todas') {
+      <mu-empty-state i18n-title title="Todavía no hay noticias" icon="scroll">
+        @if (site.community(); as community) {
+          <a
+            mu-button
+            variant="outline"
+            [href]="community.discordUrl"
+            target="_blank"
+            [attr.rel]="'noopener noreferrer'"
+            i18n
+            >Seguinos en Discord</a
+          >
+        }
+      </mu-empty-state>
+    } @else {
+      <mu-empty-state i18n-title title="No hay noticias en esta categoría" icon="scroll">
+        <button mu-button variant="outline" type="button" (click)="filter.set('todas')" i18n>
+          Ver todas
+        </button>
+      </mu-empty-state>
+    }
+  </ng-template>
+</mu-async-view>

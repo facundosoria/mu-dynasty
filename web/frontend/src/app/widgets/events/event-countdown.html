@@ -1,0 +1,22 @@
+<p class="line">
+  <span class="name">{{ event().name }}</span>&ngsp;
+  @switch (status()) {
+    @case ('unscheduled') {
+      <span class="until" i18n>Sin horario</span>
+    }
+    @case ('running') {
+      <mu-badge tone="success" i18n>En curso</mu-badge>
+    }
+    @default {
+      <span class="until">{{ until() }}</span>
+    }
+  }
+</p>
+@if (variant() === 'card') {
+  @if (event().description; as description) {
+    <p>{{ description }}</p>
+  }
+  @if (status() === 'upcoming') {
+    <mu-countdown [remaining]="remaining()" [label]="countdownLabel()" size="md" />
+  }
+}

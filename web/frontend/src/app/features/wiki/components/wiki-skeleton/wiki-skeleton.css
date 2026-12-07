@@ -1,0 +1,28 @@
+@layer components {
+  :host {
+    min-block-size: 100dvh;
+  }
+
+  .heading {
+    --skeleton-inline-size: 16rem;
+  }
+
+  .pieces {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
+    gap: var(--mu-space-4);
+  }
+
+  .pieces mu-skeleton {
+    --skeleton-block-size: calc(2 * var(--mu-space-24));
+  }
+
+  :host([data-shape='detail']) .pieces,
+  :host([data-shape='table']) .pieces {
+    grid-template-columns: 1fr;
+  }
+
+  :host([data-shape='detail']) .pieces mu-skeleton {
+    --skeleton-block-size: calc(3 * var(--mu-space-24));
+  }
+}

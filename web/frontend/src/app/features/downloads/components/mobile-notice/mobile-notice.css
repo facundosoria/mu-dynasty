@@ -1,0 +1,10 @@
+@layer components {
+  :host {
+    display: block;
+  }
+
+  /* Without the notice the host takes no room, not even the gap of the stack around it. */
+  :host:empty {
+    display: none;
+  }
+}

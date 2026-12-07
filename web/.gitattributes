@@ -1,0 +1,20 @@
+# Project-owned text: CRLF in the working tree.
+*           text=auto eol=crlf
+
+# Must be LF: executed inside Linux containers or by POSIX shells.
+*.sh        text eol=lf
+Dockerfile  text eol=lf
+*.Dockerfile text eol=lf
+gradlew     text eol=lf
+.husky/*    text eol=lf
+deploy/nginx/**  text eol=lf
+
+# Binary: never normalised, never diffed as text.
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.webp  binary
+*.avif  binary
+*.ico   binary
+*.woff2 binary
+*.jar   binary

@@ -1,0 +1,13 @@
+@layer components {
+  :host {
+    display: block;
+  }
+
+  /* The height of a closed question. */
+  .row {
+    display: flex;
+    align-items: center;
+    min-block-size: calc(var(--mu-size-touch) + 2 * var(--mu-space-3));
+    border-block-end: var(--mu-shape-border) solid var(--mu-color-border-default);
+  }
+}

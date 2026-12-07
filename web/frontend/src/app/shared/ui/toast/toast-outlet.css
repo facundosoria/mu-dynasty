@@ -1,0 +1,60 @@
+@layer components {
+  /* Also resets the look that browsers give to a popover. */
+  .toasts {
+    position: fixed;
+    z-index: var(--mu-layer-toast);
+    inset: auto 0
+      calc(var(--mu-space-4) + var(--mu-toast-offset, 0px) + env(safe-area-inset-bottom));
+    display: flex;
+    justify-content: center;
+    inline-size: fit-content;
+    max-inline-size: min(36rem, 100% - 2 * var(--mu-space-4));
+    margin-block: 0;
+    margin-inline: auto;
+    padding: 0;
+    overflow: visible;
+    background: transparent;
+    border: 0;
+    color: var(--mu-color-text-default);
+  }
+
+  :host([data-force-preview]) .toasts {
+    position: static;
+    margin: 0;
+  }
+
+  .toast {
+    display: flex;
+    align-items: center;
+    gap: var(--mu-space-3);
+    padding-block: var(--mu-space-1);
+    padding-inline: var(--mu-space-4) var(--mu-space-1);
+    background:
+      linear-gradient(var(--mu-color-bg-surface-strong), var(--mu-color-bg-surface-strong)),
+      var(--mu-color-bg-section);
+    border: var(--mu-shape-border) solid var(--mu-color-border-active);
+  }
+
+  .toast[data-tone='success'] {
+    border-color: var(--mu-color-text-success);
+  }
+
+  .toast[data-tone='danger'] {
+    border-color: var(--mu-color-border-rose);
+  }
+
+  .toast__message {
+    color: var(--mu-color-text-default);
+    font-size: var(--mu-font-size-ui);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .toast {
+      animation: mu-rise var(--mu-duration-quick) var(--mu-ease-out-soft);
+    }
+  }
+
+  :host-context([data-motion='reduced']) .toast {
+    animation: none;
+  }
+}

@@ -1,0 +1,15 @@
+<nav [attr.aria-label]="label()">
+  <ul class="toc" role="list">
+    @for (entry of entries(); track entry.id) {
+      <li>
+        <a
+          class="toc__link"
+          [href]="href(entry.id)"
+          [attr.aria-current]="current() === entry.id ? 'location' : null"
+          (click)="go($event, entry.id)"
+          >{{ entry.label }}</a
+        >
+      </li>
+    }
+  </ul>
+</nav>

@@ -1,0 +1,38 @@
+@layer components {
+  :host {
+    --tone: var(--mu-color-text-muted);
+
+    display: inline-flex;
+    gap: var(--mu-space-3);
+    align-items: center;
+    align-self: flex-start;
+    min-block-size: var(--mu-size-touch);
+    padding-inline: var(--mu-space-4);
+    background: var(--mu-color-bg-surface-quiet);
+    border: var(--mu-shape-border) solid var(--mu-color-border-default);
+    color: var(--mu-color-text-heading);
+    font-size: var(--mu-font-size-ui-sm);
+    font-weight: var(--mu-font-weight-semibold);
+    letter-spacing: 0.06em;
+  }
+
+  :host([data-state='online']) {
+    --tone: var(--mu-color-status-online);
+  }
+
+  :host([data-state='offline']) {
+    --tone: var(--mu-color-status-offline);
+  }
+
+  :host([data-state='maintenance']) {
+    --tone: var(--mu-color-status-maintenance);
+  }
+
+  .dot {
+    flex: none;
+    inline-size: var(--mu-space-3);
+    block-size: var(--mu-space-3);
+    border-radius: 50%;
+    background: var(--tone);
+  }
+}

@@ -1,0 +1,10 @@
+@layer components {
+  :host {
+    display: block;
+  }
+
+  .row {
+    padding: var(--mu-space-4) var(--mu-space-3);
+    border-block-end: var(--mu-shape-border) solid var(--mu-color-border-subtle);
+  }
+}

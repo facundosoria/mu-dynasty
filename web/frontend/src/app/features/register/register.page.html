@@ -1,0 +1,51 @@
+<mu-panel class="register" padding="lg">
+  @if (view() === 'success') {
+    <mu-register-success
+      [loginName]="createdName() ?? ''"
+      [phase]="launch.phase()"
+      [discordUrl]="site.community()?.discordUrl ?? null"
+    />
+  } @else {
+    <div class="mu-stack intro">
+      <h1 class="title" tabindex="-1">{{ heading() }}</h1>
+      @if (preRegistration()) {
+        <p i18n>Tu cuenta queda creada para entrar el día de la apertura.</p>
+      }
+    </div>
+    <mu-async-view [state]="state()" (retry)="site.reload()">
+      <ng-template [muReady]="state()" let-settings>
+        <mu-register-form
+          [siteKey]="settings.turnstileSiteKey"
+          (created)="createdName.set($event)"
+          (closed)="refused.set(true)"
+        />
+      </ng-template>
+      <ng-template muLoading>
+        <p class="mu-sr-only" role="status" i18n>Cargando el registro</p>
+        <div class="mu-stack skeleton" aria-hidden="true">
+          @for (field of [1, 2, 3, 4]; track field) {
+            <div class="mu-stack skeleton__field">
+              <mu-skeleton class="skeleton__label" />
+              <mu-skeleton class="skeleton__control" shape="block" />
+            </div>
+          }
+          <mu-skeleton class="skeleton__control" shape="block" />
+          <mu-skeleton class="skeleton__challenge" shape="block" />
+          <mu-skeleton class="skeleton__button" shape="block" />
+        </div>
+      </ng-template>
+      <ng-template muEmpty>
+        <div class="mu-stack closed">
+          <mu-badge tone="rose" i18n>Muy pronto</mu-badge>
+          <p i18n>El registro todavía no está abierto. Seguinos en Discord para enterarte.</p>
+          @if (site.community()?.discordUrl; as url) {
+            <a mu-button target="_blank" [attr.rel]="'noopener noreferrer'" [href]="url">
+              <ng-container i18n>Seguinos en Discord</ng-container>
+              <span class="mu-sr-only" i18n>(se abre en otra pestaña)</span>
+            </a>
+          }
+        </div>
+      </ng-template>
+    </mu-async-view>
+  }
+</mu-panel>

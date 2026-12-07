@@ -1,0 +1,112 @@
+/*
+ * The art of the hero: geometry and colours of the approved design. This is the only style
+ * sheet outside the tokens that may hold literal colours.
+ */
+@layer components {
+  :host {
+    --hero-ink: #0b0912;
+    --hero-ink-96: rgb(11 9 18 / 96%);
+    --hero-ink-85: rgb(11 9 18 / 85%);
+    --hero-ink-82: rgb(11 9 18 / 82%);
+    --hero-ink-35: rgb(11 9 18 / 35%);
+    --hero-ink-15: rgb(11 9 18 / 15%);
+    --hero-ink-0: rgb(11 9 18 / 0%);
+    --hero-tint: #6b4fa0;
+    --hero-flash-light: rgb(214 198 255 / 90%);
+    --hero-fog-violet: rgb(183 155 255 / 16%);
+    --hero-fog-grey: rgb(216 211 230 / 12%);
+    --hero-flame-core: #ffd2a0;
+    --hero-flame: #ff5a24;
+    --hero-flame-edge: rgb(255 42 16 / 0%);
+    --hero-ember: #ffb27a;
+    --hero-glow-core: #e9dfff;
+    --hero-glow: #b79bff;
+    --hero-glint: #efe8ff;
+
+    /* Only the opacity of these two counts: they cut the texture of the wings. */
+    --hero-mask-faint: rgb(0 0 0 / 60%);
+    --hero-mask-solid: black;
+
+    position: absolute;
+    inset: 0 0 auto;
+    display: block;
+
+    /* The art keeps to the top of a phone or a tablet, and the column goes under it. */
+    block-size: 22.5rem;
+
+    /* What it raises over its own layers stays under the column. */
+    isolation: isolate;
+    overflow: hidden;
+    container-type: size;
+    pointer-events: none;
+  }
+
+  /* A little wider than the scene, so the parallax never shows an edge. */
+  .hero__landscape {
+    --depth: 0.25;
+
+    position: absolute;
+    inset: calc(-0.25 * var(--mu-parallax-max));
+  }
+
+  .hero__tint {
+    position: absolute;
+    inset: 0;
+    background: var(--hero-tint);
+    mix-blend-mode: color;
+    opacity: 0.55;
+  }
+
+  /*
+   * On the boards of phone and tablet the tint covers the wings and their aura too, and the art
+   * fades into the page under the column: both go over the layers that come after them.
+   */
+  .hero__tint,
+  .hero__veil {
+    z-index: var(--mu-layer-raised);
+  }
+
+  .hero__veil {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      var(--hero-ink-35) 0%,
+      var(--hero-ink-0) 16%,
+      var(--hero-ink-0) 58%,
+      var(--hero-ink-85) 86%,
+      var(--hero-ink) 100%
+    );
+  }
+
+  @media (--mu-md) {
+    :host {
+      block-size: 37.5rem;
+    }
+  }
+
+  /* Desktop: the art fills the hero and darkens to the left, under the column. */
+  @media (width >= 1025px) {
+    :host {
+      inset: 0;
+      block-size: auto;
+    }
+
+    .hero__tint,
+    .hero__veil {
+      z-index: auto;
+    }
+
+    .hero__veil {
+      background:
+        linear-gradient(
+          90deg,
+          var(--hero-ink-96) 0%,
+          var(--hero-ink-82) 34%,
+          var(--hero-ink-15) 62%,
+          var(--hero-ink-35) 100%
+        ),
+        linear-gradient(180deg, var(--hero-ink-0) 60%, var(--hero-ink) 100%);
+    }
+  }
+}

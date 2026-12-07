@@ -1,0 +1,40 @@
+@let current = state();
+@switch (current.status) {
+  @case ('loading') {
+    <ng-container *ngTemplateOutlet="loading()?.template ?? null" />
+  }
+  @case ('empty') {
+    <ng-container *ngTemplateOutlet="empty()?.template ?? null" />
+  }
+  @case ('error') {
+    @if (error(); as custom) {
+      <ng-container *ngTemplateOutlet="custom.template; context: { $implicit: current.problem }" />
+    } @else {
+      <mu-error-state
+        [title]="errorTitle() ?? current.problem.title"
+        [action]="errorAction() ?? current.problem.detail"
+        [supportCode]="current.problem.traceId"
+        (retry)="retry.emit()"
+      />
+    }
+  }
+  @case ('offline') {
+    @if (offline(); as custom) {
+      <ng-container *ngTemplateOutlet="custom.template" />
+    } @else {
+      <mu-error-state
+        offline
+        i18n-title
+        title="Sin conexión"
+        i18n-action
+        action="Revisá tu conexión. Reintentamos solos cuando vuelva."
+        (retry)="retry.emit()"
+      />
+    }
+  }
+  @case ('ready') {
+    <ng-container
+      *ngTemplateOutlet="ready()?.template ?? null; context: { $implicit: current.value }"
+    />
+  }
+}

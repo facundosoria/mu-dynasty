@@ -1,0 +1,1387 @@
+<!-- The ruins under the storm, converted from the approved mockup (variant C). Every color is a palette color with its alpha. -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <DrawingGroup x:Key="Scene.Sky">
+    <GeometryDrawing Brush="Transparent">
+      <GeometryDrawing.Geometry>
+        <RectangleGeometry Rect="-10,0,980,560" />
+      </GeometryDrawing.Geometry>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <RectangleGeometry Rect="-10,0,980,560" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+          <GradientStop Offset="0" Color="#FF0B0912" />
+          <GradientStop Offset="0.38" Color="#FF2A1A45" />
+          <GradientStop Offset="0.68" Color="#FF6B4FA0" />
+          <GradientStop Offset="0.76" Color="#FF2A1A45" />
+        </LinearGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+  </DrawingGroup>
+
+  <DrawingGroup x:Key="Scene.FarClouds">
+    <GeometryDrawing Brush="Transparent">
+      <GeometryDrawing.Geometry>
+        <RectangleGeometry Rect="0,0,1920,420" />
+      </GeometryDrawing.Geometry>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="0,90.4" RadiusX="144.3" RadiusY="31.5" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#E62A1A45" />
+          <GradientStop Offset="0.55" Color="#8A2A1A45" />
+          <GradientStop Offset="1" Color="#002A1A45" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="960,90.4" RadiusX="144.3" RadiusY="31.5" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#E62A1A45" />
+          <GradientStop Offset="0.55" Color="#8A2A1A45" />
+          <GradientStop Offset="1" Color="#002A1A45" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="1920,90.4" RadiusX="144.3" RadiusY="31.5" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#E62A1A45" />
+          <GradientStop Offset="0.55" Color="#8A2A1A45" />
+          <GradientStop Offset="1" Color="#002A1A45" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="98,103.1" RadiusX="161.4" RadiusY="46.1" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#994A2F78" />
+          <GradientStop Offset="0.55" Color="#5C4A2F78" />
+          <GradientStop Offset="1" Color="#004A2F78" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="1058,103.1" RadiusX="161.4" RadiusY="46.1" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#994A2F78" />
+          <GradientStop Offset="0.55" Color="#5C4A2F78" />
+          <GradientStop Offset="1" Color="#004A2F78" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="2018,103.1" RadiusX="161.4" RadiusY="46.1" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#994A2F78" />
+          <GradientStop Offset="0.55" Color="#5C4A2F78" />
+          <GradientStop Offset="1" Color="#004A2F78" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="160.6,138.4" RadiusX="125.5" RadiusY="42.9" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#CC0B0912" />
+          <GradientStop Offset="0.55" Color="#7A0B0912" />
+          <GradientStop Offset="1" Color="#000B0912" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="1120.6,138.4" RadiusX="125.5" RadiusY="42.9" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#CC0B0912" />
+          <GradientStop Offset="0.55" Color="#7A0B0912" />
+          <GradientStop Offset="1" Color="#000B0912" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="270.4,78.9" RadiusX="119.3" RadiusY="37.4" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#CC2A1A45" />
+          <GradientStop Offset="0.55" Color="#7A2A1A45" />
+          <GradientStop Offset="1" Color="#002A1A45" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="1230.4,78.9" RadiusX="119.3" RadiusY="37.4" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#CC2A1A45" />
+          <GradientStop Offset="0.55" Color="#7A2A1A45" />
+          <GradientStop Offset="1" Color="#002A1A45" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="330.4,109.8" RadiusX="162.7" RadiusY="38" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#B24A2F78" />
+          <GradientStop Offset="0.55" Color="#6B4A2F78" />
+          <GradientStop Offset="1" Color="#004A2F78" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="1290.4,109.8" RadiusX="162.7" RadiusY="38" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#B24A2F78" />
+          <GradientStop Offset="0.55" Color="#6B4A2F78" />
+          <GradientStop Offset="1" Color="#004A2F78" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="416.3,12.1" RadiusX="131.2" RadiusY="49.6" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#CC0B0912" />
+          <GradientStop Offset="0.55" Color="#7A0B0912" />
+          <GradientStop Offset="1" Color="#000B0912" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="1376.3,12.1" RadiusX="131.2" RadiusY="49.6" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#CC0B0912" />
+          <GradientStop Offset="0.55" Color="#7A0B0912" />
+          <GradientStop Offset="1" Color="#000B0912" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="443.9,79.2" RadiusX="207.6" RadiusY="47.8" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#992A1A45" />
+          <GradientStop Offset="0.55" Color="#5C2A1A45" />
+          <GradientStop Offset="1" Color="#002A1A45" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="1403.9,79.2" RadiusX="207.6" RadiusY="47.8" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#992A1A45" />
+          <GradientStop Offset="0.55" Color="#5C2A1A45" />
+          <GradientStop Offset="1" Color="#002A1A45" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="553,182.6" RadiusX="145.3" RadiusY="60.6" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#994A2F78" />
+          <GradientStop Offset="0.55" Color="#5C4A2F78" />
+          <GradientStop Offset="1" Color="#004A2F78" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="1513,182.6" RadiusX="145.3" RadiusY="60.6" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#994A2F78" />
+          <GradientStop Offset="0.55" Color="#5C4A2F78" />
+          <GradientStop Offset="1" Color="#004A2F78" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="633.2,155.4" RadiusX="214.4" RadiusY="39.8" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#990B0912" />
+          <GradientStop Offset="0.55" Color="#5C0B0912" />
+          <GradientStop Offset="1" Color="#000B0912" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="1593.2,155.4" RadiusX="214.4" RadiusY="39.8" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#990B0912" />
+          <GradientStop Offset="0.55" Color="#5C0B0912" />
+          <GradientStop Offset="1" Color="#000B0912" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="711.9,180.6" RadiusX="190.5" RadiusY="64" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#CC2A1A45" />
+          <GradientStop Offset="0.55" Color="#7A2A1A45" />
+          <GradientStop Offset="1" Color="#002A1A45" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="1671.9,180.6" RadiusX="190.5" RadiusY="64" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#CC2A1A45" />
+          <GradientStop Offset="0.55" Color="#7A2A1A45" />
+          <GradientStop Offset="1" Color="#002A1A45" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="763.9,55.9" RadiusX="177.7" RadiusY="30.8" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#E64A2F78" />
+          <GradientStop Offset="0.55" Color="#8A4A2F78" />
+          <GradientStop Offset="1" Color="#004A2F78" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="1723.9,55.9" RadiusX="177.7" RadiusY="30.8" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#E64A2F78" />
+          <GradientStop Offset="0.55" Color="#8A4A2F78" />
+          <GradientStop Offset="1" Color="#004A2F78" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="-98.6,73.3" RadiusX="206.2" RadiusY="30" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#CC0B0912" />
+          <GradientStop Offset="0.55" Color="#7A0B0912" />
+          <GradientStop Offset="1" Color="#000B0912" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="861.4,73.3" RadiusX="206.2" RadiusY="30" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#CC0B0912" />
+          <GradientStop Offset="0.55" Color="#7A0B0912" />
+          <GradientStop Offset="1" Color="#000B0912" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="1821.4,73.3" RadiusX="206.2" RadiusY="30" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#CC0B0912" />
+          <GradientStop Offset="0.55" Color="#7A0B0912" />
+          <GradientStop Offset="1" Color="#000B0912" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="-17.7,109" RadiusX="184.7" RadiusY="47.3" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#CC2A1A45" />
+          <GradientStop Offset="0.55" Color="#7A2A1A45" />
+          <GradientStop Offset="1" Color="#002A1A45" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="942.3,109" RadiusX="184.7" RadiusY="47.3" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#CC2A1A45" />
+          <GradientStop Offset="0.55" Color="#7A2A1A45" />
+          <GradientStop Offset="1" Color="#002A1A45" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="1902.3,109" RadiusX="184.7" RadiusY="47.3" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#CC2A1A45" />
+          <GradientStop Offset="0.55" Color="#7A2A1A45" />
+          <GradientStop Offset="1" Color="#002A1A45" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+  </DrawingGroup>
+
+  <DrawingGroup x:Key="Scene.NearClouds">
+    <GeometryDrawing Brush="Transparent">
+      <GeometryDrawing.Geometry>
+        <RectangleGeometry Rect="0,0,1920,420" />
+      </GeometryDrawing.Geometry>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="37,100.6" RadiusX="279.7" RadiusY="49.3" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#B20B0912" />
+          <GradientStop Offset="0.55" Color="#6B0B0912" />
+          <GradientStop Offset="1" Color="#000B0912" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="997,100.6" RadiusX="279.7" RadiusY="49.3" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#B20B0912" />
+          <GradientStop Offset="0.55" Color="#6B0B0912" />
+          <GradientStop Offset="1" Color="#000B0912" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="1957,100.6" RadiusX="279.7" RadiusY="49.3" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#B20B0912" />
+          <GradientStop Offset="0.55" Color="#6B0B0912" />
+          <GradientStop Offset="1" Color="#000B0912" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="150,9.3" RadiusX="156.2" RadiusY="35.9" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#B24A2F78" />
+          <GradientStop Offset="0.55" Color="#6B4A2F78" />
+          <GradientStop Offset="1" Color="#004A2F78" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="1110,9.3" RadiusX="156.2" RadiusY="35.9" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#B24A2F78" />
+          <GradientStop Offset="0.55" Color="#6B4A2F78" />
+          <GradientStop Offset="1" Color="#004A2F78" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="2070,9.3" RadiusX="156.2" RadiusY="35.9" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#B24A2F78" />
+          <GradientStop Offset="0.55" Color="#6B4A2F78" />
+          <GradientStop Offset="1" Color="#004A2F78" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="222.6,25.6" RadiusX="221.6" RadiusY="47.6" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#99110C1B" />
+          <GradientStop Offset="0.55" Color="#5C110C1B" />
+          <GradientStop Offset="1" Color="#00110C1B" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="1182.6,25.6" RadiusX="221.6" RadiusY="47.6" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#99110C1B" />
+          <GradientStop Offset="0.55" Color="#5C110C1B" />
+          <GradientStop Offset="1" Color="#00110C1B" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="329,29.3" RadiusX="172.7" RadiusY="54.6" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#990B0912" />
+          <GradientStop Offset="0.55" Color="#5C0B0912" />
+          <GradientStop Offset="1" Color="#000B0912" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="1289,29.3" RadiusX="172.7" RadiusY="54.6" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#990B0912" />
+          <GradientStop Offset="0.55" Color="#5C0B0912" />
+          <GradientStop Offset="1" Color="#000B0912" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="505.6,-7.2" RadiusX="277.3" RadiusY="69.8" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#B24A2F78" />
+          <GradientStop Offset="0.55" Color="#6B4A2F78" />
+          <GradientStop Offset="1" Color="#004A2F78" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="1465.6,-7.2" RadiusX="277.3" RadiusY="69.8" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#B24A2F78" />
+          <GradientStop Offset="0.55" Color="#6B4A2F78" />
+          <GradientStop Offset="1" Color="#004A2F78" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="581.6,28" RadiusX="262" RadiusY="57.3" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#99110C1B" />
+          <GradientStop Offset="0.55" Color="#5C110C1B" />
+          <GradientStop Offset="1" Color="#00110C1B" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="1541.6,28" RadiusX="262" RadiusY="57.3" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#99110C1B" />
+          <GradientStop Offset="0.55" Color="#5C110C1B" />
+          <GradientStop Offset="1" Color="#00110C1B" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="666.1,49.3" RadiusX="183.4" RadiusY="68.6" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#990B0912" />
+          <GradientStop Offset="0.55" Color="#5C0B0912" />
+          <GradientStop Offset="1" Color="#000B0912" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="1626.1,49.3" RadiusX="183.4" RadiusY="68.6" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#990B0912" />
+          <GradientStop Offset="0.55" Color="#5C0B0912" />
+          <GradientStop Offset="1" Color="#000B0912" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="-135.7,-0.9" RadiusX="170.7" RadiusY="68.6" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#B24A2F78" />
+          <GradientStop Offset="0.55" Color="#6B4A2F78" />
+          <GradientStop Offset="1" Color="#004A2F78" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="824.3,-0.9" RadiusX="170.7" RadiusY="68.6" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#B24A2F78" />
+          <GradientStop Offset="0.55" Color="#6B4A2F78" />
+          <GradientStop Offset="1" Color="#004A2F78" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="1784.3,-0.9" RadiusX="170.7" RadiusY="68.6" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#B24A2F78" />
+          <GradientStop Offset="0.55" Color="#6B4A2F78" />
+          <GradientStop Offset="1" Color="#004A2F78" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="-82.1,87.4" RadiusX="197.3" RadiusY="65.6" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#99110C1B" />
+          <GradientStop Offset="0.55" Color="#5C110C1B" />
+          <GradientStop Offset="1" Color="#00110C1B" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="877.9,87.4" RadiusX="197.3" RadiusY="65.6" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#99110C1B" />
+          <GradientStop Offset="0.55" Color="#5C110C1B" />
+          <GradientStop Offset="1" Color="#00110C1B" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="1837.9,87.4" RadiusX="197.3" RadiusY="65.6" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#99110C1B" />
+          <GradientStop Offset="0.55" Color="#5C110C1B" />
+          <GradientStop Offset="1" Color="#00110C1B" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+  </DrawingGroup>
+
+  <DrawingGroup x:Key="Scene.Bolt0">
+    <GeometryDrawing Brush="Transparent">
+      <GeometryDrawing.Geometry>
+        <RectangleGeometry Rect="-10,0,980,560" />
+      </GeometryDrawing.Geometry>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="142,105" RadiusX="150" RadiusY="180" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#59B79BFF" />
+          <GradientStop Offset="0.55" Color="#1FB79BFF" />
+          <GradientStop Offset="1" Color="#00B79BFF" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <PathGeometry Figures="M168 0L164.3 33.3L151.2 66.7L133.6 100L142.3 133.3L130.2 166.7L135 200L143.3 233.3L137 266.7L116.1 300M133.6 100l4 21.4l7.2 18.8M135 200l4 21.4l0.8 18.8" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Pen>
+        <Pen Thickness="16" LineJoin="Round">
+          <Pen.Brush>
+            <SolidColorBrush Color="#19B79BFF" />
+          </Pen.Brush>
+        </Pen>
+      </GeometryDrawing.Pen>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <PathGeometry Figures="M168 0L164.3 33.3L151.2 66.7L133.6 100L142.3 133.3L130.2 166.7L135 200L143.3 233.3L137 266.7L116.1 300M133.6 100l4 21.4l7.2 18.8M135 200l4 21.4l0.8 18.8" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Pen>
+        <Pen Thickness="11" LineJoin="Round">
+          <Pen.Brush>
+            <SolidColorBrush Color="#2EB79BFF" />
+          </Pen.Brush>
+        </Pen>
+      </GeometryDrawing.Pen>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <PathGeometry Figures="M168 0L164.3 33.3L151.2 66.7L133.6 100L142.3 133.3L130.2 166.7L135 200L143.3 233.3L137 266.7L116.1 300M133.6 100l4 21.4l7.2 18.8M135 200l4 21.4l0.8 18.8" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Pen>
+        <Pen Thickness="7" LineJoin="Round">
+          <Pen.Brush>
+            <SolidColorBrush Color="#45B79BFF" />
+          </Pen.Brush>
+        </Pen>
+      </GeometryDrawing.Pen>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <PathGeometry Figures="M168 0L164.3 33.3L151.2 66.7L133.6 100L142.3 133.3L130.2 166.7L135 200L143.3 233.3L137 266.7L116.1 300M133.6 100l4 21.4l7.2 18.8M135 200l4 21.4l0.8 18.8" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Pen>
+        <Pen Thickness="1.4" LineJoin="Round">
+          <Pen.Brush>
+            <SolidColorBrush Color="#FFF3EFFF" />
+          </Pen.Brush>
+        </Pen>
+      </GeometryDrawing.Pen>
+    </GeometryDrawing>
+  </DrawingGroup>
+
+  <DrawingGroup x:Key="Scene.Bolt1">
+    <GeometryDrawing Brush="Transparent">
+      <GeometryDrawing.Geometry>
+        <RectangleGeometry Rect="-10,0,980,560" />
+      </GeometryDrawing.Geometry>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="812.6,91.7" RadiusX="150" RadiusY="157.2" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#59B79BFF" />
+          <GradientStop Offset="0.55" Color="#1FB79BFF" />
+          <GradientStop Offset="1" Color="#00B79BFF" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <PathGeometry Figures="M802 0L790.7 29.1L779.8 58.2L786.8 87.3L802.2 116.4L801 145.6L810.7 174.7L815.5 203.8L829.2 232.9L823.1 262M786.8 87.3l31 18.7l0.1 16.4M810.7 174.7l31 18.7l9.9 16.4" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Pen>
+        <Pen Thickness="16" LineJoin="Round">
+          <Pen.Brush>
+            <SolidColorBrush Color="#19B79BFF" />
+          </Pen.Brush>
+        </Pen>
+      </GeometryDrawing.Pen>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <PathGeometry Figures="M802 0L790.7 29.1L779.8 58.2L786.8 87.3L802.2 116.4L801 145.6L810.7 174.7L815.5 203.8L829.2 232.9L823.1 262M786.8 87.3l31 18.7l0.1 16.4M810.7 174.7l31 18.7l9.9 16.4" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Pen>
+        <Pen Thickness="11" LineJoin="Round">
+          <Pen.Brush>
+            <SolidColorBrush Color="#2EB79BFF" />
+          </Pen.Brush>
+        </Pen>
+      </GeometryDrawing.Pen>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <PathGeometry Figures="M802 0L790.7 29.1L779.8 58.2L786.8 87.3L802.2 116.4L801 145.6L810.7 174.7L815.5 203.8L829.2 232.9L823.1 262M786.8 87.3l31 18.7l0.1 16.4M810.7 174.7l31 18.7l9.9 16.4" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Pen>
+        <Pen Thickness="7" LineJoin="Round">
+          <Pen.Brush>
+            <SolidColorBrush Color="#45B79BFF" />
+          </Pen.Brush>
+        </Pen>
+      </GeometryDrawing.Pen>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <PathGeometry Figures="M802 0L790.7 29.1L779.8 58.2L786.8 87.3L802.2 116.4L801 145.6L810.7 174.7L815.5 203.8L829.2 232.9L823.1 262M786.8 87.3l31 18.7l0.1 16.4M810.7 174.7l31 18.7l9.9 16.4" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Pen>
+        <Pen Thickness="1.4" LineJoin="Round">
+          <Pen.Brush>
+            <SolidColorBrush Color="#FFF3EFFF" />
+          </Pen.Brush>
+        </Pen>
+      </GeometryDrawing.Pen>
+    </GeometryDrawing>
+  </DrawingGroup>
+
+  <DrawingGroup x:Key="Scene.Bolt2">
+    <GeometryDrawing Brush="Transparent">
+      <GeometryDrawing.Geometry>
+        <RectangleGeometry Rect="-10,0,980,560" />
+      </GeometryDrawing.Geometry>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="897.5,133.5" RadiusX="150" RadiusY="102" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#59B79BFF" />
+          <GradientStop Offset="0.55" Color="#1FB79BFF" />
+          <GradientStop Offset="1" Color="#00B79BFF" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <PathGeometry Figures="M936 74L934.2 92.9L927 111.8L911.3 130.7L904.2 149.6L901.4 168.4L893 187.3L885.7 206.2L879.1 225.1L859.1 244M911.3 130.7l-5 12.1l-0.3 10.6M893 187.3l-5 12.1l0.2 10.6" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Pen>
+        <Pen Thickness="16" LineJoin="Round">
+          <Pen.Brush>
+            <SolidColorBrush Color="#19B79BFF" />
+          </Pen.Brush>
+        </Pen>
+      </GeometryDrawing.Pen>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <PathGeometry Figures="M936 74L934.2 92.9L927 111.8L911.3 130.7L904.2 149.6L901.4 168.4L893 187.3L885.7 206.2L879.1 225.1L859.1 244M911.3 130.7l-5 12.1l-0.3 10.6M893 187.3l-5 12.1l0.2 10.6" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Pen>
+        <Pen Thickness="11" LineJoin="Round">
+          <Pen.Brush>
+            <SolidColorBrush Color="#2EB79BFF" />
+          </Pen.Brush>
+        </Pen>
+      </GeometryDrawing.Pen>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <PathGeometry Figures="M936 74L934.2 92.9L927 111.8L911.3 130.7L904.2 149.6L901.4 168.4L893 187.3L885.7 206.2L879.1 225.1L859.1 244M911.3 130.7l-5 12.1l-0.3 10.6M893 187.3l-5 12.1l0.2 10.6" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Pen>
+        <Pen Thickness="7" LineJoin="Round">
+          <Pen.Brush>
+            <SolidColorBrush Color="#45B79BFF" />
+          </Pen.Brush>
+        </Pen>
+      </GeometryDrawing.Pen>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <PathGeometry Figures="M936 74L934.2 92.9L927 111.8L911.3 130.7L904.2 149.6L901.4 168.4L893 187.3L885.7 206.2L879.1 225.1L859.1 244M911.3 130.7l-5 12.1l-0.3 10.6M893 187.3l-5 12.1l0.2 10.6" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Pen>
+        <Pen Thickness="1.4" LineJoin="Round">
+          <Pen.Brush>
+            <SolidColorBrush Color="#FFF3EFFF" />
+          </Pen.Brush>
+        </Pen>
+      </GeometryDrawing.Pen>
+    </GeometryDrawing>
+  </DrawingGroup>
+
+  <DrawingGroup x:Key="Scene.Bolt3">
+    <GeometryDrawing Brush="Transparent">
+      <GeometryDrawing.Geometry>
+        <RectangleGeometry Rect="-10,0,980,560" />
+      </GeometryDrawing.Geometry>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="78.8,90.5" RadiusX="150" RadiusY="114" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#59B79BFF" />
+          <GradientStop Offset="0.55" Color="#1FB79BFF" />
+          <GradientStop Offset="1" Color="#00B79BFF" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <PathGeometry Figures="M66 24L73.4 45.1L87.2 66.2L90 87.3L83.3 108.4L95.6 129.6L94.3 150.7L99.8 171.8L98.9 192.9L91.6 214M90 87.3l25 13.6l3.8 11.9M94.3 150.7l25 13.6l-2.5 11.9" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Pen>
+        <Pen Thickness="16" LineJoin="Round">
+          <Pen.Brush>
+            <SolidColorBrush Color="#19B79BFF" />
+          </Pen.Brush>
+        </Pen>
+      </GeometryDrawing.Pen>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <PathGeometry Figures="M66 24L73.4 45.1L87.2 66.2L90 87.3L83.3 108.4L95.6 129.6L94.3 150.7L99.8 171.8L98.9 192.9L91.6 214M90 87.3l25 13.6l3.8 11.9M94.3 150.7l25 13.6l-2.5 11.9" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Pen>
+        <Pen Thickness="11" LineJoin="Round">
+          <Pen.Brush>
+            <SolidColorBrush Color="#2EB79BFF" />
+          </Pen.Brush>
+        </Pen>
+      </GeometryDrawing.Pen>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <PathGeometry Figures="M66 24L73.4 45.1L87.2 66.2L90 87.3L83.3 108.4L95.6 129.6L94.3 150.7L99.8 171.8L98.9 192.9L91.6 214M90 87.3l25 13.6l3.8 11.9M94.3 150.7l25 13.6l-2.5 11.9" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Pen>
+        <Pen Thickness="7" LineJoin="Round">
+          <Pen.Brush>
+            <SolidColorBrush Color="#45B79BFF" />
+          </Pen.Brush>
+        </Pen>
+      </GeometryDrawing.Pen>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <PathGeometry Figures="M66 24L73.4 45.1L87.2 66.2L90 87.3L83.3 108.4L95.6 129.6L94.3 150.7L99.8 171.8L98.9 192.9L91.6 214M90 87.3l25 13.6l3.8 11.9M94.3 150.7l25 13.6l-2.5 11.9" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Pen>
+        <Pen Thickness="1.4" LineJoin="Round">
+          <Pen.Brush>
+            <SolidColorBrush Color="#FFF3EFFF" />
+          </Pen.Brush>
+        </Pen>
+      </GeometryDrawing.Pen>
+    </GeometryDrawing>
+  </DrawingGroup>
+
+  <DrawingGroup x:Key="Scene.SkyFlash">
+    <GeometryDrawing Brush="Transparent">
+      <GeometryDrawing.Geometry>
+        <RectangleGeometry Rect="-10,0,980,560" />
+      </GeometryDrawing.Geometry>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <RectangleGeometry Rect="-10,0,980,420" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+          <GradientStop Offset="0" Color="#80D6C6FF" />
+          <GradientStop Offset="0.6" Color="#FFD6C6FF" />
+          <GradientStop Offset="1" Color="#00D6C6FF" />
+        </LinearGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+  </DrawingGroup>
+
+  <DrawingGroup x:Key="Scene.Mountains">
+    <GeometryDrawing Brush="Transparent">
+      <GeometryDrawing.Geometry>
+        <RectangleGeometry Rect="-10,0,980,560" />
+      </GeometryDrawing.Geometry>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <PathGeometry Figures="M-10 362L0 358L60 326L112 344L180 292L232 338L300 320L372 366L450 348L540 372L624 330L690 350L772 288L838 334L900 306L970 334V440H-10Z" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <SolidColorBrush Color="#E02A1A45" />
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <PathGeometry Figures="M286 408V322L292 314L300 322V346H308V334L316 330V408ZM640 408V338H648V324L656 316L664 330V352H674V408Z" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <SolidColorBrush Color="#CC0B0912" />
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+  </DrawingGroup>
+
+  <DrawingGroup x:Key="Scene.MountainsRim">
+    <GeometryDrawing Brush="Transparent">
+      <GeometryDrawing.Geometry>
+        <RectangleGeometry Rect="-10,0,980,560" />
+      </GeometryDrawing.Geometry>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <PathGeometry Figures="M-10 362L0 358L60 326L112 344L180 292L232 338L300 320L372 366L450 348L540 372L624 330L690 350L772 288L838 334L900 306L970 334" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Pen>
+        <Pen Thickness="1.2" LineJoin="Round">
+          <Pen.Brush>
+            <SolidColorBrush Color="#FFD6C6FF" />
+          </Pen.Brush>
+        </Pen>
+      </GeometryDrawing.Pen>
+    </GeometryDrawing>
+  </DrawingGroup>
+
+  <DrawingGroup x:Key="Scene.Calm">
+    <GeometryDrawing Brush="Transparent">
+      <GeometryDrawing.Geometry>
+        <RectangleGeometry Rect="-10,0,980,560" />
+      </GeometryDrawing.Geometry>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="480,200" RadiusX="305" RadiusY="220" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#CC0B0912" />
+          <GradientStop Offset="0.55" Color="#8C0B0912" />
+          <GradientStop Offset="1" Color="#000B0912" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+  </DrawingGroup>
+
+  <DrawingGroup x:Key="Scene.Ruins">
+    <GeometryDrawing Brush="Transparent">
+      <GeometryDrawing.Geometry>
+        <RectangleGeometry Rect="-10,0,980,560" />
+      </GeometryDrawing.Geometry>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <PathGeometry Figures="M40 172L48.5 158L55.3 168L63.8 161L74 180L76 408H82V420H32V408H38Z" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+          <GradientStop Offset="0" Color="#FF2A1A45" />
+          <GradientStop Offset="1" Color="#FF110C1B" />
+        </LinearGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <PathGeometry Figures="M50.2 184V404M58.7 184V404M66.5 184V404" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Pen>
+        <Pen Thickness="2" LineJoin="Round">
+          <Pen.Brush>
+            <SolidColorBrush Color="#8C0B0912" />
+          </Pen.Brush>
+        </Pen>
+      </GeometryDrawing.Pen>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <PathGeometry Figures="M40.8 182L39 407" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Pen>
+        <Pen Thickness="1" LineJoin="Round">
+          <Pen.Brush>
+            <SolidColorBrush Color="#80B79BFF" />
+          </Pen.Brush>
+        </Pen>
+      </GeometryDrawing.Pen>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <PathGeometry Figures="M105 206H149L145 215L142 222H112Z M112 222H142L144 408H150V420H104V408H110Z" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+          <GradientStop Offset="0" Color="#FF2A1A45" />
+          <GradientStop Offset="1" Color="#FF110C1B" />
+        </LinearGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <PathGeometry Figures="M121 232V404M128.5 232V404M135.4 232V404" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Pen>
+        <Pen Thickness="2" LineJoin="Round">
+          <Pen.Brush>
+            <SolidColorBrush Color="#8C0B0912" />
+          </Pen.Brush>
+        </Pen>
+      </GeometryDrawing.Pen>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <PathGeometry Figures="M112.8 230L111 407" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Pen>
+        <Pen Thickness="1" LineJoin="Round">
+          <Pen.Brush>
+            <SolidColorBrush Color="#80B79BFF" />
+          </Pen.Brush>
+        </Pen>
+      </GeometryDrawing.Pen>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <PathGeometry Figures="M190 306L196.5 292L201.7 302L208.2 295L216 314L218 408H224V420H182V408H188Z" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+          <GradientStop Offset="0" Color="#FF2A1A45" />
+          <GradientStop Offset="1" Color="#FF110C1B" />
+        </LinearGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <PathGeometry Figures="M197.8 318V404M204.3 318V404M210.3 318V404" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Pen>
+        <Pen Thickness="2" LineJoin="Round">
+          <Pen.Brush>
+            <SolidColorBrush Color="#8C0B0912" />
+          </Pen.Brush>
+        </Pen>
+      </GeometryDrawing.Pen>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <PathGeometry Figures="M190.8 316L189 407" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Pen>
+        <Pen Thickness="1" LineJoin="Round">
+          <Pen.Brush>
+            <SolidColorBrush Color="#80B79BFF" />
+          </Pen.Brush>
+        </Pen>
+      </GeometryDrawing.Pen>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <PathGeometry Figures="M662 328L667 314L671 324L676 317L682 336L684 408H690V420H654V408H660Z" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+          <GradientStop Offset="0" Color="#FF2A1A45" />
+          <GradientStop Offset="1" Color="#FF110C1B" />
+        </LinearGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <PathGeometry Figures="M668 340V404M673 340V404M677.6 340V404" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Pen>
+        <Pen Thickness="2" LineJoin="Round">
+          <Pen.Brush>
+            <SolidColorBrush Color="#8C0B0912" />
+          </Pen.Brush>
+        </Pen>
+      </GeometryDrawing.Pen>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <PathGeometry Figures="M662.8 338L661 407" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Pen>
+        <Pen Thickness="1" LineJoin="Round">
+          <Pen.Brush>
+            <SolidColorBrush Color="#80B79BFF" />
+          </Pen.Brush>
+        </Pen>
+      </GeometryDrawing.Pen>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <PathGeometry Figures="M105 190L178 196L174 212L150 209L141 218L128 207L104 206Z" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+          <GradientStop Offset="0" Color="#FF2A1A45" />
+          <GradientStop Offset="1" Color="#FF110C1B" />
+        </LinearGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <PathGeometry Figures="M706 420V250C706 188 748 150 790 142L806 160L796 170C764 184 742 212 742 256V420ZM850 420V250C850 224 842 206 828 192L842 182L850 190L862 170C880 192 888 218 888 250V420Z" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+          <GradientStop Offset="0" Color="#FF2A1A45" />
+          <GradientStop Offset="1" Color="#FF110C1B" />
+        </LinearGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <PathGeometry Figures="M707 420V250C709 194 746 154 789 143M742 420V256C742 212 764 184 796 170M850 420V250C850 224 842 206 828 192M888 420V250C888 218 880 192 862 170" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Pen>
+        <Pen Thickness="1" LineJoin="Round">
+          <Pen.Brush>
+            <SolidColorBrush Color="#66B79BFF" />
+          </Pen.Brush>
+        </Pen>
+      </GeometryDrawing.Pen>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <PathGeometry Figures="M912 420V232L920 214L926 230L936 196L944 226L970 216V420Z" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <SolidColorBrush Color="#FF0B0912" />
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+  </DrawingGroup>
+
+  <DrawingGroup x:Key="Scene.RuinsRim">
+    <GeometryDrawing Brush="Transparent">
+      <GeometryDrawing.Geometry>
+        <RectangleGeometry Rect="-10,0,980,560" />
+      </GeometryDrawing.Geometry>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <PathGeometry Figures="M40.8 182L39 407M74 182L76 407M40 172L48.5 158L55.3 168L63.8 161L74 180M112.8 230L111 407M142 230L144 407M105 206H149M190.8 316L189 407M216 316L218 407M190 306L196.5 292L201.7 302L208.2 295L216 314M662.8 338L661 407M682 338L684 407M662 328L667 314L671 324L676 317L682 336M707 420V250C709 194 746 154 789 143M742 420V256C742 212 764 184 796 170M850 420V250C850 224 842 206 828 192M888 420V250C888 218 880 192 862 170M105 190L178 196M912 420V232L920 214L926 230L936 196L944 226L970 216" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Pen>
+        <Pen Thickness="1.4" LineJoin="Round">
+          <Pen.Brush>
+            <SolidColorBrush Color="#FFF3EFFF" />
+          </Pen.Brush>
+        </Pen>
+      </GeometryDrawing.Pen>
+    </GeometryDrawing>
+  </DrawingGroup>
+
+  <DrawingGroup x:Key="Scene.BackFog">
+    <GeometryDrawing Brush="Transparent">
+      <GeometryDrawing.Geometry>
+        <RectangleGeometry Rect="0,0,1280,120" />
+      </GeometryDrawing.Geometry>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="190,62" RadiusX="230" RadiusY="34" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#57B79BFF" />
+          <GradientStop Offset="0.55" Color="#26B79BFF" />
+          <GradientStop Offset="1" Color="#00B79BFF" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="520,74" RadiusX="150" RadiusY="22" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#57B79BFF" />
+          <GradientStop Offset="0.55" Color="#26B79BFF" />
+          <GradientStop Offset="1" Color="#00B79BFF" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="930,58" RadiusX="270" RadiusY="38" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#57B79BFF" />
+          <GradientStop Offset="0.55" Color="#26B79BFF" />
+          <GradientStop Offset="1" Color="#00B79BFF" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="1180,76" RadiusX="120" RadiusY="20" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#57B79BFF" />
+          <GradientStop Offset="0.55" Color="#26B79BFF" />
+          <GradientStop Offset="1" Color="#00B79BFF" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+  </DrawingGroup>
+
+  <DrawingGroup x:Key="Scene.FrontFog">
+    <GeometryDrawing Brush="Transparent">
+      <GeometryDrawing.Geometry>
+        <RectangleGeometry Rect="0,0,1280,120" />
+      </GeometryDrawing.Geometry>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="100,84" RadiusX="190" RadiusY="26" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#57B79BFF" />
+          <GradientStop Offset="0.55" Color="#26B79BFF" />
+          <GradientStop Offset="1" Color="#00B79BFF" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="420,78" RadiusX="250" RadiusY="30" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#57B79BFF" />
+          <GradientStop Offset="0.55" Color="#26B79BFF" />
+          <GradientStop Offset="1" Color="#00B79BFF" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="760,90" RadiusX="180" RadiusY="22" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#57B79BFF" />
+          <GradientStop Offset="0.55" Color="#26B79BFF" />
+          <GradientStop Offset="1" Color="#00B79BFF" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <EllipseGeometry Center="1100,80" RadiusX="200" RadiusY="28" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#57B79BFF" />
+          <GradientStop Offset="0.55" Color="#26B79BFF" />
+          <GradientStop Offset="1" Color="#00B79BFF" />
+        </RadialGradientBrush>
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+  </DrawingGroup>
+
+  <DrawingGroup x:Key="Scene.Ground">
+    <GeometryDrawing Brush="Transparent">
+      <GeometryDrawing.Geometry>
+        <RectangleGeometry Rect="-10,0,980,560" />
+      </GeometryDrawing.Geometry>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <PathGeometry Figures="M-10 396L0 400L34 388L70 402L96 396L130 412L196 404L232 418L330 406L402 420L560 410L612 418L668 398L700 412L760 404L820 416L872 392L918 408L970 396V560H-10Z" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <SolidColorBrush Color="#FF0B0912" />
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <PathGeometry Figures="M228 408L262 384L292 396L284 414ZM600 416L626 394L640 400L656 416Z" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Brush>
+        <SolidColorBrush Color="#FF110C1B" />
+      </GeometryDrawing.Brush>
+    </GeometryDrawing>
+  </DrawingGroup>
+
+  <DrawingGroup x:Key="Scene.GroundRim">
+    <GeometryDrawing Brush="Transparent">
+      <GeometryDrawing.Geometry>
+        <RectangleGeometry Rect="-10,0,980,560" />
+      </GeometryDrawing.Geometry>
+    </GeometryDrawing>
+    <GeometryDrawing>
+      <GeometryDrawing.Geometry>
+        <PathGeometry Figures="M-10 396L0 400L34 388L70 402L96 396L130 412L196 404L232 418L330 406L402 420L560 410L612 418L668 398L700 412L760 404L820 416L872 392L918 408L970 396M228 408L262 384L292 396M600 416L626 394L640 400" />
+      </GeometryDrawing.Geometry>
+      <GeometryDrawing.Pen>
+        <Pen Thickness="1" LineJoin="Round">
+          <Pen.Brush>
+            <SolidColorBrush Color="#FFD6C6FF" />
+          </Pen.Brush>
+        </Pen>
+      </GeometryDrawing.Pen>
+    </GeometryDrawing>
+  </DrawingGroup>
+</ResourceDictionary>

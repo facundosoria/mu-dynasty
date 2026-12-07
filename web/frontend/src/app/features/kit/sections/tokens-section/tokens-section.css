@@ -1,0 +1,46 @@
+@layer components {
+  :host {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mu-space-6);
+  }
+
+  .token {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mu-space-1);
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+    font-size: var(--mu-font-size-ui-sm);
+  }
+
+  .token__value {
+    color: var(--mu-color-text-muted);
+  }
+
+  .token__swatch {
+    block-size: var(--mu-space-16);
+    background: var(--sample);
+    border: var(--mu-shape-border) solid var(--mu-color-border-neutral);
+  }
+
+  .token__type {
+    font-family: var(--mu-font-family-display);
+    font-size: var(--sample);
+    line-height: var(--mu-font-line-heading);
+  }
+
+  .token__space {
+    inline-size: var(--sample);
+    block-size: var(--mu-space-3);
+    background: var(--mu-color-border-active);
+  }
+
+  .token__shape {
+    --cut: var(--mu-shape-cut-xl);
+
+    inline-size: var(--mu-space-24);
+    block-size: var(--mu-space-16);
+    background: var(--mu-color-bg-action);
+  }
+}

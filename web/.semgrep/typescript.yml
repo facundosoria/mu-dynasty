@@ -1,0 +1,72 @@
+# Project rules (06-seguridad.md, section 13). All of them block the merge. A suppression
+# (`nosemgrep: <rule>`) carries its reason on the same line.
+rules:
+  - id: mu-no-bypass-security-trust
+    severity: ERROR
+    languages: [typescript]
+    message: bypassSecurityTrust* skips the sanitizer; the policy angular#unsafe-bypass is not allowed.
+    pattern-regex: bypassSecurityTrust\w*
+    paths:
+      include: ['*.ts']
+      exclude: ['*.spec.ts']
+
+  - id: mu-no-inner-html
+    severity: ERROR
+    languages: [typescript]
+    message: Only mu-rich-text writes HTML.
+    pattern-either:
+      - pattern: $ELEMENT.innerHTML = $VALUE
+      - pattern: $ELEMENT.outerHTML = $VALUE
+      - pattern: $ELEMENT.insertAdjacentHTML(...)
+    paths:
+      exclude: ['*.spec.ts', '**/rich-text/**']
+
+  - id: mu-no-inner-html-binding
+    severity: ERROR
+    languages: [generic]
+    message: Only mu-rich-text binds innerHTML.
+    pattern-regex: \[(innerHTML|outerHTML|innerHtml)\]|\(?['"]?\[innerHTML\]
+    paths:
+      include: ['*.html', '*.component.ts', '*.page.ts', '**/.semgrep/tests/**']
+      exclude: ['**/rich-text/**']
+
+  - id: mu-no-log-credentials
+    severity: ERROR
+    languages: [typescript]
+    message: Passwords, tokens, keys and the registration request are never logged.
+    patterns:
+      - pattern-either:
+          - pattern: console.$LEVEL(..., $SECRET, ...)
+          - pattern: $LOGGER.$LEVEL(..., $SECRET, ...)
+          - pattern: console.$LEVEL(..., $HOLDER.$SECRET, ...)
+          - pattern: $LOGGER.$LEVEL(..., $HOLDER.$SECRET, ...)
+      - metavariable-regex:
+          metavariable: $LEVEL
+          regex: ^(log|info|warn|error|debug|trace)$
+      - metavariable-regex:
+          metavariable: $SECRET
+          regex: (?i)^\w*(password|turnstileToken|apiKey|createAccountRequest)\w*$
+
+  - id: mu-no-user-url
+    severity: ERROR
+    languages: [regex]
+    message: The server calls only MU_API_ORIGIN; no address is built from data of the request.
+    pattern-regex: (new\s+URL|fetch)\(\s*[^;]{0,120}?\b(req|request|incoming)\.(url|originalUrl|path|query|params|body|headers)\b
+    paths:
+      include: ['**/src/server.ts', '**/src/server/**/*.ts', 'violations.ts']
+      exclude: ['*.spec.ts']
+
+  - id: mu-no-open-redirect
+    severity: ERROR
+    languages: [typescript]
+    message: A redirect never takes its target from the request.
+    patterns:
+      - pattern-either:
+          - pattern: $RESPONSE.redirect(..., $REQUEST.$PART.$FIELD, ...)
+          - pattern: $RESPONSE.redirect(..., $REQUEST.$PART, ...)
+          - pattern: $RESPONSE.setHeader('Location', $REQUEST.$PART.$FIELD)
+          - pattern: $LOCATION.href = $PARAMS.get(...)
+          - pattern: $LOCATION.assign($PARAMS.get(...))
+      - metavariable-regex:
+          metavariable: $RESPONSE
+          regex: ^(res|response|outgoing|location|\$LOCATION)?\w*$

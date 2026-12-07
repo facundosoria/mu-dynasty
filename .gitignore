@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.angular/
+bin/
+obj/
+coverage/
+*.log
+.env
+.env.*
+!.env.example

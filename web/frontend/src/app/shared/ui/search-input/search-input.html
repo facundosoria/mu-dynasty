@@ -1,0 +1,28 @@
+<input
+  #box
+  muInput
+  type="search"
+  [attr.enterkeyhint]="'search'"
+  autocomplete="off"
+  [attr.aria-label]="label()"
+  [attr.name]="name() || null"
+  [placeholder]="placeholder()"
+  [value]="value()"
+  [disabled]="disabled()"
+  [invalid]="invalid()"
+  [touched]="touched()"
+  (input)="type(box.value)"
+  (keydown.enter)="submit($event)"
+  (search)="$event.stopPropagation()"
+/>
+@if (value() && !disabled()) {
+  <button
+    type="button"
+    class="search__clear"
+    aria-label="Limpiar búsqueda"
+    i18n-aria-label
+    (click)="clear()"
+  >
+    <mu-icon name="close" size="sm" />
+  </button>
+}

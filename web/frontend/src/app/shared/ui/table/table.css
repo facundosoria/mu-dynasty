@@ -1,0 +1,46 @@
+@layer components {
+  .mu-table-wrap {
+    max-inline-size: 100%;
+    overflow-x: auto;
+  }
+
+  .mu-table {
+    inline-size: 100%;
+    font-size: var(--mu-font-size-ui);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .mu-table caption {
+    padding-block-end: var(--mu-space-2);
+    color: var(--mu-color-text-muted);
+    text-align: start;
+  }
+
+  .mu-table :is(th, td) {
+    padding: var(--mu-space-3);
+    border-block-end: var(--mu-shape-border) solid var(--mu-color-border-subtle);
+    text-align: start;
+  }
+
+  .mu-table[data-density='compact'] :is(th, td) {
+    padding-block: var(--mu-space-1);
+  }
+
+  .mu-table thead th {
+    white-space: nowrap;
+  }
+
+  .mu-table :is(thead, tbody, tfoot) :is(th, td)[data-numeric] {
+    text-align: end;
+  }
+
+  .mu-table tbody tr[data-force='hover'] {
+    background: var(--mu-color-bg-surface);
+  }
+
+  @media (hover: hover) {
+    .mu-table tbody tr:hover {
+      background: var(--mu-color-bg-surface);
+    }
+  }
+}

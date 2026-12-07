@@ -1,0 +1,41 @@
+<div class="toolbar">
+  <mu-ranking-chips
+    i18n-label
+    label="Lista de PK"
+    [options]="listOptions"
+    [selected]="query.pkList()"
+    (choose)="query.showPkList($event)"
+  />
+  @if (updatedAt(); as when) {
+    <mu-ranking-freshness [updatedAt]="when" />
+  }
+</div>
+
+<mu-ranking-board
+  [caption]="caption()"
+  [emptyTitle]="emptyTitle()"
+  [state]="state()"
+  [columns]="columns()"
+  [rows]="rows()"
+  (retry)="ranking.reload()"
+  (pageChange)="query.goToPage($event)"
+>
+  <ng-template [muRankingCell]="rows()" let-entry let-column="column">
+    @switch (column) {
+      @case ('class') {
+        <mu-class-badge [characterClass]="entry.class" />
+      }
+      @case ('guild') {
+        <mu-guild-tag [guild]="entry.guild" />
+      }
+      @case ('kills') {
+        {{ formatNumber(entry.kills) }}
+      }
+      @case ('state') {
+        <mu-badge [tone]="badgeOf(entry).tone" [solid]="badgeOf(entry).solid">
+          {{ badgeOf(entry).label }}
+        </mu-badge>
+      }
+    }
+  </ng-template>
+</mu-ranking-board>

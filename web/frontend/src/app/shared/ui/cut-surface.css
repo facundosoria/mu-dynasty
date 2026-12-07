@@ -1,0 +1,8 @@
+/* The painted layer behind an element with a cut: the clip never reaches its focus ring. */
+@layer components {
+  .surface {
+    position: absolute;
+    z-index: calc(var(--mu-layer-base) - 1);
+    inset: 0;
+  }
+}

@@ -1,0 +1,15 @@
+<div class="search" role="search">
+  <mu-search-input
+    class="box"
+    i18n-label
+    label="Buscar personaje"
+    i18n-placeholder
+    placeholder="Buscar personaje"
+    [(value)]="text"
+    (keydown.enter)="submit()"
+  />
+  <button mu-button variant="outline" size="sm" type="button" (click)="submit()" i18n>
+    Ir al puesto
+  </button>
+</div>
+<p class="message" role="status">{{ message() }}</p>

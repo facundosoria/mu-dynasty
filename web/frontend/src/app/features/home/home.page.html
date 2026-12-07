@@ -1,0 +1,66 @@
+<div class="hero" muParallaxScene muAmbient>
+  <mu-hero-scene [entering]="entering" />
+  <mu-hero [entering]="entering" />
+</div>
+
+<mu-async-view class="mu-container facts" [state]="facts()" (retry)="factsResource.reload()">
+  <ng-template [muReady]="facts()" let-value>
+    <mu-server-facts [facts]="shownFacts(value)" />
+  </ng-template>
+  <ng-template muLoading><mu-server-facts-skeleton /></ng-template>
+  <!-- The contract asks for four facts or more; without them the strip is simply left out. -->
+  <ng-template muEmpty />
+  <ng-template muError />
+  <ng-template muOffline />
+</mu-async-view>
+
+@defer (on idle; hydrate on viewport) {
+  <mu-special-features />
+} @placeholder {
+  <div class="home__special-room"></div>
+}
+
+@for (block of visibleBlocks(); track block) {
+  <!-- Its own element: a block that leaves takes with it what the server drew and was never
+       hydrated, which Angular would otherwise leave on the page. -->
+  <div>
+    @switch (block) {
+      @case ('news') {
+        @defer (on viewport; hydrate on viewport) {
+          <mu-home-news />
+        } @placeholder {
+          <div class="home__news-room"></div>
+        }
+      }
+      @case ('faq') {
+        @defer (on viewport; hydrate on viewport) {
+          <mu-home-faq />
+        } @placeholder {
+          <div class="home__faq-room"></div>
+        }
+      }
+      @case ('ranking') {
+        @defer (on viewport; hydrate on viewport) {
+          <mu-home-ranking />
+        } @placeholder {
+          <div class="home__ranking-room"></div>
+        }
+      }
+      @case ('next-event') {
+        @defer (on viewport; hydrate on viewport) {
+          <mu-home-next-event />
+        } @placeholder {
+          <div class="home__next-event-room"></div>
+        }
+      }
+    }
+  </div>
+}
+
+@defer (on idle; hydrate on viewport) {
+  @if (site.community(); as community) {
+    <mu-community-band [community]="community" />
+  }
+} @placeholder {
+  <div class="home__community-room"></div>
+}

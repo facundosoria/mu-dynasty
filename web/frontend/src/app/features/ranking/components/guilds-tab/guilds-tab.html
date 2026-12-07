@@ -1,0 +1,38 @@
+<div class="toolbar">
+  <div class="mu-stack">
+    <h2 i18n>Ranking de guilds</h2>
+    <p i18n>El puntaje es la suma de nivel + nivel master de los miembros.</p>
+  </div>
+  @if (updatedAt(); as when) {
+    <mu-ranking-freshness [updatedAt]="when" />
+  }
+</div>
+
+<mu-ranking-board
+  i18n-caption
+  caption="Ranking de guilds"
+  i18n-emptyTitle
+  emptyTitle="Todavía no hay guilds en el ranking"
+  [state]="state()"
+  [columns]="columns"
+  [rows]="rows()"
+  (retry)="ranking.reload()"
+  (pageChange)="query.goToPage($event)"
+>
+  <ng-template [muRankingCell]="rows()" let-guild let-column="column">
+    @switch (column) {
+      @case ('logo') {
+        <mu-guild-logo [logo]="guild.logo" size="md" />
+      }
+      @case ('master') {
+        {{ guild.master ?? '—' }}
+      }
+      @case ('members') {
+        {{ formatNumber(guild.members) }}
+      }
+      @case ('score') {
+        {{ formatNumber(guild.score) }}
+      }
+    }
+  </ng-template>
+</mu-ranking-board>

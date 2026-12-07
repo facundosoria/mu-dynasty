@@ -1,0 +1,56 @@
+// @ts-check
+
+/**
+ * One run for each package that has to reach the threshold (07-calidad-y-pruebas.md), each one
+ * with the narrowest command that runs its specs: Stryker starts it once for every mutant.
+ */
+const PACKAGES = {
+  util: {
+    mutate: ['src/app/shared/util/**/*.ts'],
+    command: 'npx vitest run --config vitest.util.config.ts',
+  },
+  core: {
+    mutate: ['src/app/core/**/*.ts'],
+    // `core` needs the TestBed, and with it the Angular builder.
+    command: 'npx ng test --no-watch --include "src/app/core/**/*.spec.ts"',
+  },
+  domain: {
+    mutate: ['src/app/features/wiki/domain/**/*.ts'],
+    command: 'npx vitest run --config vitest.domain.config.ts',
+  },
+};
+
+const name = process.env['MU_MUTATION_PACKAGE'] ?? '';
+if (!(name in PACKAGES)) {
+  throw new Error(
+    `Set MU_MUTATION_PACKAGE to one of: ${Object.keys(PACKAGES).join(', ')} (npm run mutation runs them all).`,
+  );
+}
+const target = PACKAGES[/** @type {keyof typeof PACKAGES} */ (name)];
+
+/**
+ * Not part of `verify`; use `npm run mutation`.
+ *
+ * @type {import('@stryker-mutator/api/core').PartialStrykerOptions}
+ */
+export default {
+  testRunner: 'command',
+  commandRunner: { command: target.command },
+  mutate: [
+    ...target.mutate,
+    '!src/**/*.spec.ts',
+    '!src/**/index.ts',
+    '!src/**/*.generated.ts',
+    '!src/**/__legacy__/**',
+    // Helpers of the specs.
+    '!src/**/*.testing.ts',
+  ],
+  coverageAnalysis: 'off',
+  // Every runner starts a whole test run: more of them only turns mutants into timeouts.
+  concurrency: 2,
+  timeoutMS: 60_000,
+  reporters: ['clear-text', 'progress', 'html'],
+  htmlReporter: { fileName: `reports/mutation/${name}/index.html` },
+  tempDirName: `.stryker-tmp/${name}`,
+  thresholds: { high: 85, low: 75, break: 70 },
+};

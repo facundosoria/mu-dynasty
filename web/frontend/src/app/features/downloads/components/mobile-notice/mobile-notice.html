@@ -1,0 +1,12 @@
+@if (visible()) {
+  <mu-alert tone="info" i18n-title title="El juego es para PC con Windows">
+    <p>
+      <button mu-button type="button" variant="outline" (click)="send()" i18n>
+        Enviarme el enlace
+      </button>
+    </p>
+    <p>
+      <a mu-link external variant="accent" [href]="whatsappUrl" i18n>Mandármelo por WhatsApp</a>
+    </p>
+  </mu-alert>
+}

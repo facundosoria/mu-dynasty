@@ -1,0 +1,29 @@
+<div class="mu-table-wrap" tabindex="0" role="region" aria-label="Tabla de niveles" i18n-aria-label>
+  <table muTable density="compact">
+    <caption i18n>
+      Elegí una fila para saltar a ese nivel.
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col" i18n>Nivel</th>
+        @for (column of table().columns; track $index) {
+          <th scope="col" data-numeric>{{ column }}</th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of table().rows; track row.level) {
+        <tr [attr.data-level]="row.level" [class.is-current]="row.level === level()">
+          <th scope="row">
+            <button type="button" [attr.aria-current]="row.level === level() ? 'true' : null">
+              +{{ row.level }}
+            </button>
+          </th>
+          @for (figure of row.figures; track $index) {
+            <td data-numeric>{{ figure }}</td>
+          }
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

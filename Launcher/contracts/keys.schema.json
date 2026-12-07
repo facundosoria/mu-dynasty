@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mu-dynasty.invalid/schemas/keys-1.json",
+  "title": "MU Dynasty publishing keys document, schema 1 (the payload of an envelope signed by a root key)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema", "product", "version", "publishedAt", "expiresAt", "keys", "revoked", "minimumManifestSequence"
+  ],
+  "properties": {
+    "schema": { "const": 1 },
+    "product": { "const": "mu-dynasty-client" },
+    "version": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+    "publishedAt": { "$ref": "#/$defs/utcTimestamp" },
+    "expiresAt": { "$ref": "#/$defs/utcTimestamp" },
+    "keys": { "type": "array", "minItems": 1, "maxItems": 32, "items": { "$ref": "#/$defs/key" } },
+    "revoked": { "type": "array", "maxItems": 256, "uniqueItems": true, "items": { "$ref": "#/$defs/keyId" } },
+    "minimumManifestSequence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "stable": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+        "test": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 }
+      }
+    }
+  },
+  "$defs": {
+    "utcTimestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "keyId": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,31}$" },
+    "key": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["keyId", "publicKey", "channels", "roles", "notAfter"],
+      "properties": {
+        "keyId": { "$ref": "#/$defs/keyId" },
+        "publicKey": { "type": "string", "pattern": "^[A-Za-z0-9+/]{43}=$" },
+        "channels": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["stable", "test"] } },
+        "roles": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "enum": ["client", "launcher", "integrity", "executables"] },
+          "not": { "allOf": [ { "contains": { "const": "client" } }, { "contains": { "const": "executables" } } ] }
+        },
+        "notAfter": { "$ref": "#/$defs/utcTimestamp" }
+      }
+    }
+  }
+}

@@ -1,0 +1,71 @@
+/* Not encapsulated: every selector starts at the simulator or at the document that holds it. */
+@layer components {
+  /*
+   * On narrow screens the simulator is fixed over the bottom bar. The shell keeps the toasts,
+   * «back to top» and the tools of development above what covers that corner: told here.
+   */
+  :root:has(mu-shell):has(mu-simulator-controls) {
+    --mu-toast-offset: calc(var(--mu-size-bottom-bar) + 2 * var(--mu-space-20));
+  }
+
+  /* On narrow screens it stays at the bottom, over the bottom bar, within reach of a thumb. */
+  mu-simulator-controls {
+    position: fixed;
+    z-index: var(--mu-layer-sticky);
+    inset-block-end: calc(var(--mu-size-bottom-bar) + env(safe-area-inset-bottom));
+    inset-inline: 0;
+    display: block;
+    min-inline-size: 0;
+  }
+
+  mu-simulator-controls .panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mu-space-2);
+    padding: var(--mu-space-3) var(--mu-size-gutter);
+    background: var(--mu-color-bg-section);
+    border-block-start: var(--mu-shape-border) solid var(--mu-color-border-default);
+  }
+
+  /* Three in a row, also on a phone: the panel stays low. */
+  mu-simulator-controls .options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--mu-space-2);
+  }
+
+  mu-simulator-controls .options > button {
+    justify-content: center;
+    min-inline-size: 0;
+    min-block-size: var(--mu-size-touch);
+    padding-inline: var(--mu-space-1);
+
+    /* The wide tracking of the buttons would squeeze the mark of a toggle out on a phone. */
+    gap: var(--mu-space-1);
+    letter-spacing: normal;
+  }
+
+  mu-simulator-controls .excellent[aria-pressed='true'] {
+    color: var(--mu-color-item-excellent);
+  }
+
+  mu-simulator-controls .ancient[aria-pressed='true'] {
+    color: var(--mu-color-item-ancient);
+  }
+
+  @media (--mu-lg) {
+    :root:has(mu-shell):has(mu-simulator-controls) {
+      --mu-toast-offset: 0rem;
+    }
+
+    mu-simulator-controls {
+      position: static;
+    }
+
+    mu-simulator-controls .panel {
+      padding: var(--mu-space-4);
+      background: var(--mu-color-bg-surface);
+      border: var(--mu-shape-border) solid var(--mu-color-border-default);
+    }
+  }
+}

@@ -1,0 +1,31 @@
+@layer components {
+  :host {
+    --stack-gap: var(--mu-space-8);
+  }
+
+  /* The gap between the blocks of the page is not the one inside each of them. */
+  :host > * {
+    --stack-gap: var(--mu-space-4);
+  }
+
+  .files {
+    --stack-gap: var(--mu-space-6);
+  }
+
+  .steps li,
+  .steps mu-panel {
+    block-size: 100%;
+  }
+
+  .mark {
+    --icon-color: var(--mu-color-text-link);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .help h2 {
+    font-size: var(--mu-font-size-heading-sm);
+  }
+}

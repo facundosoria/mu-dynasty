@@ -1,0 +1,36 @@
+<h2 class="mu-label" id="news-share-title" i18n>Compartir</h2>
+<ul class="mu-cluster" role="list" aria-labelledby="news-share-title">
+  @if (canShare()) {
+    <li>
+      <button mu-button variant="quiet" type="button" (click)="share()">
+        <mu-icon name="share" />
+        <ng-container i18n>Compartir…</ng-container>
+      </button>
+    </li>
+  }
+  <li>
+    <button mu-button variant="quiet" type="button" (click)="copyLink()">
+      <mu-icon name="copy" />
+      <ng-container i18n>Copiar enlace</ng-container>
+    </button>
+  </li>
+  <li>
+    <a
+      mu-button
+      variant="quiet"
+      [href]="whatsapp()"
+      target="_blank"
+      [attr.rel]="'noopener noreferrer'"
+    >
+      <mu-icon name="whatsapp" />
+      <span i18n>WhatsApp</span>
+      <span class="mu-sr-only" i18n>(se abre en otra pestaña)</span>
+    </a>
+  </li>
+  <li>
+    <button mu-button variant="quiet" type="button" (click)="copyForDiscord()">
+      <mu-icon name="discord" />
+      <span i18n>Discord</span>
+    </button>
+  </li>
+</ul>

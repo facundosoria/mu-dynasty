@@ -1,0 +1,47 @@
+<mu-card>
+  <h2 class="title" muCardTitle>{{ title() }}</h2>
+  @if (text().hint; as hint) {
+    <p>{{ hint }}</p>
+  }
+  <p>
+    <mu-badge><span i18n>Versión</span> {{ file().version }}</mu-badge>
+  </p>
+  <p class="meta">
+    <span i18n>Publicado el {{ released() }}</span> · {{ size() }} ·
+    <span i18n>alojado en {{ file().host }}</span>
+  </p>
+  <p>
+    <a
+      mu-button
+      [variant]="primary() ? 'primary' : 'outline'"
+      [size]="primary() ? 'lg' : 'md'"
+      target="_blank"
+      [rel]="'noopener noreferrer'"
+      [href]="file().url"
+    >
+      <mu-icon name="download" />
+      <span>{{ text().action }}</span>
+      <span class="mu-sr-only" i18n>(se abre en otra pestaña)</span>
+    </a>
+  </p>
+  <div class="sum">
+    <span class="mu-label" i18n>SHA-256</span>
+    <code>{{ file().sha256 }}</code>
+    <button
+      mu-button
+      type="button"
+      variant="outline"
+      size="sm"
+      [muCopy]="file().sha256"
+      i18n-muCopyMessage
+      muCopyMessage="Suma copiada"
+    >
+      <mu-icon name="copy" size="sm" />
+      <span i18n>Copiar</span>
+      <span class="mu-sr-only" i18n>la suma SHA-256 de {{ title() }}</span>
+    </button>
+  </div>
+  <mu-disclosure i18n-summary summary="¿Para qué sirve la suma?">
+    <p i18n>Sirve para comprobar que el archivo que bajaste es el original.</p>
+  </mu-disclosure>
+</mu-card>

@@ -1,0 +1,23 @@
+@if (shown()) {
+  <section class="mu-container mu-section mu-reveal" [attr.data-reveal]="'rise'">
+    <div class="block faq">
+      <mu-section-header title="Preguntas frecuentes" i18n-title>
+        <a
+          muSectionAction
+          mu-link
+          variant="accent"
+          routerLink="/informacion"
+          [fragment]="'faq'"
+          i18n
+          >Ver todas</a
+        >
+      </mu-section-header>
+      <mu-async-view [state]="state()">
+        <ng-template muReady>
+          <mu-faq-list [items]="questions()" [group]="'home-faq'" [headingLevel]="3" />
+        </ng-template>
+        <ng-template muLoading><mu-faq-list-skeleton [count]="limit" /></ng-template>
+      </mu-async-view>
+    </div>
+  </section>
+}

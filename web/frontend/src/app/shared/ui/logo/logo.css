@@ -1,0 +1,66 @@
+/* The beat and the aura are the ones of the approved design. */
+@layer components {
+  :host {
+    --default-block-size: 13rem;
+
+    display: inline-block;
+    max-inline-size: 100%;
+    color: var(--mu-color-text-heading);
+  }
+
+  :host([data-variant='emblem']),
+  :host([data-variant='horizontal']) {
+    --default-block-size: 3.5rem;
+  }
+
+  svg {
+    inline-size: auto;
+    block-size: var(--logo-block-size, var(--default-block-size));
+    overflow: visible;
+  }
+
+  .wing {
+    transform-origin: 400px 245px;
+  }
+
+  :host([data-variant='horizontal']) .wing {
+    transform-origin: 55px 55px;
+  }
+
+  .aura {
+    transform-origin: 400px 230px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :host(.is-animated) .wing-left {
+      animation: flap-left 6s var(--mu-ease-in-out) infinite;
+    }
+
+    :host(.is-animated) .wing-right {
+      animation: flap-right 6s var(--mu-ease-in-out) infinite;
+    }
+
+    :host(.is-animated) .aura {
+      animation: aura 5s var(--mu-ease-in-out) infinite;
+    }
+  }
+
+  @keyframes flap-left {
+    50% {
+      transform: rotate(-3deg);
+    }
+  }
+
+  @keyframes flap-right {
+    50% {
+      transform: rotate(3deg);
+    }
+  }
+
+  @keyframes aura {
+    50% {
+      transform: scale(1.12);
+      opacity: 0.6;
+    }
+  }
+}

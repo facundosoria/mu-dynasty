@@ -1,0 +1,42 @@
+<h3 i18n>Colores</h3>
+<ul class="mu-grid-auto" role="list">
+  @for (color of groups().colors; track color.name) {
+    <li class="token">
+      <span class="token__swatch" [muSample]="color.name" aria-hidden="true"></span>
+      <code>{{ color.name }}</code>
+      <span class="token__value">{{ color.value }}</span>
+    </li>
+  }
+</ul>
+
+<h3 i18n>Escala tipográfica</h3>
+<ul class="mu-stack" role="list">
+  @for (size of groups().sizes; track size.name) {
+    <li class="token">
+      <span class="token__type" [muSample]="size.name" i18n>Umbra 0123</span>
+      <code>{{ size.name }}</code>
+      <span class="token__value">{{ size.value }}</span>
+    </li>
+  }
+</ul>
+
+<h3 i18n>Espacios</h3>
+<ul class="mu-stack" role="list">
+  @for (space of groups().spaces; track space.name) {
+    <li class="token">
+      <span class="token__space" [muSample]="space.name" aria-hidden="true"></span>
+      <code>{{ space.name }}</code>
+      <span class="token__value">{{ space.value }}</span>
+    </li>
+  }
+</ul>
+
+<h3 i18n>Siluetas</h3>
+<ul class="mu-cluster" role="list">
+  @for (cut of cuts; track cut) {
+    <li class="token">
+      <span class="token__shape" [class]="'mu-cut-' + cut" aria-hidden="true"></span>
+      <code>{{ 'mu-cut-' + cut }}</code>
+    </li>
+  }
+</ul>

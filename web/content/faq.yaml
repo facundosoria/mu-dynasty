@@ -1,0 +1,49 @@
+# Frequently asked questions, in editorial order. Format in content/README.md.
+- id: es-gratis
+  topic: general
+  question: ¿Es gratis?
+  answer: Sí. Jugar es gratis.
+  featured: true
+- id: que-version-es
+  topic: general
+  question: ¿Qué versión es?
+  answer: Season 6 Ep. 3, con nivel máximo 400 y nivel master máximo 400.
+  featured: true
+- id: como-descargo-el-juego
+  topic: general
+  question: ¿Cómo me descargo el juego?
+  answer: Desde [Descargas](/descargas). El cliente se aloja en MEGA y el juego es para PC con Windows.
+  featured: true
+- id: hay-resets
+  topic: general
+  question: ¿Hay resets?
+  answer: No. El progreso es por nivel y nivel master, los dos hasta 400.
+  featured: true
+- id: antivirus-lo-bloquea
+  topic: descargas
+  question: El antivirus bloquea el juego, ¿qué hago?
+  answer: Bajá el cliente solo desde [Descargas](/descargas) y compará la suma SHA-256 con la publicada. Si coincide, agregá la carpeta del juego a las excepciones del antivirus. Si sigue, escribinos en Discord.
+- id: pantalla-negra
+  topic: descargas
+  question: El juego abre con la pantalla negra, ¿qué hago?
+  answer: Actualizá los controladores de la placa de video y reiniciá la PC. Si sigue igual, escribinos en Discord con una captura y el modelo de tu placa.
+- id: cambiar-resolucion
+  topic: descargas
+  question: ¿Cómo cambio la resolución?
+  answer: Antes de entrar al juego, desde el lanzador podés elegir la resolución y el idioma.
+- id: error-directx-opengl
+  topic: descargas
+  question: Me sale un error de DirectX u OpenGL, ¿qué hago?
+  answer: Instalá los controladores más nuevos desde la web del fabricante de tu placa de video. Si el error sigue, mandanos una captura por Discord.
+- id: mas-de-una-cuenta
+  topic: cuentas
+  question: ¿Puedo tener más de una cuenta?
+  answer: Para eventos y rankings vale una cuenta por persona. Usar varias para sacar ventaja se banea; el detalle está en las [reglas](/legal/reglas).
+- id: olvide-mi-contrasena
+  topic: cuentas
+  question: Olvidé mi contraseña, ¿qué hago?
+  answer: Por ahora, escribinos en Discord.
+- id: donde-reporto-un-bug
+  topic: soporte
+  question: ¿Dónde reporto un bug?
+  answer: En Discord. Reportarlo puede tener premio; abusar de un error en lugar de reportarlo se sanciona.

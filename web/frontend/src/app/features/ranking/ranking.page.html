@@ -1,0 +1,37 @@
+<h1 i18n>Ranking</h1>
+<p i18n>Sin resets: el orden es por nivel + nivel master.</p>
+
+<mu-tabs
+  i18n-label
+  label="Ranking"
+  [selected]="query.view()"
+  (selectedChange)="query.showView($event)"
+>
+  <mu-tab value="personajes" i18n-label label="Personajes">
+    @if (query.view() === 'personajes') {
+      @defer (on immediate; hydrate on immediate) {
+        <mu-characters-tab />
+      } @placeholder {
+        <mu-ranking-skeleton podium />
+      }
+    }
+  </mu-tab>
+  <mu-tab value="guilds" i18n-label label="Guilds">
+    @if (query.view() === 'guilds') {
+      @defer (on immediate; hydrate on immediate) {
+        <mu-guilds-tab />
+      } @placeholder {
+        <mu-ranking-skeleton />
+      }
+    }
+  </mu-tab>
+  <mu-tab value="pk" i18n-label label="PK / Héroes">
+    @if (query.view() === 'pk') {
+      @defer (on immediate; hydrate on immediate) {
+        <mu-pk-tab />
+      } @placeholder {
+        <mu-ranking-skeleton />
+      }
+    }
+  </mu-tab>
+</mu-tabs>

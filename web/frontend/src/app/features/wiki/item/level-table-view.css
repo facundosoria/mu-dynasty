@@ -1,0 +1,32 @@
+@layer components {
+  :host {
+    display: block;
+    min-inline-size: 0;
+  }
+
+  tbody tr {
+    cursor: pointer;
+  }
+
+  tbody tr.is-current {
+    background: var(--mu-color-bg-surface-strong);
+    box-shadow: inset var(--mu-space-1) 0 0 var(--mu-color-border-active);
+  }
+
+  button {
+    min-inline-size: var(--mu-size-touch);
+    min-block-size: var(--mu-space-8);
+    padding: 0;
+    background: transparent;
+    border: 0;
+    color: var(--mu-color-text-heading);
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  tr.is-current button {
+    color: var(--mu-color-text-accent);
+    font-weight: var(--mu-font-weight-semibold);
+  }
+}

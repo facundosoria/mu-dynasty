@@ -1,0 +1,21 @@
+@layer components {
+  :host {
+    display: block;
+  }
+
+  .times {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--mu-space-1) var(--mu-space-3);
+  }
+
+  /* Room for both zones from the server render, so the local time moves nothing. */
+  .times__item {
+    min-inline-size: 13ch;
+    white-space: nowrap;
+  }
+
+  .times__main {
+    color: var(--mu-color-text-heading);
+  }
+}

@@ -1,0 +1,188 @@
+/* Paddings and tracking of each variant are the ones of the approved design. */
+@layer components {
+  :host {
+    --pad-block: 1.125rem;
+    --pad-inline: 1.875rem;
+    --grow-block: 0rem;
+    --grow-inline: 0rem;
+    --side: max(var(--mu-space-3), var(--pad-inline) + var(--grow-inline));
+    --cut: var(--mu-shape-cut-md);
+
+    position: relative;
+    display: inline-flex;
+    gap: var(--mu-space-2);
+    align-items: center;
+    justify-content: center;
+    padding: calc(var(--pad-block) + var(--grow-block)) var(--side);
+    border: 0;
+    background: none;
+    color: var(--mu-color-text-on-action);
+    font-family: var(--mu-font-family-body);
+    font-size: var(--mu-font-size-ui);
+    font-weight: var(--mu-font-weight-semibold);
+    line-height: normal;
+    letter-spacing: var(--mu-font-tracking-button);
+    text-align: center;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    isolation: isolate;
+  }
+
+  /* Keeps a finger sized target around the buttons the design draws lower than that. */
+  :host::before {
+    content: '';
+    position: absolute;
+    inset-block: min(0px, (100% - var(--mu-size-touch)) / 2);
+    inset-inline: 0;
+  }
+
+  .surface {
+    background: var(--mu-color-bg-action);
+  }
+
+  .surface::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+  }
+
+  /* Lightens the gradient by five per cent. */
+  :host([data-variant='primary']) .surface::after {
+    background: color-mix(in srgb, var(--mu-color-text-heading) 5%, transparent);
+  }
+
+  :host(:not([data-variant='primary'])) .surface::after {
+    box-shadow: var(--mu-glow-hover);
+  }
+
+  :host([data-variant='glow']) {
+    --pad-block: 0.8125rem;
+    --pad-inline: 1.375rem;
+    --cut: var(--mu-shape-cut-sm);
+
+    border: var(--mu-shape-border) solid transparent;
+    color: var(--mu-color-text-heading);
+    font-size: var(--mu-font-size-ui-sm);
+    letter-spacing: 0.1em;
+  }
+
+  /* The border of the host only keeps the size: the layer draws the visible one. */
+  :host([data-variant='glow']) .surface {
+    inset: calc(-1 * var(--mu-shape-border));
+    background: none;
+    border: var(--mu-shape-border) solid var(--mu-color-border-active);
+    box-shadow: var(--mu-glow-button);
+  }
+
+  :host([data-variant='outline']) {
+    --pad-block: 1rem;
+    --pad-inline: 1.25rem;
+
+    border: var(--mu-shape-border) solid var(--mu-color-border-neutral);
+    color: var(--mu-color-text-heading);
+    font-size: var(--mu-font-size-ui-sm);
+    letter-spacing: 0.1em;
+  }
+
+  :host([data-variant='quiet']) {
+    --pad-block: var(--mu-space-2);
+    --pad-inline: var(--mu-space-4);
+    --icon-color: var(--mu-color-text-link);
+
+    gap: 0.625rem;
+
+    /* The touch size inside the border, as drawn. */
+    min-block-size: calc(var(--mu-size-touch) + 2 * var(--mu-shape-border));
+    border: var(--mu-shape-border) solid var(--mu-color-border-strong);
+
+    /* The bright mist of the design, which has no semantic token of its own. */
+    color: color-mix(in srgb, var(--mu-color-text-default), var(--mu-color-text-heading));
+    font-size: var(--mu-font-size-ui-sm);
+    letter-spacing: 0.06em;
+    text-transform: none;
+  }
+
+  :host([data-variant='outline']) .surface {
+    background: none;
+  }
+
+  :host([data-variant='quiet']) .surface {
+    background: var(--mu-color-bg-surface-quiet);
+  }
+
+  :host([data-size='sm']) {
+    --grow-block: calc(-1 * var(--mu-space-1));
+    --grow-inline: calc(-1 * var(--mu-space-2));
+  }
+
+  :host([data-size='lg']) {
+    --grow-block: var(--mu-space-1);
+    --grow-inline: var(--mu-space-2);
+
+    font-size: var(--mu-font-size-body);
+  }
+
+  :host([data-variant='quiet'][data-size='sm']) {
+    min-block-size: var(--mu-space-8);
+  }
+
+  :host([data-variant='quiet'][data-size='lg']) {
+    min-block-size: var(--mu-space-14);
+  }
+
+  :host(.is-block) {
+    display: flex;
+    inline-size: 100%;
+  }
+
+  /* The content moves aside for the spinner, so the width stays the same. */
+  :host(.is-loading) {
+    padding-inline: calc(var(--side) + 0.625rem) calc(var(--side) - 0.625rem);
+    cursor: progress;
+  }
+
+  .spinner {
+    position: absolute;
+    inset-inline-start: max(0.125rem, var(--side) - 0.875rem);
+  }
+
+  :host(:active:not(:disabled, [aria-disabled='true'], .is-loading)) {
+    translate: 0 1px;
+  }
+
+  :host(:disabled),
+  :host([aria-disabled='true']) {
+    opacity: 0.5;
+    cursor: default;
+  }
+
+  @media (hover: hover) {
+    :host([data-variant]:hover) {
+      color: var(--mu-color-text-heading);
+    }
+
+    :host([data-variant='primary']:hover) {
+      color: var(--mu-color-text-on-action);
+    }
+
+    :host(:hover:not(:disabled, [aria-disabled='true'], .is-loading)) .surface::after {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :host {
+      transition: translate var(--mu-duration-instant);
+    }
+
+    .surface::after {
+      transition: opacity var(--mu-duration-instant);
+    }
+
+    .spinner {
+      animation: mu-spin var(--mu-duration-entrance) linear infinite;
+    }
+  }
+}

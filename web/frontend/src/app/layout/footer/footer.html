@@ -1,0 +1,60 @@
+<footer class="footer">
+  <div class="mu-container">
+    <div class="columns">
+      <div class="brand">
+        <mu-logo variant="horizontal" />
+        @if (site.tagline(); as tagline) {
+          <p class="tagline">{{ tagline }}</p>
+        }
+      </div>
+
+      @for (column of columns(); track column.id) {
+        <nav [attr.aria-labelledby]="column.id">
+          <p class="mu-label" [id]="column.id">{{ column.title }}</p>
+          <ul class="links" role="list">
+            @for (link of column.links; track link.href) {
+              <li>
+                @switch (link.kind) {
+                  @case ('page') {
+                    <a
+                      mu-link
+                      variant="muted"
+                      [routerLink]="link.href"
+                      routerLinkActive
+                      [ariaCurrentWhenActive]="'page'"
+                      >{{ link.label }}</a
+                    >
+                  }
+                  @case ('external') {
+                    <a mu-link variant="muted" external [href]="link.href">{{ link.label }}</a>
+                  }
+                  @case ('file') {
+                    <a mu-link variant="muted" [href]="link.href">{{ link.label }}</a>
+                  }
+                }
+              </li>
+            }
+          </ul>
+        </nav>
+      }
+    </div>
+
+    <div class="closing">
+      <div class="credits">
+        <p i18n>MU Dynasty es un servidor privado sin relación con Webzen.</p>
+        <p i18n>
+          Servidor basado en OpenMU (licencia MIT). Tipografías Cormorant Unicase y Josefin Sans
+          (licencia OFL).
+        </p>
+      </div>
+      <button
+        mu-toggle
+        [pressed]="preferences.reducedMotion()"
+        (pressedChange)="preferences.setReducedMotion($event)"
+        i18n
+      >
+        Reducir animaciones
+      </button>
+    </div>
+  </div>
+</footer>

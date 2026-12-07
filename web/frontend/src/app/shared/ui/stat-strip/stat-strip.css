@@ -1,0 +1,30 @@
+@layer components {
+  :host {
+    --stat-divider: var(--mu-color-border-subtle);
+
+    display: block;
+    overflow: hidden;
+    background: var(--mu-color-bg-strip);
+    border: var(--mu-shape-border) solid var(--mu-color-border-default);
+    container-type: inline-size;
+  }
+
+  /* The dividers of the last column and row fall outside and are clipped away. */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0 calc(-1 * var(--mu-shape-border)) calc(-1 * var(--mu-shape-border)) 0;
+  }
+
+  @container (width >= 36rem) {
+    .grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @container (width >= 60rem) {
+    .grid {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+}

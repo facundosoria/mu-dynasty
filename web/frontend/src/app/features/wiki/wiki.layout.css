@@ -1,0 +1,28 @@
+@layer components {
+  :host {
+    display: block;
+  }
+
+  .sections {
+    margin-block-end: var(--mu-space-6);
+    border-block-end: var(--mu-shape-border) solid var(--mu-color-border-subtle);
+  }
+
+  /* On narrow screens the tabs scroll sideways, never the page. */
+  ul {
+    display: flex;
+    gap: var(--mu-space-6);
+    overflow-x: auto;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--mu-size-touch);
+    white-space: nowrap;
+  }
+
+  a[aria-current='page'] {
+    box-shadow: inset 0 calc(-1 * var(--mu-space-1)) 0 var(--mu-color-border-active);
+  }
+}

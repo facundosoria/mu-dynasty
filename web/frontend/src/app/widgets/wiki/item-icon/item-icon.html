@@ -1,0 +1,13 @@
+@for (source of [src()]; track source) {
+  <img
+    #image
+    animate.enter="mu-enter-fade"
+    [src]="source"
+    [alt]="alt()"
+    [width]="canvas().width"
+    [height]="canvas().height"
+    [attr.loading]="size() === 'lg' ? 'eager' : 'lazy'"
+    decoding="async"
+    (error)="broken.set(true)"
+  />
+}

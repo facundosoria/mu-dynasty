@@ -1,0 +1,24 @@
+<mu-async-view [state]="state()" (retry)="retry.emit()">
+  <ng-template [muReady]="state()" let-info>
+    <div class="mu-stack">
+      <p class="version">{{ info.version.label }}</p>
+      <h3 i18n>Clases</h3>
+      <ul class="classes" role="list">
+        @for (line of info.classes; track line.family) {
+          <li>
+            <strong lang="en">{{ line.name }}</strong>&ngsp;<span class="arrow" aria-hidden="true"
+              >→</span
+            >&ngsp;<span lang="en">{{ line.evolutions.join(' › ') }}</span>
+          </li>
+        }
+      </ul>
+      <h3 i18n>Mapas principales</h3>
+      <ul class="maps" role="list">
+        @for (map of info.maps; track map) {
+          <li lang="en">{{ map }}</li>
+        }
+      </ul>
+    </div>
+  </ng-template>
+  <ng-template muLoading><mu-table-skeleton [rows]="6" /></ng-template>
+</mu-async-view>

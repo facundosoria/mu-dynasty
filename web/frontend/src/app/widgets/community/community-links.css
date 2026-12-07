@@ -1,0 +1,48 @@
+@layer components {
+  :host {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--mu-space-3);
+  }
+
+  /* The items of the bar are cells of the grid around them. */
+  :host([data-variant='bar']) {
+    display: contents;
+  }
+
+  :host([data-variant='band']) {
+    container-type: inline-size;
+    display: grid;
+    gap: var(--mu-space-4);
+  }
+
+  .band {
+    --icon-color: var(--mu-color-text-link);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--mu-space-2);
+    align-items: center;
+    block-size: 100%;
+    text-align: center;
+  }
+
+  .band-name {
+    font-size: var(--mu-font-size-heading-sm);
+  }
+
+  .band-detail {
+    color: var(--mu-color-text-muted);
+    font-size: var(--mu-font-size-ui-sm);
+  }
+
+  .band-action {
+    margin-block-start: auto;
+  }
+
+  @container (width >= 36rem) {
+    mu-panel {
+      grid-row: 1;
+    }
+  }
+}

@@ -1,0 +1,105 @@
+# Stage A: the site against the mock server, behind nginx, over plain HTTP.
+#   docker compose -f web/deploy/compose.mock.yaml up --build
+# Variables: .env.example. How to use it: ../docs/runbook.md.
+name: mu-web-mock
+
+x-hardening: &hardening
+  read_only: true
+  cap_drop: [ALL]
+  security_opt:
+    - no-new-privileges:true
+  pids_limit: 256
+  restart: unless-stopped
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: 10m
+    max-file: "3"
+
+services:
+  nginx:
+    <<: *hardening
+    image: mu-web-nginx:local
+    build:
+      context: ./nginx
+      dockerfile: ../docker/nginx.Dockerfile
+    user: "101:101"
+    # The only published port of the site.
+    ports:
+      - "${MU_HTTP_PORT:-8080}:8080"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/snippets:/etc/nginx/snippets:ro
+      - ./nginx/html:/usr/share/nginx/errors:ro
+      # Item icons of the game. A missing folder is an error instead of an empty one.
+      - type: bind
+        source: ${MU_ITEM_IMAGES_DIR:-../../OpenMU/src/Web/ItemEditor/wwwroot/img/items}
+        target: /usr/share/nginx/items
+        read_only: true
+        bind:
+          create_host_path: false
+    tmpfs:
+      - /tmp
+    mem_limit: 128m
+    cpus: 0.5
+    networks: [edge, internal]
+    depends_on:
+      frontend:
+        condition: service_healthy
+      mock:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, wget, -q, --spider, "http://127.0.0.1:8080/nginx-health"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    logging: *logging
+
+  frontend:
+    <<: *hardening
+    image: mu-web-frontend:mock
+    build:
+      context: ../..
+      dockerfile: web/deploy/docker/frontend.Dockerfile
+      args:
+        CONFIGURATION: mock
+    user: "10001:10001"
+    environment:
+      MU_API_ORIGIN: http://mock:4010
+      MU_SITE_ORIGIN: ${MU_SITE_ORIGIN:-http://localhost:8080}
+      # Host names the render answers to: add the address of this machine for the phone.
+      NG_ALLOWED_HOSTS: ${MU_ALLOWED_HOSTS:-localhost,127.0.0.1}
+      MU_CSP_REPORT_SAMPLE: ${MU_CSP_REPORT_SAMPLE:-1}
+    tmpfs:
+      - /tmp
+    mem_limit: 512m
+    cpus: 1.0
+    networks: [edge, internal]
+    depends_on:
+      mock:
+        condition: service_healthy
+    logging: *logging
+
+  mock:
+    <<: *hardening
+    image: mu-web-mock:local
+    build:
+      context: ../..
+      dockerfile: web/deploy/docker/mock.Dockerfile
+    user: "10001:10001"
+    volumes:
+      - ../content:/app/web/content:ro
+    tmpfs:
+      - /tmp
+    mem_limit: 256m
+    cpus: 0.5
+    networks: [internal]
+    logging: *logging
+
+networks:
+  # nginx publishes its port through this one.
+  edge: {}
+  # No way in from outside and no way out.
+  internal:
+    internal: true

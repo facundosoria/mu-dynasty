@@ -1,0 +1,19 @@
+@layer components {
+  :host {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+  }
+
+  .dot {
+    inline-size: var(--mu-space-3);
+    block-size: var(--mu-space-3);
+    border: var(--mu-shape-focus-width) solid var(--mu-color-status-offline);
+    border-radius: 50%;
+  }
+
+  :host([data-online='true']) .dot {
+    background: var(--mu-color-status-online);
+    border-color: var(--mu-color-status-online);
+  }
+}

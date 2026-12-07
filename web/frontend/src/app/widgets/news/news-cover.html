@@ -1,0 +1,13 @@
+@if (cover(); as image) {
+  <!-- `loading` and `fetchpriority` come first: the browser reads them before `src`. -->
+  <img
+    [attr.loading]="priority() ? null : 'lazy'"
+    [attr.fetchpriority]="priority() ? 'high' : null"
+    [attr.width]="image.width"
+    [attr.height]="image.height"
+    [attr.src]="image.src"
+    [attr.alt]="image.alt"
+  />
+} @else {
+  <mu-ornament class="blank" variant="diamond" />
+}

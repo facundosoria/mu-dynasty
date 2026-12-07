@@ -1,0 +1,5 @@
+@layer components {
+  .faq {
+    max-inline-size: var(--mu-size-prose);
+  }
+}

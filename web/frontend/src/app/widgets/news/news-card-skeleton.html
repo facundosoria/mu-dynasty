@@ -1,0 +1,17 @@
+@for (card of cards(); track card) {
+  <div class="card">
+    <div class="box">
+      @if (variant() !== 'compact') {
+        <div class="cover"><mu-skeleton shape="block" /></div>
+      }
+      <div class="text">
+        <mu-skeleton class="category" />
+        <mu-skeleton class="title" />
+        <mu-skeleton class="date" />
+        @if (variant() !== 'compact') {
+          <mu-skeleton lines="2" />
+        }
+      </div>
+    </div>
+  </div>
+}

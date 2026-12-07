@@ -1,0 +1,44 @@
+{
+  "duration": {
+    "$type": "duration",
+    "instant": {
+      "$value": "150ms"
+    },
+    "quick": {
+      "$value": "240ms"
+    },
+    "base": {
+      "$value": "400ms"
+    },
+    "slow": {
+      "$value": "700ms"
+    },
+    "entrance": {
+      "$value": "1000ms"
+    }
+  },
+  "ease": {
+    "$type": "cubicBezier",
+    "out-soft": {
+      "$value": "cubic-bezier(.2, .7, .3, 1)"
+    },
+    "in-out": {
+      "$value": "cubic-bezier(.45, 0, .55, 1)"
+    },
+    "emphasis": {
+      "$value": "cubic-bezier(.2, 0, 0, 1)"
+    }
+  },
+  "distance": {
+    "$type": "dimension",
+    "rise": {
+      "$value": "24px"
+    }
+  },
+  "parallax": {
+    "$type": "dimension",
+    "max": {
+      "$value": "12px"
+    }
+  }
+}

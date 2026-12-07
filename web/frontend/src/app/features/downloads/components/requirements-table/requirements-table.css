@@ -1,0 +1,20 @@
+@layer components {
+  :host {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mu-space-4);
+  }
+
+  .list {
+    display: grid;
+    gap: var(--mu-space-2);
+  }
+
+  .list h3 {
+    font-size: var(--mu-font-size-body-lg);
+  }
+
+  .kind {
+    color: var(--mu-color-text-muted);
+  }
+}

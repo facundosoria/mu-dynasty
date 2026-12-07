@@ -1,0 +1,86 @@
+<mu-breadcrumbs [items]="crumbs" />
+<header class="mu-stack">
+  <h1 i18n>Wiki de items</h1>
+  <p>{{ summary() }}</p>
+</header>
+
+<div class="layout">
+  <aside class="side" aria-label="Filtros" i18n-aria-label>
+    <mu-catalog-filters />
+  </aside>
+
+  <div class="results mu-stack">
+    <div class="toolbar">
+      <mu-search-input
+        i18n-label
+        label="Buscar item por nombre"
+        i18n-placeholder
+        placeholder="Buscar item…  (tecla /)"
+        [debounce]="150"
+        [value]="draft()"
+        (valueChange)="draft.set($event)"
+        (search)="store.setQuery($event)"
+      />
+      <mu-field i18n-label label="Agrupar por">
+        <select #grouping muSelect (change)="regroup(grouping.value)">
+          @for (option of groupings; track option) {
+            <option
+              [value]="option"
+              [selected]="option === store.grouping()"
+              [attr.selected]="option === store.grouping() ? '' : null"
+            >
+              {{ groupingNames[option] }}
+            </option>
+          }
+        </select>
+      </mu-field>
+    </div>
+
+    <mu-section-header [title]="store.total() + ' items'">
+      <p muSectionAction role="status" i18n>Mostrando {{ store.visible().length }}</p>
+    </mu-section-header>
+
+    @if (data(); as wiki) {
+      @for (group of store.groups(); track group.key; let index = $index) {
+        <section class="mu-stack" [attr.aria-label]="heading(group)">
+          <mu-section-header [level]="3" [title]="heading(group)">
+            <span muSectionAction class="mu-label" i18n>
+              {group.items.length, plural, =1 {1 item} other {{{ group.items.length }} items}}
+            </span>
+          </mu-section-header>
+          @if (index < eagerGroups) {
+            <mu-item-grid [items]="group.items" [tables]="wiki.tables" />
+          } @else {
+            @defer (on viewport; hydrate when store.wiki.ready()) {
+              <mu-item-grid [items]="group.items" [tables]="wiki.tables" />
+            } @placeholder {
+              <mu-item-grid ghost [items]="group.items" [tables]="wiki.tables" />
+            }
+          }
+        </section>
+      } @empty {
+        <mu-empty-state i18n-title title="Ningún item coincide con esos filtros" icon="search">
+          <button mu-button variant="outline" type="button" (click)="clear()" i18n>
+            Limpiar filtros
+          </button>
+        </mu-empty-state>
+      }
+    }
+  </div>
+</div>
+
+<button
+  mu-button
+  variant="primary"
+  type="button"
+  class="open-filters"
+  (click)="drawerOpen.set(true)"
+  i18n
+>
+  Filtros ({{ store.activeCount() }})
+</button>
+<mu-drawer i18n-label label="Filtros" [(open)]="drawerOpen">
+  @if (drawerOpen()) {
+    <mu-catalog-filters />
+  }
+</mu-drawer>

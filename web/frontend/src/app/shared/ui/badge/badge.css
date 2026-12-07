@@ -1,0 +1,43 @@
+/* Padding and tracking are the ones of the approved design. */
+@layer components {
+  :host {
+    --tone: var(--mu-color-text-accent);
+    --fill: var(--mu-color-border-active);
+
+    display: inline-block;
+    padding: 0.3125rem 0.625rem;
+    border: var(--mu-shape-border) solid var(--tone);
+    color: var(--tone);
+    font-size: var(--mu-font-size-label);
+    font-weight: var(--mu-font-weight-semibold);
+    line-height: normal;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  :host([data-tone='rose']) {
+    --tone: var(--mu-color-text-rose);
+    --fill: var(--mu-color-bg-tag);
+  }
+
+  :host([data-tone='neutral']) {
+    --tone: var(--mu-color-text-default);
+    --fill: var(--mu-color-text-default);
+  }
+
+  :host([data-tone='success']) {
+    --tone: var(--mu-color-text-success);
+    --fill: var(--mu-color-text-success);
+  }
+
+  :host([data-tone='warning']) {
+    --tone: var(--mu-color-status-maintenance);
+    --fill: var(--mu-color-status-maintenance);
+  }
+
+  :host(.is-solid) {
+    border: 0;
+    background: var(--fill);
+    color: var(--mu-color-text-on-action);
+  }
+}

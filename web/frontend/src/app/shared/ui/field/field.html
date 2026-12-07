@@ -1,0 +1,18 @@
+<label class="mu-label" [for]="controlId()"
+  >{{ label() }}
+  @if (required()) {
+    <span class="field__required" aria-hidden="true">*</span>
+  }
+</label>
+<ng-content />
+@if (hint(); as text) {
+  <p class="field__hint" [id]="hintId">{{ text }}</p>
+}
+<div role="alert">
+  @if (error(); as text) {
+    <p class="field__error" [id]="errorId">
+      <mu-icon name="alert" size="sm" />
+      {{ text }}
+    </p>
+  }
+</div>

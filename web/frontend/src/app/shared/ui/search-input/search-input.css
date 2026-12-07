@@ -1,0 +1,38 @@
+@layer components {
+  :host {
+    position: relative;
+    display: flex;
+  }
+
+  input {
+    padding-inline-end: var(--mu-size-touch);
+  }
+
+  /* The component has its own clear button, with a name and a touch size. */
+  input::-webkit-search-cancel-button {
+    appearance: none;
+  }
+
+  .search__clear {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    display: grid;
+    place-items: center;
+    inline-size: var(--mu-size-touch);
+    padding: 0;
+    background: transparent;
+    border: 0;
+    color: var(--mu-color-text-muted);
+  }
+
+  .search__clear[data-force='hover'] {
+    color: var(--mu-color-text-heading);
+  }
+
+  @media (hover: hover) {
+    .search__clear:hover {
+      color: var(--mu-color-text-heading);
+    }
+  }
+}

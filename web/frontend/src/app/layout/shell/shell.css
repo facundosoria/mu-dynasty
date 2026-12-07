@@ -1,0 +1,72 @@
+/* Not encapsulated: every selector starts at the shell or at the document that holds it. */
+@layer components {
+  /*
+   * What the bar at the bottom covers. Set on the document, so that whatever floats in that
+   * corner stays above it: the toasts, «back to top» and the tools of development.
+   */
+  :root:has(mu-shell) {
+    --mu-toast-offset: var(--mu-size-bottom-bar);
+  }
+
+  mu-shell {
+    display: flex;
+    flex-direction: column;
+    min-block-size: 100dvh;
+
+    /* Room under the footer for the bar. */
+    padding-block-end: calc(var(--mu-toast-offset) + env(safe-area-inset-bottom));
+    background: var(--mu-color-bg-page);
+  }
+
+  /*
+   * The footer starts below the first screen, so a page that is still loading, or changes
+   * its height when its data arrives, does not move it in front of the player.
+   */
+  mu-shell > main {
+    flex: 1 0 auto;
+    min-block-size: calc(100dvh - var(--mu-size-header));
+  }
+
+  /* Only marks where the toasts will be: it takes no room of its own. */
+  mu-shell > .mu-toast-slot {
+    display: contents;
+  }
+
+  /*
+   * The notice leaving (`announcement-bar/lift-away.ts`): what is in the flow goes up over
+   * its room, so that giving the room back afterwards moves nothing.
+   */
+  @keyframes mu-lift-away {
+    to {
+      translate: 0 calc(-1 * var(--shell-lift));
+    }
+  }
+
+  mu-shell[data-lifting] > :is(mu-announcement-bar, mu-header, main, mu-footer) {
+    animation: mu-lift-away var(--mu-duration-quick) var(--mu-ease-out-soft) forwards;
+  }
+
+  /* The header is sticky inside the shell, so the shell is its whole track. */
+  mu-shell > mu-header {
+    flex: none;
+  }
+
+  /* What takes the focus is not left under the header or the bar. */
+  html:has(mu-shell) {
+    scroll-padding-block: var(--mu-size-header) var(--mu-size-bottom-bar);
+  }
+
+  @media (--mu-lg) {
+    :root:has(mu-shell) {
+      --mu-toast-offset: 0rem;
+    }
+
+    mu-shell {
+      padding-block-end: 0;
+    }
+
+    html:has(mu-shell) {
+      scroll-padding-block-end: 0;
+    }
+  }
+}

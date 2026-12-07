@@ -1,0 +1,18 @@
+<mu-panel>
+  <h2 class="title" i18n>Set {{ set().name }}</h2>
+  <ul class="pieces" role="list">
+    @for (piece of pieces(); track piece.item.id) {
+      <li>
+        <a mu-item-link [itemId]="piece.item.id">
+          <mu-item-icon size="sm" [src]="piece.icon" [alt]="piece.item.name" [cells]="piece.item" />
+        </a>
+      </li>
+    }
+  </ul>
+  <p i18n>{{ set().pieceCount }} piezas.</p>
+  <p i18n>Set completo a +{{ level() }}: defensa {{ bonus() }}.</p>
+  <p i18n>Tasa de defensa {{ defenseRate }}, a cualquier nivel.</p>
+  <a mu-button variant="outline" [routerLink]="path()" [queryParams]="query()" i18n>
+    Comparar el set
+  </a>
+</mu-panel>

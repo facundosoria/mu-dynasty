@@ -1,0 +1,8 @@
+@layer components {
+  :host {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--mu-space-2);
+    vertical-align: middle;
+  }
+}

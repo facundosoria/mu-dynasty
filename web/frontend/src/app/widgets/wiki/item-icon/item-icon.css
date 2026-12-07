@@ -1,0 +1,45 @@
+@layer components {
+  :host {
+    --icon-block: var(--mu-space-20);
+
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    justify-content: center;
+    max-inline-size: 100%;
+
+    /* Held while another image takes the place of the one that was there. */
+    min-block-size: var(--icon-block);
+  }
+
+  :host([data-size='sm']) {
+    --icon-block: var(--mu-space-12);
+  }
+
+  :host([data-size='lg']) {
+    --icon-block: calc(2 * var(--mu-space-20));
+  }
+
+  img {
+    inline-size: auto;
+    max-inline-size: 100%;
+    block-size: var(--icon-block);
+    object-fit: contain;
+  }
+
+  :host(.is-broken) img {
+    visibility: hidden;
+  }
+
+  /* A hollow diamond where the icon would be. */
+  :host(.is-broken)::after {
+    content: '';
+    position: absolute;
+    inset-block-start: calc(50% - var(--mu-space-3));
+    inset-inline-start: calc(50% - var(--mu-space-3));
+    inline-size: var(--mu-space-6);
+    block-size: var(--mu-space-6);
+    border: var(--mu-shape-border) solid var(--mu-color-border-control);
+    rotate: 45deg;
+  }
+}

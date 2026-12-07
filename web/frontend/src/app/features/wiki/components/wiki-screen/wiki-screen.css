@@ -1,0 +1,5 @@
+@layer components {
+  :host {
+    padding-block-end: var(--mu-size-section-gap);
+  }
+}

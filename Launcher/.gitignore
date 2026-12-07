@@ -1,0 +1,14 @@
+# Build and test output.
+bin/
+obj/
+TestResults/
+dist/
+
+# Local placeholder art used by the window; never committed.
+art-local/
+
+# Private keys never belong in the repository.
+*.p8
+
+# The release register is source controlled even though the repository ignores *.log.
+!publish/releases/*.log

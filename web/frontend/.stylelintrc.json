@@ -1,0 +1,41 @@
+{
+  "extends": "stylelint-config-standard",
+  "ignoreFiles": ["src/styles/tokens.generated.css", "src/app/**/*.generated.css"],
+  "rules": {
+    "selector-class-pattern": [
+      "^[a-z][a-z0-9]*(-[a-z0-9]+)*(__[a-z0-9]+(-[a-z0-9]+)*)?$",
+      {
+        "message": "Classes are kebab-case, with an optional __element."
+      }
+    ],
+    "color-no-hex": true,
+    "color-named": "never",
+    "function-disallowed-list": ["rgb", "rgba", "hsl", "hsla"],
+    "declaration-no-important": true,
+    "declaration-property-unit-disallowed-list": {
+      "/^font(-size)?$/": ["px"]
+    },
+    "declaration-property-value-disallowed-list": {
+      "z-index": ["/^-?\\d+$/"],
+      "/^transition(-property)?$/": ["/\\ball\\b/"],
+      "/^outline(-style)?$/": ["/^(none|0)$/"],
+      "/.*/": ["/--mu-color-palette-/"]
+    }
+  },
+  "overrides": [
+    {
+      "files": ["tokens/**/*.css", "**/hero-scene.css"],
+      "rules": {
+        "color-no-hex": null,
+        "color-named": null,
+        "function-disallowed-list": null
+      }
+    },
+    {
+      "files": ["src/styles/motion.css"],
+      "rules": {
+        "declaration-no-important": null
+      }
+    }
+  ]
+}

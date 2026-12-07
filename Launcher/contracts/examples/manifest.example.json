@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "product": "mu-dynasty-client",
+  "channel": "stable",
+  "version": "1.0.0",
+  "sequence": 1,
+  "publishedAt": "2026-12-01T00:00:00Z",
+  "expiresAt": "2027-03-01T00:00:00Z",
+  "minLauncherVersion": "1.0.0",
+  "server": { "host": "play.mu-dynasty.invalid", "port": 44405 },
+  "client": { "entry": "Main.exe", "userFolderName": "MU Dynasty", "protocolVersion": "30405" },
+  "baseUrls": [ "https://<proyecto-cdn>.pages.dev/packs/" ],
+  "packs": [
+    { "sha256": "9b1f6c1d2a7e4b0f8c35d9a1e6f2b4c8a07d3e5f1b9c2a4d6e8f0a1b3c5d7e9f", "size": 7240331 },
+    { "sha256": "c07a2e4f6b8d0a1c3e5f7a9b1d3f5e7c9a0b2d4f6e8c1a3b5d7f9e0c2a4b6d8f", "size": 412876 }
+  ],
+  "files": [
+    {
+      "path": "Main.exe",
+      "size": 12063744,
+      "sha256": "4f2a91c7e0b35d8a6c1f9e4b7a2d5c8e0f3a6b9d1c4e7f0a2b5d8c1e4f7a0b3d",
+      "kind": "executable",
+      "object": {
+        "pack": "9b1f6c1d2a7e4b0f8c35d9a1e6f2b4c8a07d3e5f1b9c2a4d6e8f0a1b3c5d7e9f",
+        "offset": 0,
+        "packedSize": 5120331,
+        "packedSha256": "7c41b8e2d5a0f3c6e9b2d4f7a1c3e5b8d0f2a4c6e8b1d3f5a7c9e0b2d4f6a8e1",
+        "encoding": "zstd"
+      }
+    },
+    {
+      "path": "MUnique.Client.Library.dll",
+      "size": 4890624,
+      "sha256": "1d8e3a6c9f2b5d0e7a4c1f8b3d6e9a2c5f0b7d4e1a8c3f6b9d2e5a0c7f4b1d8e",
+      "kind": "executable",
+      "object": {
+        "pack": "9b1f6c1d2a7e4b0f8c35d9a1e6f2b4c8a07d3e5f1b9c2a4d6e8f0a1b3c5d7e9f",
+        "offset": 5120331,
+        "packedSize": 2120000,
+        "packedSha256": "a5c0e2f4b6d8a1c3e5f7b9d0a2c4e6f8b1d3a5c7e9f0b2d4a6c8e1f3b5d7a9c0",
+        "encoding": "zstd"
+      }
+    },
+    {
+      "path": "Data/Local/Item.bmd",
+      "size": 412876,
+      "sha256": "c07a2e4f6b8d0a1c3e5f7a9b1d3f5e7c9a0b2d4f6e8c1a3b5d7f9e0c2a4b6d8f",
+      "kind": "critical",
+      "object": {
+        "pack": "c07a2e4f6b8d0a1c3e5f7a9b1d3f5e7c9a0b2d4f6e8c1a3b5d7f9e0c2a4b6d8f",
+        "offset": 0,
+        "packedSize": 412876,
+        "packedSha256": "c07a2e4f6b8d0a1c3e5f7a9b1d3f5e7c9a0b2d4f6e8c1a3b5d7f9e0c2a4b6d8f",
+        "encoding": "identity"
+      }
+    }
+  ],
+  "integrity": {
+    "allowedExtraFiles": [ "screenshots/**", "Screenshots/**", "MuError.log", "imgui.ini", "*.log" ],
+    "blockedExtraPatterns": [ "**/*.dll", "**/*.exe", "**/*.asi", "**/*.sys", "**/*.bat", "**/*.cmd", "**/*.ps1" ],
+    "quarantineExtraPatterns": [ "Data/**" ],
+    "processBlocklist": [ { "image": "cheatengine-x86_64.exe" }, { "windowTitle": "Cheat Engine" } ],
+    "fullCheckIntervalDays": 7
+  },
+  "fullPackage": {
+    "url": "https://mega.nz/file/example",
+    "size": 734003200,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "launcher": {
+    "version": "1.0.0",
+    "feed": "https://github.com/example/mu-dynasty-launcher/",
+    "packageSha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+  }
+}

@@ -1,0 +1,19 @@
+<div class="tabs__list" role="tablist" [attr.aria-label]="label()">
+  @for (tab of items(); track tab) {
+    <button
+      #button
+      type="button"
+      role="tab"
+      class="tabs__tab mu-nav-text"
+      [id]="tabId(tab.value())"
+      [attr.aria-selected]="tab.value() === active()"
+      [attr.aria-controls]="tab.value() === active() ? panelId(tab.value()) : null"
+      [attr.tabindex]="tab.value() === active() ? 0 : -1"
+      (click)="selected.set(tab.value())"
+      (keydown)="navigate($event, $index)"
+    >
+      {{ tab.label() }}
+    </button>
+  }
+</div>
+<ng-content />

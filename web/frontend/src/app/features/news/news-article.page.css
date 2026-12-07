@@ -1,0 +1,63 @@
+@layer components {
+  :host {
+    --stack-gap: var(--mu-space-6);
+    --grid-min: 18rem;
+  }
+
+  .title {
+    overflow-wrap: anywhere;
+    view-transition-name: mu-page-title;
+  }
+
+  .column {
+    max-inline-size: var(--mu-size-prose);
+    min-inline-size: 0;
+  }
+
+  header {
+    --stack-gap: var(--mu-space-3);
+
+    align-items: flex-start;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--mu-space-2);
+    color: var(--mu-color-text-muted);
+    font-size: var(--mu-font-size-ui-sm);
+  }
+
+  .related {
+    margin-block-start: var(--mu-space-12);
+  }
+
+  /* The room three compact cards take in one row, so they push little when they arrive. */
+  .related-pending {
+    min-block-size: calc(var(--mu-space-24) * 2);
+  }
+
+  .cell {
+    display: grid;
+  }
+
+  .related + p {
+    margin-block-start: var(--mu-space-2);
+  }
+
+  .skeleton-category {
+    --skeleton-inline-size: 7rem;
+    --skeleton-block-size: 1.5rem;
+  }
+
+  .skeleton-title {
+    --skeleton-block-size: var(--mu-space-8);
+  }
+
+  .skeleton-cover {
+    aspect-ratio: 16 / 9;
+    container-type: inline-size;
+
+    --skeleton-block-size: 56.25cqi;
+  }
+}

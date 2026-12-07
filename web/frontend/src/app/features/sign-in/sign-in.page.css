@@ -1,0 +1,18 @@
+@layer components {
+  :host {
+    align-items: center;
+    text-align: center;
+  }
+
+  .lead {
+    max-inline-size: var(--mu-size-prose);
+  }
+
+  .way {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--mu-space-4);
+  }
+}

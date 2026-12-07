@@ -1,0 +1,62 @@
+/*
+ * The boxes the landscape and the layers over it are drawn on: they keep the proportion of the
+ * art, sink with the scroll and are layers of their own only while the hero is on screen.
+ */
+@layer components {
+  /*
+   * The boards of phone and tablet draw the landscape at a fixed size around the middle of the
+   * screen: at 0.46 with the elf 316 px into a stage of 390, and at 0.72, 287 px into 1024.
+   */
+  .hero__scene {
+    position: absolute;
+    aspect-ratio: 2000 / 1125;
+    inline-size: 57.5rem;
+    inset-inline-start: calc(50% - 31.9375rem);
+    inset-block-start: 0;
+  }
+
+  @media (--mu-md) {
+    .hero__scene {
+      inline-size: 90rem;
+      inset-inline-start: calc(50% - 49.9375rem);
+    }
+  }
+
+  /* Desktop: as `object-fit: cover` with `object-position: 62% 30%` (02-frontend.md §7.5). */
+  @media (width >= 1025px) {
+    .hero__scene {
+      inline-size: max(100cqi, 100cqb * 2000 / 1125);
+      inset-inline-start: calc((100cqi - max(100cqi, 100cqb * 2000 / 1125)) * 0.62);
+      inset-block-start: calc((100cqb - max(100cqi, 100cqb * 2000 / 1125) * 1125 / 2000) * 0.3);
+    }
+  }
+
+  .hero__screen {
+    mix-blend-mode: screen;
+  }
+
+  .hero__layer {
+    will-change: translate;
+  }
+
+  /* A hero that cannot be seen keeps no layers around. */
+  :host-context([data-ambient='paused']) .hero__layer {
+    will-change: auto;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      .hero__scene {
+        animation: hero-sink linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 100vh;
+      }
+    }
+  }
+
+  @keyframes hero-sink {
+    to {
+      transform: translateY(6%);
+    }
+  }
+}

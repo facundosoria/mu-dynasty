@@ -1,0 +1,15 @@
+@if (times().length > 0) {
+  <ul class="times" role="list">
+    @for (time of times(); track time.server) {
+      <li class="times__item">
+        @if (time.local; as local) {
+          <span class="times__main">{{ local }}</span>&ngsp;<span>({{ time.server }})</span>
+        } @else {
+          <span class="times__main">{{ time.server }}</span>
+        }
+      </li>
+    }
+  </ul>
+} @else {
+  <span i18n>Sin horario</span>
+}

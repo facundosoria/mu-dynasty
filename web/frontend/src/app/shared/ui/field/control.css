@@ -1,0 +1,80 @@
+@layer components {
+  .mu-icon-button {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: var(--mu-size-touch);
+    min-block-size: var(--mu-size-touch);
+    padding: 0;
+    background: transparent;
+    border: 0;
+  }
+
+  @media (hover: hover) {
+    .mu-icon-button:hover:enabled {
+      box-shadow: var(--mu-glow-hover);
+    }
+  }
+
+  .mu-icon-button[data-force='hover'] {
+    box-shadow: var(--mu-glow-hover);
+  }
+
+  .mu-control {
+    inline-size: 100%;
+    min-inline-size: 0;
+    min-block-size: var(--mu-size-touch);
+    padding-block: var(--mu-space-2);
+    padding-inline: var(--mu-space-3);
+    background: var(--mu-color-bg-surface-quiet);
+    border: var(--mu-shape-border) solid var(--mu-color-border-control);
+    color: var(--mu-color-text-default);
+    font-size: var(--mu-font-size-body);
+  }
+
+  textarea.mu-control {
+    min-block-size: var(--mu-space-24);
+    resize: vertical;
+  }
+
+  select.mu-control option {
+    background: var(--mu-color-bg-section);
+  }
+
+  .mu-control:disabled {
+    border-style: dashed;
+    color: var(--mu-color-text-muted);
+    cursor: not-allowed;
+  }
+
+  @media (hover: hover) {
+    .mu-control:hover:enabled {
+      border-color: var(--mu-color-border-active);
+    }
+  }
+
+  /*
+   * `data-force` shows a state in the design kit without a pointer or a keyboard. The focus
+   * ring repeats the one of `:focus-visible`, for any element.
+   */
+  [data-force='focus'] {
+    outline: var(--mu-shape-focus-width) solid var(--mu-color-focus-ring);
+    outline-offset: var(--mu-shape-focus-offset);
+  }
+
+  .mu-control[data-force='hover'] {
+    border-color: var(--mu-color-border-active);
+  }
+
+  .mu-control:focus,
+  .mu-control:focus:hover:enabled,
+  .mu-control[data-force='focus'] {
+    border-color: var(--mu-color-border-active);
+    box-shadow: var(--mu-glow-hover);
+  }
+
+  .mu-control[aria-invalid='true'],
+  .mu-control[aria-invalid='true']:hover:enabled {
+    border-color: var(--mu-color-border-rose);
+  }
+}

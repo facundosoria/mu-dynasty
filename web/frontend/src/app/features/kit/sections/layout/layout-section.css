@@ -1,0 +1,15 @@
+@layer components {
+  .samples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--mu-space-10);
+  }
+
+  .bar {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    max-inline-size: var(--mu-size-prose);
+    background: var(--mu-color-bg-section);
+  }
+}

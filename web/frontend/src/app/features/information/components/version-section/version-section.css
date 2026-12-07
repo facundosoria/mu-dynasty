@@ -1,0 +1,32 @@
+@layer components {
+  :host {
+    display: block;
+  }
+
+  .version {
+    color: var(--mu-color-text-heading);
+    font-size: var(--mu-font-size-body-lg);
+    font-weight: var(--mu-font-weight-semibold);
+  }
+
+  .classes li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--mu-space-2);
+    padding-block: var(--mu-space-2);
+    border-block-end: var(--mu-shape-border) solid var(--mu-color-border-subtle);
+  }
+
+  .arrow {
+    color: var(--mu-color-text-muted);
+  }
+
+  .maps {
+    columns: 11rem;
+    column-gap: var(--mu-space-6);
+  }
+
+  .maps li {
+    padding-block: var(--mu-space-1);
+  }
+}

@@ -1,0 +1,74 @@
+/* Background, line and text colours are the ones of the approved design. */
+@layer components {
+  .footer {
+    /* The room below keeps «back to top», fixed in that corner, off the last line. */
+    padding-block: var(--mu-space-10) var(--mu-space-20);
+    background: var(--mu-color-bg-footer);
+    border-block-start: var(--mu-shape-border) solid var(--mu-color-border-subtle);
+  }
+
+  .columns {
+    display: grid;
+    gap: var(--mu-space-8) var(--mu-space-6);
+  }
+
+  .brand {
+    --logo-block-size: 3rem;
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--mu-space-3);
+    align-items: flex-start;
+  }
+
+  .tagline {
+    max-inline-size: 32ch;
+    color: var(--mu-color-text-muted);
+    font-size: var(--mu-font-size-ui-sm);
+  }
+
+  .links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-block-start: var(--mu-space-2);
+  }
+
+  .links a[aria-current='page'] {
+    color: var(--mu-color-text-heading);
+  }
+
+  .closing {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--mu-space-4);
+    align-items: center;
+    justify-content: space-between;
+    margin-block-start: var(--mu-space-8);
+    padding-block-start: var(--mu-space-6);
+    border-block-start: var(--mu-shape-border) solid var(--mu-color-border-subtle);
+  }
+
+  .credits {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mu-space-1);
+    font-size: var(--mu-font-size-ui-sm);
+  }
+
+  .credits p {
+    color: var(--mu-color-text-dim);
+  }
+
+  @media (--mu-sm) {
+    .columns {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (--mu-lg) {
+    .columns {
+      grid-template-columns: 2fr repeat(3, minmax(0, 1fr));
+    }
+  }
+}

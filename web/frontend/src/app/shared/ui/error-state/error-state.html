@@ -1,0 +1,14 @@
+<mu-icon class="mark" [name]="offline() ? 'offline' : 'alert'" size="lg" />
+<p class="title mu-display">{{ title() }}</p>
+@if (action(); as advice) {
+  <p>{{ advice }}</p>
+}
+@if (supportCode(); as code) {
+  <p class="code">
+    <span i18n>Código de soporte:</span>&ngsp;<code>{{ code }}</code>
+  </p>
+}
+<button mu-button variant="outline" type="button" (click)="retry.emit()">
+  <mu-icon name="refresh" size="sm" />
+  <span i18n>Reintentar</span>
+</button>

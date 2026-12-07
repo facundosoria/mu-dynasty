@@ -1,0 +1,20 @@
+{
+  "layer": {
+    "$type": "number",
+    "base": {
+      "$value": 0
+    },
+    "raised": {
+      "$value": 1
+    },
+    "sticky": {
+      "$value": 100
+    },
+    "overlay": {
+      "$value": 200
+    },
+    "toast": {
+      "$value": 300
+    }
+  }
+}

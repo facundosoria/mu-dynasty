@@ -1,0 +1,29 @@
+@layer components {
+  :host {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mu-space-4);
+    container-type: inline-size;
+  }
+
+  .podium {
+    display: grid;
+    gap: var(--mu-space-4);
+
+    --skeleton-block-size: calc(var(--mu-space-24) * 2);
+  }
+
+  /* As tall as a row of the table. */
+  .row {
+    display: flex;
+    align-items: center;
+    min-block-size: var(--mu-space-14);
+    border-block-end: var(--mu-shape-border) solid var(--mu-color-border-subtle);
+  }
+
+  @container (width >= 40rem) {
+    .podium {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+}

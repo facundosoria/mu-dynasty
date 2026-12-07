@@ -1,0 +1,91 @@
+@layer components {
+  :host {
+    display: block;
+  }
+
+  .checkbox {
+    display: flex;
+    align-items: center;
+    gap: var(--mu-space-3);
+    min-block-size: var(--mu-size-touch);
+    cursor: pointer;
+  }
+
+  /* The box and its mark share one cell. */
+  .checkbox__frame {
+    display: grid;
+    flex: none;
+    place-items: center;
+  }
+
+  .checkbox__frame > * {
+    grid-area: 1 / 1;
+  }
+
+  /* Drawn here: the border of the native box does not reach 3:1. */
+  .checkbox__box {
+    inline-size: var(--mu-space-5);
+    block-size: var(--mu-space-5);
+    margin: 0;
+    background: var(--mu-color-bg-surface-quiet);
+    border: var(--mu-shape-border) solid var(--mu-color-border-control);
+    appearance: none;
+    cursor: inherit;
+  }
+
+  .checkbox__box:checked {
+    background: var(--mu-color-border-active);
+    border-color: var(--mu-color-border-active);
+  }
+
+  .checkbox__box:disabled {
+    border-style: dashed;
+  }
+
+  .checkbox__box:checked:disabled {
+    background: var(--mu-color-text-muted);
+    border-color: var(--mu-color-text-muted);
+  }
+
+  /* A tick made of two sides of a turned rectangle. */
+  .checkbox__mark {
+    inline-size: var(--mu-space-2);
+    block-size: var(--mu-space-3);
+    margin-block-end: var(--mu-shape-focus-width);
+    border: solid var(--mu-color-text-on-action);
+    border-width: 0 var(--mu-shape-focus-width) var(--mu-shape-focus-width) 0;
+    pointer-events: none;
+    rotate: 45deg;
+    visibility: hidden;
+  }
+
+  .checkbox__box:checked + .checkbox__mark {
+    visibility: visible;
+  }
+
+  @media (hover: hover) {
+    .checkbox:hover .checkbox__box:enabled {
+      box-shadow: var(--mu-glow-hover);
+    }
+  }
+
+  .checkbox__box[data-force='hover'] {
+    box-shadow: var(--mu-glow-hover);
+  }
+
+  :host(.is-invalid) .checkbox__box {
+    outline: var(--mu-shape-border) solid var(--mu-color-border-rose);
+    outline-offset: var(--mu-shape-border);
+  }
+
+  :host(.is-invalid) .checkbox__box:focus-visible,
+  :host(.is-invalid) .checkbox__box[data-force='focus'] {
+    outline: var(--mu-shape-focus-width) solid var(--mu-color-focus-ring);
+    outline-offset: var(--mu-shape-focus-offset);
+  }
+
+  :host(.is-disabled) .checkbox {
+    color: var(--mu-color-text-muted);
+    cursor: not-allowed;
+  }
+}

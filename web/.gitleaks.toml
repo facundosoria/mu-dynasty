@@ -1,0 +1,19 @@
+title = "MU Dynasty web"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Public test keys of Cloudflare Turnstile (06-seguridad.md, section 8)"
+regexTarget = "secret"
+regexes = [
+  '''^[123]x0{18,32}(AA|AB|FF)$''',
+]
+
+[[allowlists]]
+description = "Build output and dependencies, never versioned"
+paths = [
+  '''(^|/)node_modules/''',
+  '''(^|/)dist/''',
+  '''(^|/)\.angular/''',
+]

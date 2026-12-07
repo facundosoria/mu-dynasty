@@ -1,0 +1,8 @@
+<time [attr.datetime]="instant()">{{ given() }} {{ zoneLabel() }}</time
+>&ngsp;
+<!-- Present from the server render, so the local time arrives without moving anything. -->
+<span class="local">
+  @if (local(); as time) {
+    <ng-container i18n>· {{ time }} en tu zona</ng-container>
+  }
+</span>

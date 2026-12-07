@@ -1,0 +1,107 @@
+@if (art().wings) {
+  <div class="hero__scene">
+    <div class="hero__wings hero__texture hero__layer mu-parallax-layer">
+      <picture>
+        <source type="image/avif" [attr.srcset]="wings.avif" [attr.sizes]="wings.sizes" />
+        <img
+          [attr.loading]="lazy"
+          width="1340"
+          height="1320"
+          [attr.sizes]="wings.sizes"
+          [attr.srcset]="wings.webp"
+          src="/img/hero/wings-640.webp"
+          alt=""
+        />
+      </picture>
+    </div>
+  </div>
+  <div class="hero__scene hero__screen">
+    <img
+      class="hero__aura hero__layer mu-parallax-layer"
+      [attr.loading]="lazy"
+      width="750"
+      height="740"
+      src="/img/hero/aura.svg"
+      alt=""
+    />
+  </div>
+  <div class="hero__scene">
+    <div class="hero__wings hero__fire hero__layer mu-parallax-layer">
+      <div class="hero__particles">
+        @for (tongue of tongues; track $index) {
+          <i class="hero__tongue mu-motion-only"></i>
+        }
+      </div>
+      <div class="hero__particles">
+        @for (ember of embers; track $index) {
+          <i class="hero__ember mu-motion-only"></i>
+        }
+      </div>
+    </div>
+  </div>
+}
+
+@if (art().bolts) {
+  <div class="hero__flash mu-motion-only"></div>
+}
+
+@if (art().fog) {
+  <div class="hero__mist" [class.mu-enter-fade]="entering()">
+    <div class="hero__fog hero__layer mu-parallax-layer"></div>
+  </div>
+}
+
+@if (art().bolts) {
+  <div class="hero__scene hero__screen">
+    <svg
+      class="hero__bolts hero__layer mu-parallax-layer mu-motion-only"
+      viewBox="0 -3 1440 810"
+      [attr.preserveAspectRatio]="stretch"
+    >
+      <defs>
+        <filter id="hero-bolt-glow" x="-50%" y="-10%" width="200%" height="120%">
+          <feGaussianBlur stdDeviation="5" />
+        </filter>
+        <radialGradient id="hero-impact-glow">
+          <stop class="hero__glow-core" offset="0" />
+          <stop class="hero__glow" offset=".4" />
+          <stop class="hero__glow-edge" offset="1" />
+        </radialGradient>
+      </defs>
+      <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+        @for (bolt of bolts; track $index) {
+          <g class="hero__bolt-group">
+            @for (path of bolt.paths; track $index) {
+              <path
+                class="hero__bolt"
+                pathLength="100"
+                [attr.d]="path.d"
+                [attr.stroke]="path.stroke"
+                [attr.stroke-width]="path.width"
+                [attr.filter]="path.glow ? 'url(#hero-bolt-glow)' : null"
+              />
+            }
+            <ellipse
+              class="hero__impact"
+              fill="url(#hero-impact-glow)"
+              [attr.cx]="bolt.impact.cx"
+              [attr.cy]="bolt.impact.cy"
+              [attr.rx]="bolt.impact.rx"
+              [attr.ry]="bolt.impact.ry"
+            />
+          </g>
+        }
+      </g>
+      <g class="hero__glints">
+        @for (glint of glints; track $index) {
+          <circle
+            class="hero__glint"
+            [attr.cx]="glint.cx"
+            [attr.cy]="glint.cy"
+            [attr.r]="glint.r"
+          />
+        }
+      </g>
+    </svg>
+  </div>
+}

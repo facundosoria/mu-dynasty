@@ -1,0 +1,11 @@
+@layer components {
+  :host {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--mu-space-2);
+  }
+
+  mu-class-icon {
+    --class-icon-size: var(--mu-space-4);
+  }
+}

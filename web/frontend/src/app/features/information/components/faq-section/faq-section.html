@@ -1,0 +1,19 @@
+<mu-async-view [state]="state()" (retry)="retry.emit()">
+  <ng-template muReady>
+    <div class="mu-stack">
+      @for (group of groups(); track group.topic) {
+        <h3>{{ group.title }}</h3>
+        <mu-faq-list [items]="group.items" [group]="oneAtATime" [headingLevel]="4" />
+      }
+    </div>
+  </ng-template>
+  <ng-template muLoading><mu-faq-list-skeleton /></ng-template>
+  <ng-template muEmpty>
+    <mu-empty-state icon="scroll" i18n-title title="Todavía no cargamos preguntas">
+      <p i18n>Escribinos en Discord.</p>
+      @if (discordUrl(); as url) {
+        <a mu-link external [href]="url" i18n>Ir a Discord</a>
+      }
+    </mu-empty-state>
+  </ng-template>
+</mu-async-view>

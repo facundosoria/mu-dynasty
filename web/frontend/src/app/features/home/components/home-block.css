@@ -1,0 +1,46 @@
+/*
+ * What the sections under the hero share. The title, where its link goes and the room under
+ * it are the ones of the section the three approved boards draw.
+ */
+@layer components {
+  :host {
+    display: block;
+  }
+
+  .block {
+    display: flex;
+    flex-direction: column;
+    gap: 1.125rem;
+  }
+
+  @media (width <= 1024px) {
+    mu-section-header {
+      --mu-font-size-heading-lg: clamp(2rem, 9vw, 2.375rem);
+    }
+  }
+
+  @media (768px <= width <= 1024px) {
+    .block {
+      gap: var(--mu-space-6);
+    }
+
+    /* Narrower than the row of the header: the link goes under the title, as drawn. */
+    mu-section-header {
+      --mu-font-size-heading-lg: 2.75rem;
+
+      max-inline-size: 35.9375rem;
+    }
+  }
+
+  @media (960px <= width <= 1024px) {
+    mu-section-header {
+      max-inline-size: none;
+    }
+  }
+
+  @media (width >= 1025px) {
+    .block {
+      gap: var(--mu-space-7);
+    }
+  }
+}

@@ -1,0 +1,25 @@
+<!--
+  The boxes with `hero__scene` have the proportion of the landscape and move as one, so the
+  wings stay on the elf at any size. A box that blends does it as a whole: the transforms on
+  it would otherwise keep the blending inside.
+-->
+<div class="hero__scene">
+  <!-- No entrance: an image that fades in from nothing is not counted as painted until later. -->
+  <div class="hero__layer hero__landscape mu-parallax-layer">
+    <mu-picture
+      name="hero/storm"
+      alt=""
+      [sizes]="landscapeSizes"
+      width="2000"
+      height="1125"
+      priority
+    />
+  </div>
+</div>
+<div class="hero__tint"></div>
+<div class="hero__veil"></div>
+
+<!-- Rendered by the server and never hydrated: a first visit downloads no script of theirs. -->
+@defer (on immediate; hydrate never) {
+  <mu-hero-effects [art]="art()" [entering]="entering()" />
+}

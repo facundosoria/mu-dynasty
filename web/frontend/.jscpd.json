@@ -1,0 +1,19 @@
+{
+  "threshold": 2,
+  "minTokens": 50,
+  "minLines": 6,
+  "format": ["typescript", "markup", "css"],
+  "path": ["src", "mocks", "scripts", "e2e"],
+  "ignore": [
+    "**/generated/**",
+    "**/*.generated.*",
+    "**/__golden__/**",
+    "**/__legacy__/**",
+    "**/*.spec.ts",
+    "e2e/visual/**"
+  ],
+  "reporters": ["console", "json"],
+  "output": "reports/jscpd",
+  "absolute": false,
+  "gitignore": true
+}

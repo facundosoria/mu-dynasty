@@ -1,0 +1,270 @@
+<h3 id="controles-entradas" i18n>Entradas y estados</h3>
+
+<div class="demo" [attr.data-control]="'field'">
+  <h4 i18n>Campo</h4>
+  <div class="demo__grid">
+    <mu-specimen [state]="'normal'">
+      <mu-field label="Apodo" i18n-label>
+        <input muInput />
+      </mu-field>
+    </mu-specimen>
+    <mu-specimen [state]="'value'">
+      <mu-field
+        label="Con ayuda"
+        i18n-label
+        hint="Hasta 10 caracteres."
+        i18n-hint
+        [required]="true"
+      >
+        <input muInput [value]="'Kundun'" />
+      </mu-field>
+    </mu-specimen>
+    <mu-specimen [state]="'error'">
+      <mu-field label="Rechazado" i18n-label error="Revisá este campo." i18n-error>
+        <input muInput [value]="'abc'" />
+      </mu-field>
+    </mu-specimen>
+  </div>
+</div>
+
+<div class="demo" [attr.data-control]="'input'">
+  <h4 i18n>Entrada de texto</h4>
+  <div class="demo__grid">
+    <mu-specimen [state]="'normal'">
+      <input muInput aria-label="Entrada normal" i18n-aria-label />
+    </mu-specimen>
+    <mu-specimen [state]="'hover'" [target]="'input'">
+      <input muInput aria-label="Entrada con puntero" i18n-aria-label />
+    </mu-specimen>
+    <mu-specimen [state]="'focus'" [target]="'input'">
+      <input muInput aria-label="Entrada con foco" i18n-aria-label />
+    </mu-specimen>
+    <mu-specimen [state]="'disabled'">
+      <input muInput disabled aria-label="Entrada deshabilitada" i18n-aria-label />
+    </mu-specimen>
+    <mu-specimen [state]="'error'">
+      <input muInput aria-label="Entrada con error" i18n-aria-label [invalid]="true" />
+    </mu-specimen>
+    <mu-specimen [state]="'value'">
+      <input muInput aria-label="Entrada con valor" i18n-aria-label [value]="'Kundun'" />
+    </mu-specimen>
+    <mu-specimen [state]="'value'" [detail]="areaDetail">
+      <textarea
+        muInput
+        aria-label="Área de texto con valor"
+        i18n-aria-label
+        [value]="'Consulta de ejemplo'"
+      ></textarea>
+    </mu-specimen>
+  </div>
+</div>
+
+<div class="demo" [attr.data-control]="'password-input'">
+  <h4 i18n>Contraseña</h4>
+  <div class="demo__grid">
+    <mu-specimen [state]="'normal'">
+      <mu-field label="Clave vacía" i18n-label><mu-password-input /></mu-field>
+    </mu-specimen>
+    <mu-specimen [state]="'hover'" [target]="'input'">
+      <mu-field label="Clave bajo el puntero" i18n-label><mu-password-input /></mu-field>
+    </mu-specimen>
+    <mu-specimen [state]="'hover'" [target]="'button'" [detail]="buttonDetail">
+      <mu-field label="Clave y botón" i18n-label><mu-password-input /></mu-field>
+    </mu-specimen>
+    <mu-specimen [state]="'focus'" [target]="'input'">
+      <mu-field label="Clave enfocada" i18n-label><mu-password-input /></mu-field>
+    </mu-specimen>
+    <mu-specimen [state]="'focus'" [target]="'button'" [detail]="buttonDetail">
+      <mu-field label="Clave y botón enfocado" i18n-label><mu-password-input /></mu-field>
+    </mu-specimen>
+    <mu-specimen [state]="'disabled'">
+      <mu-field label="Clave bloqueada" i18n-label>
+        <mu-password-input [disabled]="true" />
+      </mu-field>
+    </mu-specimen>
+    <mu-specimen [state]="'error'">
+      <mu-field label="Clave corta" i18n-label error="Es muy corta." i18n-error>
+        <mu-password-input [value]="'abc'" />
+      </mu-field>
+    </mu-specimen>
+    <mu-specimen [state]="'value'">
+      <mu-field label="Clave escrita" i18n-label>
+        <mu-password-input [value]="'secreta123'" />
+      </mu-field>
+    </mu-specimen>
+  </div>
+</div>
+
+<div class="demo" [attr.data-control]="'strength-meter'">
+  <h4 i18n>Medidor de fuerza</h4>
+  <div class="demo__grid">
+    <mu-specimen [state]="'normal'">
+      <mu-strength-meter [score]="0" [label]="scoreLabel(0)" />
+    </mu-specimen>
+    @for (score of scores; track score) {
+      <mu-specimen [state]="'value'">
+        <mu-strength-meter [score]="score" [label]="scoreLabel(score)" />
+      </mu-specimen>
+    }
+  </div>
+</div>
+
+<div class="demo" [attr.data-control]="'select'">
+  <h4 i18n>Selector</h4>
+  <div class="demo__grid">
+    <mu-specimen [state]="'normal'">
+      <select muSelect aria-label="Selector normal" i18n-aria-label>
+        <option value="" i18n>Sin elegir</option>
+      </select>
+    </mu-specimen>
+    <mu-specimen [state]="'hover'" [target]="'select'">
+      <select muSelect aria-label="Selector con puntero" i18n-aria-label>
+        <option value="" i18n>Sin elegir</option>
+      </select>
+    </mu-specimen>
+    <mu-specimen [state]="'focus'" [target]="'select'">
+      <select muSelect aria-label="Selector con foco" i18n-aria-label>
+        <option value="" i18n>Sin elegir</option>
+      </select>
+    </mu-specimen>
+    <mu-specimen [state]="'disabled'">
+      <select muSelect disabled aria-label="Selector deshabilitado" i18n-aria-label>
+        <option value="" i18n>Sin elegir</option>
+      </select>
+    </mu-specimen>
+    <mu-specimen [state]="'error'">
+      <mu-field label="Mundo preferido" i18n-label error="Elegí una opción." i18n-error>
+        <select muSelect>
+          <option value="" i18n>Sin elegir</option>
+        </select>
+      </mu-field>
+    </mu-specimen>
+    <mu-specimen [state]="'value'">
+      <select muSelect aria-label="Selector con valor" i18n-aria-label>
+        <option value="lorencia" i18n>Lorencia</option>
+        <option value="noria" i18n>Noria</option>
+      </select>
+    </mu-specimen>
+  </div>
+</div>
+
+<div class="demo" [attr.data-control]="'search-input'">
+  <h4 i18n>Búsqueda</h4>
+  <div class="demo__grid">
+    <mu-specimen [state]="'normal'">
+      <mu-search-input label="Búsqueda vacía" i18n-label placeholder="Vacía" i18n-placeholder />
+    </mu-specimen>
+    <mu-specimen [state]="'hover'" [target]="'input'">
+      <mu-search-input label="Búsqueda con puntero" i18n-label />
+    </mu-specimen>
+    <mu-specimen [state]="'hover'" [target]="'button'" [detail]="buttonDetail">
+      <mu-search-input label="Búsqueda con botón" i18n-label [value]="'Kris'" />
+    </mu-specimen>
+    <mu-specimen [state]="'focus'" [target]="'input'">
+      <mu-search-input label="Búsqueda con foco" i18n-label />
+    </mu-specimen>
+    <mu-specimen [state]="'focus'" [target]="'button'" [detail]="buttonDetail">
+      <mu-search-input label="Búsqueda con botón enfocado" i18n-label [value]="'Kris'" />
+    </mu-specimen>
+    <mu-specimen [state]="'disabled'">
+      <mu-search-input
+        label="Búsqueda deshabilitada"
+        i18n-label
+        placeholder="Deshabilitada"
+        i18n-placeholder
+        [disabled]="true"
+      />
+    </mu-specimen>
+    <mu-specimen [state]="'error'">
+      <mu-field label="Búsqueda rechazada" i18n-label error="Escribí 3 letras o más." i18n-error>
+        <mu-search-input label="Búsqueda con error" i18n-label [value]="'ab'" />
+      </mu-field>
+    </mu-specimen>
+    <mu-specimen [state]="'value'">
+      <mu-search-input
+        label="Buscar items"
+        i18n-label
+        [(value)]="query"
+        (search)="searched.set($event)"
+      />
+      <p role="status"><ng-container i18n>Última búsqueda:</ng-container> {{ searched() }}</p>
+    </mu-specimen>
+  </div>
+</div>
+
+<div class="demo" [attr.data-control]="'checkbox'">
+  <h4 i18n>Casilla</h4>
+  <div class="demo__grid">
+    <mu-specimen [state]="'normal'">
+      <mu-checkbox><ng-container i18n>Sin marcar</ng-container></mu-checkbox>
+    </mu-specimen>
+    <mu-specimen [state]="'hover'" [target]="'input'">
+      <mu-checkbox><ng-container i18n>Bajo el puntero</ng-container></mu-checkbox>
+    </mu-specimen>
+    <mu-specimen [state]="'focus'" [target]="'input'">
+      <mu-checkbox><ng-container i18n>Enfocada</ng-container></mu-checkbox>
+    </mu-specimen>
+    <mu-specimen [state]="'disabled'">
+      <mu-checkbox [disabled]="true"><ng-container i18n>Bloqueada</ng-container></mu-checkbox>
+    </mu-specimen>
+    <mu-specimen [state]="'error'">
+      <mu-checkbox [invalid]="true"><ng-container i18n>Rechazada</ng-container></mu-checkbox>
+    </mu-specimen>
+    <mu-specimen [state]="'value'">
+      <mu-checkbox [checked]="true"><ng-container i18n>Marcada</ng-container></mu-checkbox>
+    </mu-specimen>
+  </div>
+</div>
+
+<div class="demo" [attr.data-control]="'toggle'">
+  <h4 i18n>Interruptor</h4>
+  <div class="demo__grid">
+    <mu-specimen [state]="'normal'">
+      <button mu-toggle><ng-container i18n>Suelto</ng-container></button>
+    </mu-specimen>
+    <mu-specimen [state]="'hover'" [target]="'button'">
+      <button mu-toggle><ng-container i18n>Bajo el puntero</ng-container></button>
+    </mu-specimen>
+    <mu-specimen [state]="'focus'" [target]="'button'">
+      <button mu-toggle><ng-container i18n>Enfocado</ng-container></button>
+    </mu-specimen>
+    <mu-specimen [state]="'disabled'">
+      <button mu-toggle disabled><ng-container i18n>Bloqueado</ng-container></button>
+    </mu-specimen>
+    <mu-specimen [state]="'value'">
+      <button mu-toggle [pressed]="true"><ng-container i18n>Presionado</ng-container></button>
+    </mu-specimen>
+  </div>
+</div>
+
+<div class="demo" [attr.data-control]="'slider'">
+  <h4 i18n>Deslizador</h4>
+  <div class="demo__grid">
+    <mu-specimen [state]="'normal'">
+      <input muSlider type="range" [value]="0" aria-label="Deslizador" i18n-aria-label />
+    </mu-specimen>
+    <mu-specimen [state]="'hover'" [target]="'input'">
+      <input muSlider type="range" aria-label="Deslizador con puntero" i18n-aria-label />
+    </mu-specimen>
+    <mu-specimen [state]="'focus'" [target]="'input'">
+      <input muSlider type="range" aria-label="Deslizador con foco" i18n-aria-label />
+    </mu-specimen>
+    <mu-specimen [state]="'disabled'">
+      <input muSlider type="range" disabled aria-label="Deslizador bloqueado" i18n-aria-label />
+    </mu-specimen>
+    <mu-specimen [state]="'value'">
+      <mu-field label="Nivel del item" i18n-label>
+        <input
+          #slider
+          muSlider
+          type="range"
+          min="0"
+          max="15"
+          [value]="level()"
+          (input)="level.set(slider.valueAsNumber)"
+        />
+      </mu-field>
+      <p role="status">+{{ level() }}</p>
+    </mu-specimen>
+  </div>
+</div>

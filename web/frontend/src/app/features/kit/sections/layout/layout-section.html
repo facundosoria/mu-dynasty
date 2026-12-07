@@ -1,0 +1,20 @@
+<h3 i18n>Fecha de la apertura</h3>
+<div class="samples">
+  <mu-launch-date [opensAt]="opensAt" [timeZone]="zone" [confirmed]="false" />
+  <mu-launch-date [opensAt]="opensAt" [timeZone]="zone" size="md" [confirmed]="true" />
+</div>
+
+<h3 i18n>Cuenta regresiva de la apertura</h3>
+<mu-launch-countdown [remaining]="remaining" size="md" />
+
+<h3 i18n>Comunidad: botones</h3>
+<mu-community-links [community]="community" variant="buttons" />
+
+<h3 i18n>Comunidad: banda, con miembros y sin ellos</h3>
+<mu-community-links [community]="community" variant="band" />
+<mu-community-links [community]="withoutMembers" variant="band" />
+
+<h3 i18n>Comunidad: barra</h3>
+<div class="bar">
+  <mu-community-links [community]="community" variant="bar" />
+</div>

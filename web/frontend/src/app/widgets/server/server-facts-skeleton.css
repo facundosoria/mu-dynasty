@@ -1,0 +1,37 @@
+/* The paddings and heights are the ones of `mu-stat`, so nothing moves when the facts come. */
+@layer components {
+  :host {
+    display: block;
+  }
+
+  .fact {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    padding: var(--mu-space-5) var(--mu-space-6);
+    border-inline-end: var(--mu-shape-border) solid var(--stat-divider, transparent);
+    border-block-end: var(--mu-shape-border) solid var(--stat-divider, transparent);
+  }
+
+  @container (width < 36rem) {
+    .fact:first-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @container (36rem <= width < 60rem) {
+    .fact:first-child {
+      grid-column: span 2;
+    }
+  }
+
+  .label {
+    --skeleton-inline-size: 60%;
+    --skeleton-block-size: 0.75rem;
+  }
+
+  .value {
+    --skeleton-inline-size: 80%;
+    --skeleton-block-size: 2rem;
+  }
+}

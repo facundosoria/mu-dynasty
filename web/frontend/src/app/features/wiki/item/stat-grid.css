@@ -1,0 +1,49 @@
+@layer components {
+  :host {
+    display: block;
+    container-type: inline-size;
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--mu-space-2);
+    padding: 0;
+  }
+
+  /* The height of a stat is held while a new value takes the place of the old one: a page
+     read at its very end would otherwise jump. */
+  li {
+    min-inline-size: 0;
+    min-block-size: calc(var(--mu-space-24) + var(--mu-space-2));
+    padding-block-end: var(--mu-space-2);
+    background: var(--mu-color-bg-surface);
+    border: var(--mu-shape-border) solid var(--mu-color-border-default);
+  }
+
+  li[data-emphasis='accent'] {
+    border-color: var(--mu-color-border-strong);
+  }
+
+  li[data-emphasis='highlight'] {
+    border-color: var(--mu-color-border-active);
+  }
+
+  mu-stat {
+    padding: var(--mu-space-3) var(--mu-space-3) var(--mu-space-1);
+  }
+
+  /* Its line is kept without a difference, so a level does not move what follows. */
+  .delta {
+    min-block-size: 1lh;
+    padding-inline: var(--mu-space-3);
+    color: var(--mu-color-text-success);
+    font-size: var(--mu-font-size-ui-sm);
+  }
+
+  @container (width >= 32rem) {
+    ul {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+}

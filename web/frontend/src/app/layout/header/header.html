@@ -1,0 +1,84 @@
+<header class="header">
+  <div class="mu-container bar">
+    <a
+      mu-link
+      variant="nav"
+      class="home"
+      routerLink="/"
+      aria-label="MU Dynasty · Reforge, inicio"
+      i18n-aria-label
+    >
+      <span class="brand">
+        @if (isHome()) {
+          <mu-logo variant="emblem" />
+        } @else {
+          <mu-logo class="brand-narrow" variant="emblem" />
+          <mu-logo class="brand-wide" variant="horizontal" />
+        }
+      </span>
+    </a>
+
+    <nav class="menu" aria-label="Principal" i18n-aria-label>
+      <ul class="menu-list" role="list">
+        @for (item of items; track item.path) {
+          <li>
+            <a
+              mu-link
+              variant="nav"
+              [routerLink]="item.path"
+              routerLinkActive
+              [ariaCurrentWhenActive]="'page'"
+              [routerLinkActiveOptions]="{ exact: item.path === '/' }"
+              >{{ item.label }}</a
+            >
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <div class="actions">
+      <button #searchButton type="button" class="search wide" (click)="openSearch(searchButton)">
+        <mu-icon name="search" />
+        <span class="search-text" i18n>Buscar</span>
+        <kbd class="search-key" aria-hidden="true" i18n>Ctrl K</kbd>
+      </button>
+      <a
+        mu-link
+        variant="nav"
+        class="sign-in wide"
+        routerLink="/acceder"
+        routerLinkActive
+        [ariaCurrentWhenActive]="'page'"
+        i18n
+        >Acceder</a
+      >
+      <a
+        mu-button
+        variant="glow"
+        class="signup"
+        routerLink="/registro"
+        routerLinkActive
+        [ariaCurrentWhenActive]="'page'"
+        i18n
+        >Crear cuenta</a
+      >
+      <button
+        #toggle
+        type="button"
+        class="toggle narrow"
+        aria-label="Menú"
+        i18n-aria-label
+        aria-controls="mu-menu"
+        [attr.aria-expanded]="menuOpen()"
+        (click)="openMenu(toggle)"
+      >
+        <mu-icon name="menu" />
+      </button>
+    </div>
+  </div>
+</header>
+<!-- The menu of narrow screens, with the dialog of the CDK behind it, is only downloaded when
+  the player reaches for its button: a pointer over it, the focus on it or the press itself. -->
+@defer (when menuOpen(); prefetch on hover(toggle)) {
+  <mu-mobile-drawer [(open)]="menuOpen" />
+}

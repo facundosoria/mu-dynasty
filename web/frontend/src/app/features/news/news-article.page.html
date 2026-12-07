@@ -1,0 +1,88 @@
+@if (note(); as note) {
+  <mu-breadcrumbs class="column" [items]="breadcrumbs(note)" />
+}
+<!-- The same heading in every state: the shell focuses it when the page is first drawn. -->
+<header class="column mu-stack">
+  @if (note(); as note) {
+    <mu-news-category [category]="note.category" />
+  }
+  <h1 class="title" [class.mu-sr-only]="!note() && !missing()">{{ heading() }}</h1>
+  @if (note(); as note) {
+    <p class="meta">
+      <time [attr.datetime]="note.publishedAt">{{ formatDate(note.publishedAt, 'long') }}</time>
+      <span aria-hidden="true">·</span>
+      <span i18n>{{ note.readingMinutes }} min de lectura</span>
+    </p>
+  }
+</header>
+@if (missing()) {
+  <p i18n>Esa noticia no existe o se quitó.</p>
+  <div class="mu-cluster">
+    <a mu-button variant="outline" routerLink="/noticias" i18n>Ver todas las noticias</a>
+    <a mu-link routerLink="/" i18n>Volver al inicio</a>
+  </div>
+} @else {
+  <mu-async-view [state]="state()" (retry)="article.reload()">
+    <ng-template [muReady]="state()" let-note>
+      <div class="mu-stack">
+        <article class="column mu-stack">
+          @if (note.cover) {
+            <mu-news-cover [cover]="note.cover" priority />
+          }
+          <mu-rich-text [html]="note.bodyHtml" />
+          @if (note.callToAction; as action) {
+            <p>
+              @if (internal(action.href); as target) {
+                <a mu-button [routerLink]="target">{{ action.label }}</a>
+              } @else {
+                <a
+                  mu-button
+                  [href]="action.href"
+                  target="_blank"
+                  [attr.rel]="'noopener noreferrer'"
+                  >{{ action.label }}</a
+                >
+              }
+            </p>
+          }
+          <mu-news-share [title]="note.title" [summary]="note.excerpt" [url]="canonical()" />
+        </article>
+
+        @if (note.related.length > 0) {
+          <!--
+            Also when the browser rests: loaded only on sight, they would appear behind the
+            focus of whoever tabs down to the link that follows them.
+          -->
+          @defer (on viewport; on idle) {
+            <section class="related mu-stack">
+              <mu-section-header i18n-title title="Notas relacionadas" [level]="2" />
+              <ul class="mu-grid-auto" role="list">
+                @for (other of note.related; track other.slug) {
+                  <li class="cell">
+                    <mu-news-card [article]="other" variant="compact" [headingLevel]="3" />
+                  </li>
+                }
+              </ul>
+            </section>
+          } @placeholder {
+            <div class="related related-pending"></div>
+          }
+        }
+
+        <p>
+          <a mu-link variant="accent" routerLink="/noticias" i18n>Volver a noticias</a>
+        </p>
+      </div>
+    </ng-template>
+
+    <ng-template muLoading>
+      <div class="column mu-stack">
+        <span class="mu-sr-only" role="status" i18n>Cargando la noticia</span>
+        <mu-skeleton class="skeleton-category" />
+        <mu-skeleton class="skeleton-title" lines="2" />
+        <div class="skeleton-cover"><mu-skeleton shape="block" /></div>
+        <mu-skeleton lines="8" />
+      </div>
+    </ng-template>
+  </mu-async-view>
+}

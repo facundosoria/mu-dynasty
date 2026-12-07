@@ -1,0 +1,48 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests", "docker:pinDigests"],
+  "baseBranchPatterns": ["tema/web"],
+  "includePaths": [
+    "web/**",
+    ".github/workflows/web-*.yml"
+  ],
+  "timezone": "America/Argentina/Buenos_Aires",
+  "schedule": ["before 6am on monday"],
+  "minimumReleaseAge": "14 days",
+  "vulnerabilityAlerts": {
+    "schedule": ["at any time"],
+    "minimumReleaseAge": null
+  },
+  "osvVulnerabilityAlerts": true,
+  "packageRules": [
+    {
+      "groupName": "Angular",
+      "matchPackageNames": [
+        "@angular/**",
+        "@angular-eslint/**",
+        "angular-eslint",
+        "@ngrx/**",
+        "typescript"
+      ]
+    },
+    {
+      "groupName": "GitHub Actions",
+      "matchManagers": ["github-actions"]
+    },
+    {
+      "groupName": "container images",
+      "matchDatasources": ["docker"]
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Tool images that the security workflow runs with docker",
+      "managerFilePatterns": ["/^\\.github/workflows/web-[^/]+\\.yml$/"],
+      "matchStrings": [
+        "_IMAGE: (?<depName>[^\\s:@]+):(?<currentValue>[^\\s@]+)@(?<currentDigest>sha256:[a-f0-9]{64})"
+      ],
+      "datasourceTemplate": "docker"
+    }
+  ]
+}

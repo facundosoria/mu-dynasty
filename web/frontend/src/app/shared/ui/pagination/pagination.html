@@ -1,0 +1,47 @@
+@if (totalPages() > 1) {
+  <nav [attr.aria-label]="label()">
+    <ul class="pagination" role="list">
+      <li>
+        <button
+          type="button"
+          class="mu-quiet-button mu-quiet-button-icon"
+          aria-label="Página anterior"
+          i18n-aria-label
+          [attr.aria-disabled]="page() <= 1"
+          (click)="go(page() - 1)"
+        >
+          <mu-icon class="pagination__previous" name="chevron-right" size="sm" />
+        </button>
+      </li>
+      @for (item of items(); track item) {
+        <li>
+          @if (item === 'gap-start' || item === 'gap-end') {
+            <span class="pagination__gap" aria-hidden="true">…</span>
+          } @else {
+            <button
+              type="button"
+              class="mu-quiet-button"
+              [attr.aria-label]="name(item)"
+              [attr.aria-current]="item === page() ? 'page' : null"
+              (click)="go(item)"
+            >
+              {{ format(item) }}
+            </button>
+          }
+        </li>
+      }
+      <li>
+        <button
+          type="button"
+          class="mu-quiet-button mu-quiet-button-icon"
+          aria-label="Página siguiente"
+          i18n-aria-label
+          [attr.aria-disabled]="page() >= totalPages()"
+          (click)="go(page() + 1)"
+        >
+          <mu-icon name="chevron-right" size="sm" />
+        </button>
+      </li>
+    </ul>
+  </nav>
+}

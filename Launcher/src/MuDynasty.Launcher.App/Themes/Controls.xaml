@@ -1,0 +1,546 @@
+<!-- Styles of Velo de Umbra. Every color, size and space comes from Umbra.xaml. -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:c="clr-namespace:MuDynasty.Launcher.App.Controls"
+                    xmlns:res="clr-namespace:MuDynasty.Launcher.App.Resources">
+
+  <c:PresenceConverter x:Key="Umbra.Presence" />
+
+  <!-- The bar draws itself; the look of Windows must not cover it. -->
+  <Style TargetType="c:UmbraProgressBar">
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="c:UmbraProgressBar" />
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style x:Key="Umbra.Focus">
+    <Setter Property="Control.Template">
+      <Setter.Value>
+        <ControlTemplate>
+          <Rectangle Margin="-3" Stroke="{StaticResource Umbra.Brush.Amethyst}" StrokeThickness="2" />
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- The main button: silver, cut corners, amethyst light inside. Tag holds the second line. -->
+  <Style x:Key="Umbra.Cta" TargetType="Button">
+    <Setter Property="FontFamily" Value="{StaticResource Umbra.Font.Body}" />
+    <Setter Property="Foreground" Value="{StaticResource Umbra.Brush.Obsidian}" />
+    <Setter Property="FocusVisualStyle" Value="{StaticResource Umbra.Focus}" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <c:CutCornerBorder x:Name="Face"
+                             Cut="{StaticResource Umbra.Cut.Button}"
+                             Background="{StaticResource Umbra.Gradient.Button}"
+                             InnerGlow="{StaticResource Umbra.Amethyst}"
+                             InnerGlowSize="9">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="{StaticResource Umbra.Space.ContentNudge}">
+              <c:SpacedText x:Name="Label"
+                            HorizontalAlignment="Center"
+                            Text="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}"
+                            FontSize="{StaticResource Umbra.Text.Button}"
+                            FontWeight="SemiBold"
+                            Tracking="{StaticResource Umbra.Tracking.Button}" />
+              <c:SpacedText HorizontalAlignment="Center"
+                            Text="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}"
+                            Visibility="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Umbra.Presence}}"
+                            FontSize="{StaticResource Umbra.Text.Caption}"
+                            FontWeight="SemiBold"
+                            Tracking="{StaticResource Umbra.Tracking.ButtonSub}" />
+            </StackPanel>
+          </c:CutCornerBorder>
+          <ControlTemplate.Triggers>
+            <DataTrigger Binding="{Binding State.ButtonLong}" Value="True">
+              <Setter TargetName="Label" Property="FontSize" Value="{StaticResource Umbra.Text.ButtonLong}" />
+              <Setter TargetName="Label" Property="Tracking" Value="{StaticResource Umbra.Tracking.ButtonLong}" />
+            </DataTrigger>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Face" Property="InnerGlowSize" Value="14" />
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+              <Setter TargetName="Face" Property="RenderTransform">
+                <Setter.Value>
+                  <TranslateTransform Y="1" />
+                </Setter.Value>
+              </Setter>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="Foreground" Value="{StaticResource Umbra.Brush.MistSoft}" />
+              <Setter Property="Cursor" Value="Arrow" />
+              <Setter TargetName="Face" Property="Background" Value="{StaticResource Umbra.Brush.Ink}" />
+              <Setter TargetName="Face" Property="BorderBrush" Value="{StaticResource Umbra.Brush.BorderStrong}" />
+              <Setter TargetName="Face" Property="BorderThickness" Value="1" />
+              <Setter TargetName="Face" Property="InnerGlow" Value="{StaticResource Umbra.GlowInner}" />
+              <Setter TargetName="Face" Property="InnerGlowSize" Value="14" />
+              <Setter TargetName="Label" Property="FontSize" Value="{StaticResource Umbra.Text.ButtonDisabled}" />
+              <Setter TargetName="Label" Property="Tracking" Value="{StaticResource Umbra.Tracking.ButtonLong}" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- Links of the footer: spaced capitals. -->
+  <Style x:Key="Umbra.FooterLink" TargetType="Button">
+    <Setter Property="FontFamily" Value="{StaticResource Umbra.Font.Body}" />
+    <Setter Property="FontSize" Value="{StaticResource Umbra.Text.Caption}" />
+    <Setter Property="Foreground" Value="{StaticResource Umbra.Brush.MistSoft}" />
+    <Setter Property="Padding" Value="{StaticResource Umbra.Space.FooterLink}" />
+    <Setter Property="FocusVisualStyle" Value="{StaticResource Umbra.Focus}" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Border Background="{StaticResource Umbra.Brush.Transparent}" Padding="{TemplateBinding Padding}">
+            <c:SpacedText Text="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}"
+                          Tracking="{StaticResource Umbra.Tracking.Footer}" />
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <Trigger Property="IsMouseOver" Value="True">
+        <Setter Property="Foreground" Value="{StaticResource Umbra.Brush.WhiteViolet}" />
+      </Trigger>
+      <Trigger Property="IsEnabled" Value="False">
+        <Setter Property="Opacity" Value="0.4" />
+        <Setter Property="Cursor" Value="Arrow" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+
+  <Style x:Key="Umbra.TextLink" TargetType="Button">
+    <Setter Property="FontFamily" Value="{StaticResource Umbra.Font.Body}" />
+    <Setter Property="FontSize" Value="{StaticResource Umbra.Text.Small}" />
+    <Setter Property="Foreground" Value="{StaticResource Umbra.Brush.AmethystLight}" />
+    <Setter Property="FocusVisualStyle" Value="{StaticResource Umbra.Focus}" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Border Background="{StaticResource Umbra.Brush.Transparent}">
+            <TextBlock Text="{TemplateBinding Content}" TextDecorations="Underline" />
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <Trigger Property="IsMouseOver" Value="True">
+        <Setter Property="Foreground" Value="{StaticResource Umbra.Brush.WhiteViolet}" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+
+  <!-- Minimize and close. Content is the geometry of the glyph. -->
+  <Style x:Key="Umbra.WindowButton" TargetType="Button">
+    <Setter Property="Width" Value="{StaticResource Umbra.Size.ControlWidth}" />
+    <Setter Property="Height" Value="{StaticResource Umbra.Size.ControlHeight}" />
+    <Setter Property="Background" Value="{StaticResource Umbra.Brush.ControlBack}" />
+    <Setter Property="Foreground" Value="{StaticResource Umbra.Brush.MistSoft}" />
+    <Setter Property="FocusVisualStyle" Value="{StaticResource Umbra.Focus}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Border Background="{TemplateBinding Background}">
+            <Path Data="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}"
+                  Width="{StaticResource Umbra.Size.ControlGlyph}"
+                  Height="{StaticResource Umbra.Size.ControlGlyph}"
+                  HorizontalAlignment="Center"
+                  VerticalAlignment="Center"
+                  Stroke="{TemplateBinding Foreground}"
+                  StrokeThickness="1.4" />
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <Trigger Property="IsMouseOver" Value="True">
+        <Setter Property="Background" Value="{StaticResource Umbra.Brush.BorderDefault}" />
+        <Setter Property="Foreground" Value="{StaticResource Umbra.Brush.WhiteViolet}" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+
+  <Style x:Key="Umbra.CloseButton" TargetType="Button" BasedOn="{StaticResource Umbra.WindowButton}">
+    <Style.Triggers>
+      <Trigger Property="IsMouseOver" Value="True">
+        <Setter Property="Background" Value="{StaticResource Umbra.Brush.Rose}" />
+        <Setter Property="Foreground" Value="{StaticResource Umbra.Brush.MetalWhite}" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+
+  <!-- Buttons of the panels. -->
+  <Style x:Key="Umbra.Button" TargetType="Button">
+    <Setter Property="Height" Value="{StaticResource Umbra.Size.ActionHeight}" />
+    <Setter Property="Padding" Value="{StaticResource Umbra.Space.Action}" />
+    <Setter Property="FontSize" Value="{StaticResource Umbra.Text.Small}" />
+    <Setter Property="Foreground" Value="{StaticResource Umbra.Brush.Mist}" />
+    <Setter Property="Background" Value="{StaticResource Umbra.Brush.Transparent}" />
+    <Setter Property="BorderBrush" Value="{StaticResource Umbra.Brush.BorderControl}" />
+    <Setter Property="FocusVisualStyle" Value="{StaticResource Umbra.Focus}" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <c:CutCornerBorder x:Name="Face"
+                             Background="{TemplateBinding Background}"
+                             BorderBrush="{TemplateBinding BorderBrush}"
+                             BorderThickness="1"
+                             InnerGlow="{StaticResource Umbra.GlowInner}">
+            <c:SpacedText HorizontalAlignment="Center"
+                          VerticalAlignment="Center"
+                          Margin="{TemplateBinding Padding}"
+                          Text="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}"
+                          FontWeight="SemiBold"
+                          Tracking="{StaticResource Umbra.Tracking.Action}" />
+          </c:CutCornerBorder>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Face" Property="InnerGlowSize" Value="10" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <Trigger Property="IsEnabled" Value="False">
+        <Setter Property="Opacity" Value="0.4" />
+        <Setter Property="Cursor" Value="Arrow" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+
+  <Style x:Key="Umbra.Button.Primary" TargetType="Button" BasedOn="{StaticResource Umbra.Button}">
+    <Setter Property="Foreground" Value="{StaticResource Umbra.Brush.Obsidian}" />
+    <Setter Property="Background" Value="{StaticResource Umbra.Gradient.Button}" />
+    <Setter Property="BorderBrush" Value="{StaticResource Umbra.Brush.Amethyst}" />
+  </Style>
+
+  <Style x:Key="Umbra.Button.Danger" TargetType="Button" BasedOn="{StaticResource Umbra.Button}">
+    <Setter Property="Height" Value="{StaticResource Umbra.Size.DangerHeight}" />
+    <Setter Property="Padding" Value="{StaticResource Umbra.Space.Danger}" />
+    <Setter Property="Foreground" Value="{StaticResource Umbra.Brush.RoseLight}" />
+    <Setter Property="BorderBrush" Value="{StaticResource Umbra.Brush.Rose}" />
+    <Style.Triggers>
+      <Trigger Property="IsMouseOver" Value="True">
+        <Setter Property="Background" Value="{StaticResource Umbra.Brush.RoseWash}" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+
+  <!-- One half of a two way choice. -->
+  <Style x:Key="Umbra.Segment" TargetType="RadioButton">
+    <Setter Property="Height" Value="{StaticResource Umbra.Size.FieldHeight}" />
+    <Setter Property="FontSize" Value="{StaticResource Umbra.Text.Small}" />
+    <Setter Property="Foreground" Value="{StaticResource Umbra.Brush.MistSoft}" />
+    <Setter Property="FocusVisualStyle" Value="{StaticResource Umbra.Focus}" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="RadioButton">
+          <c:CutCornerBorder x:Name="Face"
+                             Background="{StaticResource Umbra.Brush.Obsidian}"
+                             BorderBrush="{StaticResource Umbra.Brush.BorderControl}"
+                             BorderThickness="1"
+                             InnerGlow="{StaticResource Umbra.GlowInner}">
+            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{StaticResource Umbra.Space.ContentNudge}" />
+          </c:CutCornerBorder>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsChecked" Value="True">
+              <Setter TargetName="Face" Property="Background" Value="{StaticResource Umbra.Brush.VioletDeep}" />
+              <Setter TargetName="Face" Property="BorderBrush" Value="{StaticResource Umbra.Brush.Amethyst}" />
+              <Setter TargetName="Face" Property="InnerGlowSize" Value="10" />
+              <Setter Property="Foreground" Value="{StaticResource Umbra.Brush.WhiteViolet}" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="Opacity" Value="0.4" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style x:Key="Umbra.ComboItem" TargetType="ComboBoxItem">
+    <Setter Property="Foreground" Value="{StaticResource Umbra.Brush.Mist}" />
+    <Setter Property="Padding" Value="{StaticResource Umbra.Space.ComboItem}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ComboBoxItem">
+          <Border x:Name="Row" Background="{StaticResource Umbra.Brush.Obsidian}" Padding="{TemplateBinding Padding}">
+            <ContentPresenter />
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsHighlighted" Value="True">
+              <Setter TargetName="Row" Property="Background" Value="{StaticResource Umbra.Brush.VioletDeep}" />
+              <Setter Property="Foreground" Value="{StaticResource Umbra.Brush.WhiteViolet}" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style x:Key="Umbra.Combo" TargetType="ComboBox">
+    <Setter Property="Height" Value="{StaticResource Umbra.Size.FieldHeight}" />
+    <Setter Property="FontSize" Value="{StaticResource Umbra.Text.Body}" />
+    <Setter Property="Foreground" Value="{StaticResource Umbra.Brush.Mist}" />
+    <Setter Property="ItemContainerStyle" Value="{StaticResource Umbra.ComboItem}" />
+    <Setter Property="FocusVisualStyle" Value="{StaticResource Umbra.Focus}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ComboBox">
+          <Grid>
+            <ToggleButton IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                          Focusable="False"
+                          ClickMode="Press">
+              <ToggleButton.Template>
+                <ControlTemplate TargetType="ToggleButton">
+                  <Border Background="{StaticResource Umbra.Brush.Obsidian}"
+                          BorderBrush="{StaticResource Umbra.Brush.BorderControl}"
+                          BorderThickness="1">
+                    <Path Data="M0,0 L4,4 L8,0"
+                          HorizontalAlignment="Right"
+                          VerticalAlignment="Center"
+                          Margin="{StaticResource Umbra.Space.Right12}"
+                          Stroke="{StaticResource Umbra.Brush.Mist}"
+                          StrokeThickness="1.6" />
+                  </Border>
+                </ControlTemplate>
+              </ToggleButton.Template>
+            </ToggleButton>
+            <ContentPresenter Content="{TemplateBinding SelectionBoxItem}"
+                              Margin="{StaticResource Umbra.Space.Field}"
+                              VerticalAlignment="Center"
+                              IsHitTestVisible="False" />
+            <Popup x:Name="PART_Popup"
+                   IsOpen="{TemplateBinding IsDropDownOpen}"
+                   Placement="Bottom"
+                   AllowsTransparency="True"
+                   Focusable="False">
+              <Border MinWidth="{TemplateBinding ActualWidth}"
+                      MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                      Background="{StaticResource Umbra.Brush.Obsidian}"
+                      BorderBrush="{StaticResource Umbra.Brush.BorderControl}"
+                      BorderThickness="1"
+                      TextElement.FontFamily="{StaticResource Umbra.Font.Body}">
+                <ScrollViewer>
+                  <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained" />
+                </ScrollViewer>
+              </Border>
+            </Popup>
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="Opacity" Value="0.4" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style x:Key="Umbra.SliderPart" TargetType="RepeatButton">
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="Background" Value="{StaticResource Umbra.Brush.VioletDeep}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="RepeatButton">
+          <Border Background="{StaticResource Umbra.Brush.Transparent}">
+            <Rectangle Height="{StaticResource Umbra.Size.SliderTrack}" Fill="{TemplateBinding Background}" />
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style x:Key="Umbra.Slider" TargetType="Slider">
+    <Setter Property="Height" Value="{StaticResource Umbra.Size.SliderHeight}" />
+    <Setter Property="Minimum" Value="0" />
+    <Setter Property="Maximum" Value="10" />
+    <Setter Property="IsSnapToTickEnabled" Value="True" />
+    <Setter Property="TickFrequency" Value="1" />
+    <Setter Property="SmallChange" Value="1" />
+    <Setter Property="LargeChange" Value="2" />
+    <Setter Property="IsMoveToPointEnabled" Value="True" />
+    <Setter Property="FocusVisualStyle" Value="{StaticResource Umbra.Focus}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Slider">
+          <Track x:Name="PART_Track">
+            <Track.DecreaseRepeatButton>
+              <RepeatButton Command="Slider.DecreaseLarge"
+                            Style="{StaticResource Umbra.SliderPart}"
+                            Background="{StaticResource Umbra.Gradient.Progress}" />
+            </Track.DecreaseRepeatButton>
+            <Track.IncreaseRepeatButton>
+              <RepeatButton Command="Slider.IncreaseLarge" Style="{StaticResource Umbra.SliderPart}" />
+            </Track.IncreaseRepeatButton>
+            <Track.Thumb>
+              <Thumb Width="{StaticResource Umbra.Size.SliderThumb}">
+                <Thumb.Template>
+                  <ControlTemplate TargetType="Thumb">
+                    <Path Data="M6,0 L12,5.4 V12.6 L6,18 L0,12.6 V5.4 Z" Fill="{StaticResource Umbra.Brush.Silver}" />
+                  </ControlTemplate>
+                </Thumb.Template>
+              </Thumb>
+            </Track.Thumb>
+          </Track>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="Opacity" Value="0.4" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style x:Key="Umbra.Switch" TargetType="CheckBox">
+    <Setter Property="FontSize" Value="{StaticResource Umbra.Text.Body}" />
+    <Setter Property="Foreground" Value="{StaticResource Umbra.Brush.Mist}" />
+    <Setter Property="FocusVisualStyle" Value="{StaticResource Umbra.Focus}" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="CheckBox">
+          <DockPanel Background="{StaticResource Umbra.Brush.Transparent}">
+            <Border x:Name="Rail"
+                    DockPanel.Dock="Right"
+                    Width="{StaticResource Umbra.Size.SwitchWidth}"
+                    Height="{StaticResource Umbra.Size.SwitchHeight}"
+                    Background="{StaticResource Umbra.Brush.Obsidian}"
+                    BorderBrush="{StaticResource Umbra.Brush.BorderControl}"
+                    BorderThickness="1">
+              <Rectangle x:Name="Knob"
+                         Width="{StaticResource Umbra.Size.SwitchKnob}"
+                         Height="{StaticResource Umbra.Size.SwitchKnob}"
+                         Margin="3,0"
+                         HorizontalAlignment="Left"
+                         Fill="{StaticResource Umbra.Brush.MistSoft}" />
+            </Border>
+            <ContentPresenter VerticalAlignment="Center" />
+          </DockPanel>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsChecked" Value="True">
+              <Setter TargetName="Rail" Property="Background" Value="{StaticResource Umbra.Brush.VioletMid}" />
+              <Setter TargetName="Rail" Property="BorderBrush" Value="{StaticResource Umbra.Brush.Amethyst}" />
+              <Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right" />
+              <Setter TargetName="Knob" Property="Fill" Value="{StaticResource Umbra.Brush.WhiteViolet}" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style x:Key="Umbra.ScrollThumb" TargetType="Thumb">
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Thumb">
+          <Rectangle Fill="{StaticResource Umbra.Brush.Violet}" />
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style TargetType="ScrollBar">
+    <Setter Property="Width" Value="{StaticResource Umbra.Size.ScrollBar}" />
+    <Setter Property="MinWidth" Value="{StaticResource Umbra.Size.ScrollBar}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ScrollBar">
+          <Track x:Name="PART_Track" IsDirectionReversed="True">
+            <Track.Thumb>
+              <Thumb Style="{StaticResource Umbra.ScrollThumb}" />
+            </Track.Thumb>
+          </Track>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- Texts of the panels. -->
+  <Style x:Key="Umbra.FieldLabel" TargetType="TextBlock">
+    <Setter Property="FontSize" Value="{StaticResource Umbra.Text.Small}" />
+    <Setter Property="Foreground" Value="{StaticResource Umbra.Brush.MistSoft}" />
+    <Setter Property="Margin" Value="{StaticResource Umbra.Space.Bottom4}" />
+  </Style>
+
+  <Style x:Key="Umbra.Lead" TargetType="TextBlock">
+    <Setter Property="FontSize" Value="{StaticResource Umbra.Text.Body}" />
+    <Setter Property="Foreground" Value="{StaticResource Umbra.Brush.Mist}" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+    <Setter Property="LineHeight" Value="{StaticResource Umbra.Size.LeadLine}" />
+    <Setter Property="LineStackingStrategy" Value="BlockLineHeight" />
+    <Setter Property="MaxWidth" Value="{StaticResource Umbra.Size.LeadWidth}" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="Margin" Value="{StaticResource Umbra.Space.Top6}" />
+  </Style>
+
+  <Style x:Key="Umbra.Hint" TargetType="TextBlock">
+    <Setter Property="FontSize" Value="{StaticResource Umbra.Text.Caption}" />
+    <Setter Property="Foreground" Value="{StaticResource Umbra.Brush.MistSoft}" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+    <Setter Property="MaxWidth" Value="{StaticResource Umbra.Size.HintWidth}" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+
+  <Style x:Key="Umbra.GroupTitle" TargetType="c:SpacedText">
+    <Setter Property="FontSize" Value="{StaticResource Umbra.Text.Caption}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{StaticResource Umbra.Brush.Amethyst}" />
+    <Setter Property="Tracking" Value="{StaticResource Umbra.Tracking.Group}" />
+    <Setter Property="Margin" Value="{StaticResource Umbra.Space.Bottom10}" />
+  </Style>
+
+  <!-- The frame which the settings, review and details windows share. -->
+  <Style x:Key="Umbra.PanelWindow" TargetType="Window">
+    <Setter Property="FontFamily" Value="{StaticResource Umbra.Font.Body}" />
+    <Setter Property="Foreground" Value="{StaticResource Umbra.Brush.Mist}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Window">
+          <Grid Width="{StaticResource Umbra.Size.PanelWidth}" Height="{StaticResource Umbra.Size.PanelHeight}">
+            <c:CutCornerBorder Cut="{StaticResource Umbra.Cut.Panel}" Background="{StaticResource Umbra.Gradient.PanelBorder}">
+              <Border Padding="{StaticResource Umbra.Space.Border1}">
+                <c:CutCornerBorder Cut="{StaticResource Umbra.Cut.PanelBody}" Background="{StaticResource Umbra.Brush.Night}">
+                  <Grid Background="{StaticResource Umbra.Gradient.PanelGlow}">
+                    <DockPanel Margin="{StaticResource Umbra.Space.PanelBody}">
+                      <c:SpacedText DockPanel.Dock="Top"
+                                    HorizontalAlignment="Left"
+                                    Uppercase="False"
+                                    Text="{TemplateBinding Title}"
+                                    FontFamily="{StaticResource Umbra.Font.Display}"
+                                    FontWeight="Bold"
+                                    FontSize="{StaticResource Umbra.Text.PanelTitle}"
+                                    Foreground="{StaticResource Umbra.Brush.Silver}" />
+                      <ContentPresenter />
+                    </DockPanel>
+                    <Button HorizontalAlignment="Right"
+                            VerticalAlignment="Top"
+                            Margin="{StaticResource Umbra.Space.PanelClose}"
+                            Style="{StaticResource Umbra.WindowButton}"
+                            Background="{StaticResource Umbra.Brush.Transparent}"
+                            Command="ApplicationCommands.Close"
+                            AutomationProperties.Name="{x:Static res:Strings.Close}"
+                            TabIndex="100"
+                            Content="M1.5,1.5 L10.5,10.5 M10.5,1.5 L1.5,10.5" />
+                  </Grid>
+                </c:CutCornerBorder>
+              </Border>
+            </c:CutCornerBorder>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+</ResourceDictionary>

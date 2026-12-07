@@ -1,0 +1,37 @@
+<section class="mu-container mu-section block mu-reveal" [attr.data-reveal]="'rise'">
+  <mu-section-header title="Ranking" i18n-title>
+    <a muSectionAction mu-link variant="accent" routerLink="/ranking" i18n>Ver ranking</a>
+  </mu-section-header>
+  <div class="columns">
+    <div class="grid">
+      <mu-panel class="column">
+        <h3 i18n>Personajes</h3>
+        <mu-async-view
+          [state]="characterState()"
+          [errorTitle]="errorTitle"
+          (retry)="characters.reload()"
+        >
+          <ng-template [muReady]="characterState()" let-page>
+            <mu-ranking-list [kind]="'characters'" [entries]="page.items" />
+          </ng-template>
+          <ng-template muLoading>
+            <mu-ranking-list-skeleton [count]="charactersCount" />
+          </ng-template>
+          <ng-template muEmpty>
+            <p class="empty" i18n>Todavía no hay personajes en el ranking</p>
+          </ng-template>
+        </mu-async-view>
+      </mu-panel>
+      <mu-panel class="column">
+        <h3 i18n>Guilds</h3>
+        <mu-async-view [state]="guildState()" [errorTitle]="errorTitle" (retry)="guilds.reload()">
+          <ng-template [muReady]="guildState()" let-page>
+            <mu-ranking-list [kind]="'guilds'" [entries]="page.items" />
+          </ng-template>
+          <ng-template muLoading><mu-ranking-list-skeleton [count]="guildsCount" /></ng-template>
+          <ng-template muEmpty><p class="empty" i18n>Todavía no hay guilds</p></ng-template>
+        </mu-async-view>
+      </mu-panel>
+    </div>
+  </div>
+</section>

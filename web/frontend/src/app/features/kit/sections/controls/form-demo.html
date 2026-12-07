@@ -1,0 +1,37 @@
+<h3 id="controles-formulario" i18n>Formulario de ejemplo</h3>
+<form class="demo demo__form" [attr.aria-labelledby]="'controles-formulario'" [formRoot]="account">
+  <mu-field
+    label="Usuario"
+    i18n-label
+    hint="«ocupado» simula un rechazo del servidor."
+    i18n-hint
+    [error]="errorOf(account.name)"
+    [required]="true"
+  >
+    <input muInput autocomplete="username" [formField]="account.name" />
+  </mu-field>
+  <mu-field label="Contraseña" i18n-label [error]="errorOf(account.password)" [required]="true">
+    <mu-password-input autocomplete="new-password" [formField]="account.password" />
+  </mu-field>
+  <mu-strength-meter [score]="score()" [label]="strength()" />
+  <mu-field label="Reglas" i18n-label [error]="errorOf(account.terms)" [required]="true">
+    <mu-checkbox [formField]="account.terms">
+      <ng-container i18n>Acepto las reglas del servidor</ng-container>
+    </mu-checkbox>
+  </mu-field>
+  <mu-field label="Mundo" i18n-label [error]="errorOf(account.world)" [required]="true">
+    <select muSelect [formField]="account.world">
+      <option value="" i18n>Elegí un mundo</option>
+      <option value="lorencia" i18n>Lorencia</option>
+      <option value="noria" i18n>Noria</option>
+    </select>
+  </mu-field>
+  <div class="demo__row">
+    <button type="submit" class="mu-quiet-button" i18n>Enviar</button>
+    <p role="status">
+      @if (accepted()) {
+        <ng-container i18n>Formulario válido.</ng-container>
+      }
+    </p>
+  </div>
+</form>

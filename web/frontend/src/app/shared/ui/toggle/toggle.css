@@ -1,0 +1,18 @@
+@layer components {
+  /* Off, the border is what shows the state of the control (WCAG 1.4.11). */
+  :host([aria-pressed='false']) {
+    border-color: var(--mu-color-border-control);
+  }
+
+  .toggle__mark {
+    inline-size: var(--mu-space-2);
+    block-size: var(--mu-space-2);
+    border: var(--mu-shape-border) solid currentcolor;
+    rotate: 45deg;
+  }
+
+  :host([aria-pressed='true']) .toggle__mark {
+    background: var(--mu-color-border-active);
+    border-color: var(--mu-color-border-active);
+  }
+}

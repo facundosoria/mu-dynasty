@@ -1,0 +1,9 @@
+<div #slot class="turnstile__slot"></div>
+@if (failed()) {
+  <p class="turnstile__failure" role="alert">
+    <ng-container i18n>No pudimos cargar la verificación.</ng-container>
+    <button mu-button type="button" variant="quiet" size="sm" (click)="mount()" i18n>
+      Reintentar
+    </button>
+  </p>
+}

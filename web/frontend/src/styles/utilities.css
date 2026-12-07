@@ -1,0 +1,55 @@
+/* Single purpose classes: layout and the three silhouettes (05-sistema-de-diseno.md). */
+@layer utilities {
+  .mu-container {
+    inline-size: 100%;
+    max-inline-size: calc(var(--mu-size-content) + 2 * var(--mu-size-gutter));
+    margin-inline: auto;
+    padding-inline: max(var(--mu-size-gutter), env(safe-area-inset-left))
+      max(var(--mu-size-gutter), env(safe-area-inset-right));
+  }
+
+  .mu-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--stack-gap, var(--mu-space-4));
+  }
+
+  .mu-cluster {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--cluster-gap, var(--mu-space-4));
+  }
+
+  .mu-grid-auto {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(var(--grid-min, 18rem), 100%), 1fr));
+    gap: var(--mu-space-4);
+  }
+
+  .mu-section {
+    padding-block: var(--mu-size-section-gap);
+  }
+
+  /* Parallelogram: buttons. */
+  .mu-cut-slant {
+    clip-path: polygon(var(--cut) 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%);
+  }
+
+  /* Top right corner: cards. */
+  .mu-cut-corner {
+    clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+  }
+
+  /* Two opposite corners: cells. */
+  .mu-cut-facet {
+    clip-path: polygon(
+      0 0,
+      calc(100% - var(--cut)) 0,
+      100% var(--cut),
+      100% 100%,
+      var(--cut) 100%,
+      0 calc(100% - var(--cut))
+    );
+  }
+}

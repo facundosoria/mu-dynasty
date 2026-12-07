@@ -1,0 +1,14 @@
+@layer components {
+  .search {
+    max-inline-size: var(--mu-size-prose);
+  }
+
+  .field {
+    flex: 1;
+    min-inline-size: min(18rem, 100%);
+  }
+
+  .ways {
+    margin-block-start: var(--mu-space-4);
+  }
+}

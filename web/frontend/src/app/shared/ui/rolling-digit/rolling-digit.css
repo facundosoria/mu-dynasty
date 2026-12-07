@@ -1,0 +1,36 @@
+/* The slide lives here until the shared motion classes of `shared/motion` replace it. */
+@layer components {
+  :host {
+    display: inline-block;
+    overflow: hidden;
+
+    /* The advance of a tabular figure of the display face; `ch` measures a wider zero. */
+    inline-size: 0.9ch;
+    block-size: 1em;
+    line-height: 1;
+    text-align: center;
+  }
+
+  .strip,
+  .face {
+    display: block;
+    block-size: 1em;
+  }
+
+  /* At rest the strip shows its last face, with or without the animation. */
+  .strip.is-rolling {
+    transform: translateY(-1em);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .strip.is-rolling {
+      animation: roll var(--mu-duration-quick) var(--mu-ease-out-soft);
+    }
+  }
+
+  @keyframes roll {
+    from {
+      transform: translateY(0);
+    }
+  }
+}

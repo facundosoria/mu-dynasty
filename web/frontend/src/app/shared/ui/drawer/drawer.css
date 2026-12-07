@@ -1,0 +1,14 @@
+@layer components {
+  .drawer__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--mu-space-4);
+    margin-block-end: var(--mu-space-4);
+  }
+
+  /* Without text, the border is what shows where the button is. */
+  .drawer__close {
+    border: var(--mu-shape-border) solid var(--mu-color-border-control);
+  }
+}

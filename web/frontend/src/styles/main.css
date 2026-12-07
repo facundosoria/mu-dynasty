@@ -1,0 +1,9 @@
+/* Global styles entry point. The layer order is declared here, and only here. */
+@layer tokens, reset, base, motion, components, utilities;
+
+@import url('./tokens.generated.css');
+@import url('./reset.css');
+@import url('./fonts.css');
+@import url('./base.css');
+@import url('./motion.css');
+@import url('./utilities.css');

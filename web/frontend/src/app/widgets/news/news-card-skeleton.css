@@ -1,0 +1,63 @@
+/* The measures follow the card: padding, gap and the 16:9 of its cover. */
+@layer components {
+  :host {
+    --grid-min: 20rem;
+
+    display: block;
+  }
+
+  /* The class of the host brings the grid; the stack is for the other variants. */
+  :host(:not([data-variant='default'])) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mu-space-4);
+  }
+
+  .card {
+    padding: 1.625rem;
+    border: var(--mu-shape-border) solid var(--mu-color-border-default);
+    background: var(--mu-color-bg-surface);
+    container-type: inline-size;
+  }
+
+  .box {
+    display: grid;
+    gap: 0.625rem;
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+
+  .cover {
+    aspect-ratio: 16 / 9;
+
+    --skeleton-block-size: 56.25cqi;
+  }
+
+  .category {
+    --skeleton-inline-size: 7rem;
+    --skeleton-block-size: 1.5rem;
+  }
+
+  .title {
+    --skeleton-block-size: var(--mu-space-8);
+  }
+
+  .date {
+    --skeleton-inline-size: 9rem;
+  }
+
+  @container (width >= 40rem) {
+    :host([data-variant='featured']) .box {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      column-gap: var(--mu-space-6);
+    }
+
+    :host([data-variant='featured']) .cover {
+      --skeleton-block-size: 33cqi;
+    }
+  }
+}

@@ -1,0 +1,80 @@
+# Lint rules of the contract: spectral:oas plus the project rules of
+# docs/architecture/04-contrato.md §8.
+extends: spectral:oas
+
+functions:
+  - noDuplicateEnums
+  - allPropertiesRequired
+
+rules:
+  mu-operation-id-camel:
+    description: operationId is camelCase and starts with get, list or create.
+    severity: error
+    given: $.paths[*][get,put,post,delete,patch].operationId
+    then:
+      function: pattern
+      functionOptions:
+        match: '^(get|list|create)[A-Z][A-Za-z0-9]*$'
+
+  mu-paths-kebab:
+    description: Path segments are lower case words joined by hyphens.
+    severity: error
+    given: $.paths[*]~
+    then:
+      function: pattern
+      functionOptions:
+        match: '^(/([a-z0-9]+(-[a-z0-9]+)*|\{[a-zA-Z]+\}))+$'
+
+  mu-properties-camel:
+    description: Properties are camelCase.
+    severity: error
+    given: $..properties[*]~
+    then:
+      function: casing
+      functionOptions:
+        type: camel
+
+  mu-response-example:
+    description: Every 2xx response with a body has an example.
+    severity: error
+    given: $.paths[*][*].responses[?(@property.match(/^2/))].content[*]
+    then:
+      field: example
+      function: defined
+
+  mu-problem-json:
+    description: Every 4xx, 5xx and default response uses application/problem+json.
+    severity: error
+    given: $.paths[*][*].responses[?(@property.match(/^(4|5|default)/))]
+    then:
+      field: content
+      function: schema
+      functionOptions:
+        schema:
+          type: object
+          required: [application/problem+json]
+          maxProperties: 1
+
+  mu-no-inline-enum-dup:
+    description: An enumeration used in two places lives in components/schemas.
+    severity: error
+    resolved: false
+    given: $
+    then:
+      function: noDuplicateEnums
+
+  mu-required-nullable:
+    description: Properties are never optional; they are required and, if needed, nullable.
+    severity: error
+    resolved: false
+    given: $.components.schemas
+    then:
+      function: allPropertiesRequired
+
+  mu-cache-header:
+    description: Every 200 response of a GET declares Cache-Control.
+    severity: error
+    given: $.paths[*].get.responses['200']
+    then:
+      field: headers.Cache-Control
+      function: defined

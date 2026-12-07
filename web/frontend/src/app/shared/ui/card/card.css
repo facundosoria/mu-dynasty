@@ -1,0 +1,105 @@
+/* Padding, gap and eyebrow tracking are the ones of the approved design. */
+@layer components {
+  :host {
+    --cut: var(--mu-shape-cut-xl);
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    min-inline-size: 0;
+    padding: 1.625rem;
+    isolation: isolate;
+  }
+
+  .surface {
+    background: var(--mu-color-bg-surface);
+    border: var(--mu-shape-border) solid var(--mu-color-border-default);
+  }
+
+  /* The clip leaves the diagonal without a border: it is drawn here. */
+  .surface::before {
+    content: '';
+    position: absolute;
+    inset-block-start: calc(-1 * var(--mu-shape-border));
+    inset-inline-end: calc(-1 * var(--mu-shape-border));
+    inline-size: var(--cut);
+    block-size: var(--cut);
+    background: linear-gradient(
+      to top right,
+      transparent calc(50% - var(--mu-shape-border)),
+      var(--mu-color-border-default) calc(50% - var(--mu-shape-border)) 50%,
+      transparent 50%
+    );
+  }
+
+  .surface::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    box-shadow: var(--mu-glow-hover);
+    opacity: 0;
+  }
+
+  .eyebrow {
+    color: var(--mu-color-text-accent);
+    font-size: var(--mu-font-size-label);
+    font-weight: var(--mu-font-weight-semibold);
+    line-height: normal;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  :host([data-tone='rose']) .eyebrow {
+    color: var(--mu-color-text-rose);
+  }
+
+  .link {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  /* The ring surrounds the whole card, which is what the link covers. */
+  .link:focus-visible {
+    outline-color: transparent;
+  }
+
+  .link:focus-visible::after {
+    outline: var(--mu-shape-focus-width) solid var(--mu-color-focus-ring);
+    outline-offset: var(--mu-shape-focus-offset);
+  }
+
+  /* Above the link that covers the card, and only as wide as what it holds. */
+  .footer {
+    position: relative;
+    z-index: var(--mu-layer-raised);
+    align-self: flex-start;
+    margin-block-start: auto;
+  }
+
+  .footer:empty {
+    display: none;
+  }
+
+  :host(.is-linked:active) {
+    translate: 0 1px;
+  }
+
+  @media (hover: hover) {
+    :host(.is-linked:hover) .surface::after {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .surface::after {
+      transition: opacity var(--mu-duration-instant);
+    }
+  }
+}

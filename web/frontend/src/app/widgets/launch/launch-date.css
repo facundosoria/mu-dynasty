@@ -1,0 +1,52 @@
+/* Sizes and gaps are the ones of the approved design. */
+@layer components {
+  :host {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mu-space-3);
+    align-items: flex-start;
+  }
+
+  .date {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--mu-space-4);
+    align-items: var(--launch-date-align, baseline);
+  }
+
+  .day {
+    font-size: var(--mu-font-size-display-xl);
+    line-height: var(--mu-font-line-tight);
+  }
+
+  /*
+   * A width of its own: the time of the player arrives after the page and must neither push
+   * the column under the day nor move what follows.
+   */
+  .rest {
+    inline-size: var(--launch-date-column, 14rem);
+    display: flex;
+    flex-direction: column;
+    gap: var(--mu-space-2);
+  }
+
+  .month {
+    font-size: var(--mu-font-size-heading-md);
+    font-weight: var(--mu-font-weight-display-medium);
+    line-height: 1;
+  }
+
+  mu-zoned-time {
+    color: var(--mu-color-text-default);
+    font-size: var(--mu-font-size-body);
+    font-weight: var(--mu-font-weight-regular);
+  }
+
+  :host([data-size='md']) .day {
+    font-size: var(--mu-font-size-display-lg);
+  }
+
+  :host([data-size='md']) .month {
+    font-size: var(--mu-font-size-heading-sm);
+  }
+}

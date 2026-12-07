@@ -1,0 +1,20 @@
+<ol class="list" role="list">
+  @for (entry of characters(); track entry.rank) {
+    <li class="row">
+      <span class="rank">{{ entry.rank }}</span>
+      <mu-class-badge [characterClass]="entry.class" [display]="'icon'" />
+      <span class="name">{{ entry.name }}</span>
+      <span class="detail">{{ levelText(entry.level, entry.masterLevel) }}</span>
+    </li>
+  }
+  @for (entry of guilds(); track entry.rank) {
+    <li class="row">
+      <span class="rank">{{ entry.rank }}</span>
+      <mu-guild-logo [logo]="entry.logo" />
+      <span class="name">{{ entry.name }}</span>
+      <span class="detail"
+        ><span class="mu-sr-only" i18n>Puntaje</span> {{ formatNumber(entry.score) }}</span
+      >
+    </li>
+  }
+</ol>

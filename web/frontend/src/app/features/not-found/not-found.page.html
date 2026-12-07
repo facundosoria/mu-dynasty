@@ -1,0 +1,23 @@
+<p class="mu-eyebrow" i18n>Error 404</p>
+<h1 i18n>Esta página se perdió en la niebla</h1>
+<p i18n>La dirección que buscás no existe o cambió de lugar.</p>
+<!-- The search opens when asked for, never by pausing while typing. -->
+<form class="search mu-cluster" (submit)="$event.preventDefault(); find()">
+  <mu-search-input
+    class="field"
+    label="Buscar en el sitio"
+    i18n-label
+    placeholder="Items, noticias y páginas"
+    i18n-placeholder
+    [(value)]="query"
+    (keydown.enter)="find()"
+  />
+  <button mu-button type="submit" variant="outline" i18n>Buscar</button>
+</form>
+<nav aria-label="Seguir por acá" i18n-aria-label>
+  <ul class="mu-cluster ways" role="list">
+    <li><a mu-button routerLink="/" i18n>Inicio</a></li>
+    <li><a mu-button variant="outline" routerLink="/wiki" i18n>Wiki</a></li>
+    <li><a mu-button variant="outline" routerLink="/descargas" i18n>Descargas</a></li>
+  </ul>
+</nav>

@@ -1,0 +1,72 @@
+/*
+ * The card writes its title first, which is the order it is read in; the cover and the
+ * category are only drawn above it.
+ */
+@layer components {
+  :host {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    container-type: inline-size;
+  }
+
+  mu-card {
+    flex: 1;
+  }
+
+  .cover {
+    order: -2;
+  }
+
+  .category {
+    order: -1;
+    align-self: flex-start;
+  }
+
+  .title {
+    font-size: var(--mu-font-size-heading-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .date {
+    color: var(--mu-color-text-muted);
+    font-size: var(--mu-font-size-ui-sm);
+  }
+
+  .excerpt {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+
+  :host([data-variant='featured']) .title {
+    font-size: var(--mu-font-size-heading-md);
+  }
+
+  :host([data-variant='featured']) .excerpt {
+    display: block;
+    overflow: visible;
+  }
+
+  /* With room for it, the cover goes to the left of the text. */
+  @container (width >= 40rem) {
+    :host([data-variant='featured']) mu-card {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      grid-template-rows: auto auto auto 1fr;
+      column-gap: var(--mu-space-6);
+    }
+
+    :host([data-variant='featured']) .cover {
+      grid-column: 1;
+      grid-row: 1 / -1;
+      align-self: start;
+    }
+
+    :host([data-variant='featured']) .excerpt {
+      align-self: start;
+    }
+  }
+}

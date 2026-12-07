@@ -1,0 +1,16 @@
+@layer components {
+  :host {
+    display: inline-block;
+  }
+
+  .local {
+    display: inline-block;
+    min-inline-size: min(18ch, 100%);
+    min-block-size: 1lh;
+    vertical-align: top;
+  }
+
+  :host(.has-date) .local {
+    min-inline-size: min(34ch, 100%);
+  }
+}

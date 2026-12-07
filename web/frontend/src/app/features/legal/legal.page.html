@@ -1,0 +1,26 @@
+@if (missing()) {
+  <h1 i18n>Página no encontrada</h1>
+  <p i18n>La página que buscás no existe.</p>
+  <p><a mu-link variant="accent" routerLink="/" i18n>Volver al inicio</a></p>
+} @else {
+  <mu-breadcrumbs [items]="crumbs()" />
+  <h1>{{ title() }}</h1>
+  <mu-async-view [state]="state()" (retry)="resource.reload()">
+    <ng-template [muReady]="state()" let-page>
+      <div class="mu-stack">
+        <p class="legal__date"><span i18n>Última actualización:</span> {{ updated() }}</p>
+        <div class="legal__layout">
+          @if (wide()) {
+            <mu-toc class="legal__index" [entries]="index()" i18n-label label="En esta página" />
+          } @else {
+            <mu-disclosure i18n-summary summary="En esta página">
+              <mu-toc [entries]="index()" i18n-label label="En esta página" />
+            </mu-disclosure>
+          }
+          <mu-rich-text class="legal__body" [html]="page.bodyHtml" />
+        </div>
+      </div>
+    </ng-template>
+    <ng-template muLoading><mu-skeleton lines="12" /></ng-template>
+  </mu-async-view>
+}

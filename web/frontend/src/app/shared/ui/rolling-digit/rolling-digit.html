@@ -1,0 +1,9 @@
+<!-- Tracked by value: each change builds a new strip, which starts the slide again. -->
+@for (shown of [faces()]; track shown.current) {
+  <span class="strip" [class.is-rolling]="shown.previous !== null">
+    @if (shown.previous !== null) {
+      <span class="face">{{ shown.previous }}</span>
+    }
+    <span class="face">{{ shown.current }}</span>
+  </span>
+}

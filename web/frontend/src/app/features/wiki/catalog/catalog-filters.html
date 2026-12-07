@@ -1,0 +1,45 @@
+<fieldset>
+  <legend class="mu-label" i18n>Clase</legend>
+  <div class="chips">
+    @for (key of classKeys; track key) {
+      <button
+        mu-chip
+        [selected]="store.classes().includes(key)"
+        (selectedChange)="store.toggleClass(key)"
+      >
+        {{ classNames[key] }}
+      </button>
+    }
+  </div>
+</fieldset>
+<fieldset>
+  <legend class="mu-label" i18n>Tipo</legend>
+  <div class="chips">
+    @for (type of store.typeOptions(); track type) {
+      <button
+        mu-chip
+        [selected]="store.types().includes(type)"
+        (selectedChange)="store.toggleType(type)"
+      >
+        {{ type }}
+      </button>
+    }
+  </div>
+</fieldset>
+<fieldset>
+  <legend class="mu-label" i18n>Características</legend>
+  <div class="chips">
+    @for (flag of flags; track flag) {
+      <button
+        mu-chip
+        [selected]="store.flags().includes(flag)"
+        (selectedChange)="store.toggleFlag(flag)"
+      >
+        {{ flagNames[flag] }}
+      </button>
+    }
+  </div>
+</fieldset>
+<button mu-button variant="quiet" type="button" class="clear" (click)="store.clear()" i18n>
+  Limpiar
+</button>

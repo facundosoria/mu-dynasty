@@ -1,0 +1,65 @@
+/* Gaps, paddings and columns are the ones of the three approved boards. */
+@layer components {
+  .special {
+    padding-block: 2.75rem var(--mu-space-12);
+  }
+
+  .special-grid {
+    gap: 0.875rem;
+  }
+
+  mu-card p {
+    color: var(--mu-color-text-body);
+    line-height: var(--mu-font-line-body);
+  }
+
+  @media (width <= 1024px) {
+    .special-grid mu-card {
+      padding: 1.375rem var(--mu-space-5);
+    }
+
+    mu-card p {
+      font-size: var(--mu-font-size-body-compact);
+      font-weight: var(--mu-font-weight-regular);
+    }
+  }
+
+  @media (768px <= width <= 1024px) {
+    .special {
+      padding-block: 3.25rem var(--mu-space-14);
+    }
+
+    .special-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.125rem;
+    }
+
+    .special-grid mu-card {
+      padding: 1.625rem;
+    }
+
+    .special-grid mu-card:nth-child(3) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (960px <= width <= 1024px) {
+    .special-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .special-grid mu-card:nth-child(3) {
+      grid-column: auto;
+    }
+  }
+
+  @media (width >= 1025px) {
+    .special {
+      padding-block: var(--mu-space-16) var(--mu-space-14);
+    }
+
+    .special-grid {
+      gap: 1.375rem;
+    }
+  }
+}

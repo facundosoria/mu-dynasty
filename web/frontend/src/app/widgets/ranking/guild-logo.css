@@ -1,0 +1,23 @@
+@layer components {
+  :host {
+    display: inline-block;
+    flex: none;
+    inline-size: var(--mu-space-4);
+    block-size: var(--mu-space-4);
+  }
+
+  :host([data-size='md']) {
+    inline-size: var(--mu-space-6);
+    block-size: var(--mu-space-6);
+  }
+
+  :host([data-size='lg']) {
+    inline-size: var(--mu-space-12);
+    block-size: var(--mu-space-12);
+  }
+
+  svg {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+}

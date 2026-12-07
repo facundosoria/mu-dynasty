@@ -1,0 +1,44 @@
+/* The skeleton shares these rows, so that nothing moves when the entries arrive. */
+@layer components {
+  :host {
+    display: block;
+    min-inline-size: 0;
+  }
+
+  .list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    gap: var(--mu-space-3);
+    min-block-size: var(--mu-space-12);
+    border-block-end: var(--mu-shape-border) solid var(--mu-color-border-subtle);
+  }
+
+  .rank {
+    min-inline-size: var(--mu-space-6);
+    color: var(--mu-color-text-accent);
+    font-weight: var(--mu-font-weight-semibold);
+    text-align: end;
+  }
+
+  /* A name is never cut to make room: it is the level that takes a second line. */
+  .name {
+    flex-shrink: 0;
+    max-inline-size: 100%;
+    overflow: hidden;
+    color: var(--mu-color-text-heading);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .detail {
+    margin-inline-start: auto;
+    color: var(--mu-color-text-muted);
+    font-size: var(--mu-font-size-ui-sm);
+    text-align: end;
+  }
+}

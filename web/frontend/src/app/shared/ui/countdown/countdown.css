@@ -1,0 +1,70 @@
+/* Paddings, gaps and tracking are the ones of the approved design. */
+@layer components {
+  :host {
+    display: block;
+    container-type: inline-size;
+  }
+
+  .cells {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--mu-space-2);
+  }
+
+  .cell {
+    --cut: var(--mu-shape-cut-lg);
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--mu-space-1);
+    align-items: center;
+    padding: var(--mu-space-3) var(--mu-space-1) var(--mu-space-2);
+
+    /* The layer draws the border; this keeps its room, as drawn. */
+    border: var(--mu-shape-border) solid transparent;
+    line-height: normal;
+    isolation: isolate;
+  }
+
+  .surface {
+    margin: calc(-1 * var(--mu-shape-border));
+    background: var(--mu-color-bg-surface-strong);
+    border: var(--mu-shape-border) solid var(--mu-color-border-strong);
+    box-shadow: var(--mu-glow-cell);
+  }
+
+  .figure {
+    display: flex;
+    font-size: var(--mu-font-size-heading-md);
+    line-height: 1;
+  }
+
+  :host([data-size='lg']) .figure {
+    font-size: var(--mu-font-size-display-md);
+  }
+
+  /* Shrinks with the cells, so the longest word fits on the narrowest phone. Nothing clips
+     it: the accents of the capitals reach above the line. */
+  .unit {
+    color: var(--mu-color-text-muted);
+    font-size: min(var(--mu-font-size-label), 3.2cqi);
+    font-weight: var(--mu-font-weight-semibold);
+    text-transform: uppercase;
+  }
+
+  @container (width >= 24rem) {
+    .cells {
+      gap: var(--mu-space-3);
+    }
+
+    .cell {
+      padding: var(--mu-space-4) var(--mu-space-2) var(--mu-space-3);
+    }
+
+    .unit {
+      font-size: var(--mu-font-size-label);
+      letter-spacing: 0.2em;
+    }
+  }
+}

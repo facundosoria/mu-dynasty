@@ -1,0 +1,83 @@
+<h1 i18n>Descargas</h1>
+
+<mu-async-view [state]="state()" (retry)="resource.reload()">
+  <ng-template [muReady]="state()" let-downloads>
+    <div class="files mu-stack">
+      <mu-download-card [file]="downloads.client" [primary]="launcher() === null" />
+      <!-- Under the main card: what it pushes down when it appears is out of the first screen. -->
+      <mu-mobile-notice />
+      @if (downloads.patch; as patch) {
+        <mu-download-card [file]="patch" [compact]="true" />
+      }
+      @if (launcher(); as file) {
+        <mu-download-card [file]="file" [primary]="true" [compact]="true" />
+      }
+      @defer (on immediate; hydrate on viewport) {
+        <mu-requirements-table [requirements]="downloads.requirements" />
+      } @placeholder {
+        <mu-skeleton shape="block" />
+      }
+    </div>
+  </ng-template>
+  <ng-template muLoading><mu-downloads-skeleton /></ng-template>
+</mu-async-view>
+
+@defer (on immediate; hydrate on viewport) {
+  <section class="mu-stack" aria-labelledby="install-title">
+    <h2 id="install-title" i18n>Cómo instalarlo</h2>
+    <ol class="steps mu-grid-auto" role="list">
+      @for (step of steps; track step.icon; let number = $index, last = $last) {
+        <li>
+          <mu-panel class="mu-stack">
+            <p class="mark" aria-hidden="true">
+              <mu-badge>{{ number + 1 }}</mu-badge>
+              <mu-icon [name]="step.icon" size="lg" />
+            </p>
+            <h3>{{ step.title }}</h3>
+            <p>{{ step.text }}</p>
+            @if (last) {
+              <p>
+                <a mu-link routerLink="/registro" i18n> ¿Todavía no tenés cuenta? Creala acá </a>
+              </p>
+            }
+          </mu-panel>
+        </li>
+      }
+    </ol>
+  </section>
+} @placeholder {
+  <mu-skeleton shape="block" />
+}
+
+@defer (on immediate; hydrate on viewport) {
+  @if (faq().status !== 'empty') {
+    <section class="mu-stack">
+      <mu-section-header i18n-title title="Problemas comunes" />
+      <mu-async-view [state]="faq()" (retry)="faqResource.reload()">
+        <ng-template [muReady]="faq()" let-questions>
+          <mu-faq-list [items]="questions.items" [group]="faqGroup" />
+        </ng-template>
+        <ng-template muLoading><mu-faq-list-skeleton [count]="4" /></ng-template>
+      </mu-async-view>
+    </section>
+  }
+} @placeholder {
+  <mu-skeleton shape="block" />
+}
+
+@defer (on immediate; hydrate on viewport) {
+  <mu-panel class="help mu-stack">
+    <h2 i18n>¿No funciona? Escribinos en Discord</h2>
+    @if (discordUrl(); as url) {
+      <p>
+        <a mu-button variant="glow" target="_blank" [rel]="'noopener noreferrer'" [href]="url">
+          <mu-icon name="discord" />
+          <span i18n>Abrir Discord</span>
+          <span class="mu-sr-only" i18n>(se abre en otra pestaña)</span>
+        </a>
+      </p>
+    }
+  </mu-panel>
+} @placeholder {
+  <mu-skeleton shape="block" />
+}

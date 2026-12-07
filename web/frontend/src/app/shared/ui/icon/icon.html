@@ -1,0 +1,21 @@
+<svg
+  viewBox="0 0 24 24"
+  focusable="false"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  @for (path of shape().paths; track path) {
+    <path [attr.d]="path" />
+  }
+  @for (circle of shape().circles; track $index) {
+    <circle
+      [attr.cx]="circle.cx"
+      [attr.cy]="circle.cy"
+      [attr.r]="circle.r"
+      [attr.fill]="circle.filled ? 'currentColor' : null"
+    />
+  }
+</svg>

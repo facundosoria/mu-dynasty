@@ -1,0 +1,26 @@
+<h3 i18n>Escudos de guild</h3>
+<div class="mu-cluster">
+  @for (crest of crests; track crest.name) {
+    <mu-guild-logo [logo]="crest.logo" size="sm" />
+    <mu-guild-logo [logo]="crest.logo" size="md" />
+    <mu-guild-logo [logo]="crest.logo" size="lg" />
+  }
+</div>
+<div class="mu-cluster">
+  <mu-guild-tag [guild]="crests[0] ?? null" />
+  <mu-guild-tag [guild]="null" />
+  <mu-online-dot [online]="true" />
+  <mu-online-dot [online]="false" />
+</div>
+<h3 i18n>Insignias de clase</h3>
+<div class="mu-cluster">
+  @for (family of families; track family[0]) {
+    <mu-class-badge [characterClass]="{ family: family[0], name: family[1] }" />
+  }
+</div>
+<h3 i18n>Listas cortas de ranking</h3>
+<div class="mu-grid-auto">
+  <mu-ranking-list [kind]="'characters'" [entries]="characters" />
+  <mu-ranking-list [kind]="'guilds'" [entries]="guilds" />
+  <mu-ranking-list-skeleton count="3" />
+</div>

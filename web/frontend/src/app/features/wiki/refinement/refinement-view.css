@@ -1,0 +1,14 @@
+@layer components {
+  :host {
+    display: flex;
+    min-inline-size: 0;
+  }
+
+  .title {
+    font-size: var(--mu-font-size-heading-sm);
+  }
+
+  section {
+    min-inline-size: 0;
+  }
+}

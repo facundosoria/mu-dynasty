@@ -1,0 +1,6 @@
+@layer components {
+  /* The countdown measures its own box, so it has no width of its own in a centred column. */
+  mu-launch-countdown {
+    inline-size: min(100%, 28rem);
+  }
+}

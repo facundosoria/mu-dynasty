@@ -1,0 +1,42 @@
+<mu-async-view [state]="state()" (retry)="retry.emit()">
+  <ng-template [muReady]="state()" let-info>
+    @if (asTable()) {
+      <div class="mu-table-wrap" tabindex="0" role="region" aria-labelledby="commands-caption">
+        <table muTable>
+          <caption class="mu-sr-only" id="commands-caption" i18n>
+            Comandos de jugador
+          </caption>
+          <thead>
+            <tr>
+              <th [attr.scope]="'col'" i18n>Comando</th>
+              <th [attr.scope]="'col'" i18n>Qué hace</th>
+              <th [attr.scope]="'col'" i18n>Costo</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (command of info.commands; track command.command) {
+              <tr>
+                <th [attr.scope]="'row'">
+                  <code>{{ command.usage }}</code>
+                </th>
+                <td>{{ command.description }}</td>
+                <td>{{ command.cost ?? free }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <ul class="list" role="list">
+        @for (command of info.commands; track command.command) {
+          <li>
+            <code>{{ command.usage }}</code>
+            <p>{{ command.description }}</p>
+            <p class="cost"><span i18n>Costo:</span> {{ command.cost ?? free }}</p>
+          </li>
+        }
+      </ul>
+    }
+  </ng-template>
+  <ng-template muLoading><mu-table-skeleton [rows]="6" /></ng-template>
+</mu-async-view>

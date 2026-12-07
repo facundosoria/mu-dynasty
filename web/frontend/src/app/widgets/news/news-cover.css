@@ -1,0 +1,19 @@
+@layer components {
+  :host {
+    display: grid;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    background: var(--mu-color-bg-section);
+  }
+
+  img {
+    inline-size: 100%;
+    block-size: 100%;
+    min-block-size: 0;
+    object-fit: cover;
+  }
+
+  .blank {
+    place-self: center;
+  }
+}
