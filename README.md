@@ -40,6 +40,38 @@ compile entero desde acá** (ver [Qué hay y qué no](#qué-hay-y-qué-no)).
 | OpenAPI 3.1, Orval, MSW | `web/api/openapi.yaml`, `web/README.md` |
 | PowerShell | `scripts/management`, scripts de build y publicación |
 
+## Infraestructura
+
+Es la parte que hago yo: levantar el servidor, mantenerlo y operarlo.
+
+- **Todo en Docker Compose:** la base PostgreSQL, el servidor de OpenMU (ConnectServer y GameServers), el panel, MuControl
+  y nginx como puerta de entrada. Los puertos del juego quedan publicados para el cliente; la base y los paneles de
+  gestión escuchan solo en `127.0.0.1`.
+- **Operación sin tocar la base:** el día a día se hace desde MuControl (web, API y CLI en PowerShell), con dry-run,
+  motivo obligatorio y diario de auditoría en un volumen propio.
+- **Actualizar sin perder datos:** para pasar a una versión nueva de OpenMU hice un backup, copié el volumen de la base a
+  un entorno de prueba aparte, levanté el servidor nuevo sobre la copia y lo probé jugando antes de tocar nada real
+  (`docs/upstream-sync/`).
+- **Observabilidad:** OpenTelemetry con Grafana LGTM, opcional, que trae OpenMU.
+- **Distribución del cliente:** el launcher descarga y actualiza el cliente por paquetes desde manifiestos firmados, y
+  `mud-publish` arma y publica esos manifiestos.
+
+## Seguridad
+
+MU Online es un juego con muchos agujeros conocidos, y por eso arrancó el proyecto. Lo que hay hoy:
+
+- **Launcher:** el manifiesto del cliente necesita dos firmas Ed25519 con claves separadas, cada archivo se escribe recién
+  después de verificar su hash y las reglas de integridad también van firmadas. Las decisiones y los riesgos que quedan
+  aceptados están escritos como ADR en `Launcher/docs/adr` (por ejemplo, la carga de DLL desde la carpeta de
+  instalación), con pruebas de ataque que los verifican.
+- **MuControl:** no monta el socket de Docker ni ejecuta comandos de GM; habla con el servidor por un puente interno con
+  su propio token, distinto del del operador. La sesión web solo se acepta desde loopback y mismo origen. Los logs y la
+  auditoría ocultan contraseñas, tokens y claves.
+- **Portal web:** CSP estricta con nonce por pedido y Trusted Types, protección contra CSRF con Fetch Metadata y
+  `Origin`, y contraseñas según NIST con rechazo de las filtradas (Have I Been Pwned por k-anonimato). Cada decisión
+  tiene su ADR en `web/docs/adr`.
+- **Sin secretos en el repo:** las claves se generan en archivos locales ignorados por git.
+
 ## Lo propio del proyecto
 
 ### MuControl: consola de operaciones
@@ -76,6 +108,16 @@ ajustado**. Lo dejo a la vista a propósito.
 
 ![Medidor de balance](docs/media/03-balance-medidor.png)
 
+#### Cómo se midió
+
+| Qué | Cómo |
+|---|---|
+| Skills medidas | 20.000 ataques por combinación (`docs/pve-balance/05-mediciones-offline.md`) |
+| Contrato de tiempo para matar | 30 s ± 10 % (`docs/pve-balance/HANDOFF.md`, `10-tiempos-con-buffs.md`) |
+
+**No hay mediciones propias de rendimiento del servidor** (latencia, carga de jugadores): la única línea base de arranque
+es el proyecto `Measurements` de OpenMU, que no es mío.
+
 ### Portal web
 `web/`: Angular 22 con render en el servidor, CSP estricta con nonce, contrato OpenAPI escrito a mano del que salen el
 cliente y los mocks, y sus decisiones documentadas como ADR. Hoy es el **front completo contra un servidor de mocks** (el back está diseñado en los
@@ -90,16 +132,6 @@ agilidad, mapa de pruebas, desactivar Gens, etc. Con sus tests en `OpenMU/tests/
 ### Sincronización con upstream
 `docs/upstream-sync/` cuenta cómo actualicé el servidor a una versión nueva de OpenMU sin perder la base (probado sobre una
 copia).
-
-## Cómo se midió
-
-| Qué | Cómo |
-|---|---|
-| Skills medidas | 20.000 ataques por combinación (`docs/pve-balance/05-mediciones-offline.md`) |
-| Contrato de tiempo para matar | 30 s ± 10 % (`docs/pve-balance/HANDOFF.md`, `10-tiempos-con-buffs.md`) |
-
-**No hay mediciones propias de rendimiento del servidor** (latencia, carga de jugadores): la única línea base de arranque
-es el proyecto `Measurements` de OpenMU, que no es mío.
 
 ## Capturas
 
