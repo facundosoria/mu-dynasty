@@ -1,17 +1,26 @@
-> **Proyecto personal y sin fines comerciales.** Lo hicimos para aprender, para jugar y para aprender a gestionar y
+> **Proyecto personal y sin fines comerciales.** Lo hago para aprender, para jugar y para aprender a gestionar y
 > mantener servidores de un juego. Está basado en [OpenMU](https://github.com/MUnique/OpenMU) (licencia MIT) y en
 > MuMain (cliente de código abierto de terceros). **No tiene ninguna afiliación con Webzen.** En este repositorio **no se
 > distribuyen el cliente del juego ni sus recursos** (modelos, texturas, mapas, música, logos, iconos de items).
 > **Estado: en desarrollo.**
 
-<!-- PORTADA: logo de la web de MU Dynasty, hecho por nosotros (web/frontend/src/app/shared/ui/logo) -->
+<!-- PORTADA: logo de la web de MU Dynasty, logo de la web del proyecto (web/frontend/src/app/shared/ui/logo) -->
 <p align="center"><img src="docs/media/portada-logo.png" alt="MU Dynasty · Reforge" width="420"></p>
 
 # MU Dynasty
 
-Servidor de MU Online Season 6 sobre OpenMU, hecho entre varios compañeros. Corre **solo en local** (Docker Compose): no hay
-ningún servidor en línea. Este repositorio es una **vitrina**: reúne lo que escribimos nosotros, con sus pruebas y su
-documentación, y deja afuera todo lo que no es nuestro o no se puede redistribuir. Por eso **no es un proyecto que se
+Servidor de MU Online Season 6 sobre OpenMU. Corre **solo en local** (Docker Compose): no hay ningún servidor en línea.
+
+## Por qué existe
+
+Es un proyecto mío. Me gustan los videojuegos y elegí MU Online porque me recordaba a mi infancia: quería levantar mi
+propio servidor y administrarlo. Es un juego con muchos problemas de seguridad, y eso me llevó a investigar. Así encontré
+dos proyectos de código abierto, OpenMU para el servidor y MuMain para el cliente, y a partir de ahí empezó todo.
+
+Yo me encargo de la infraestructura y del servidor. Algunos compañeros se sumaron a colaborar en partes del proyecto.
+
+Este repositorio es una **vitrina**: reúne lo propio del proyecto, con sus pruebas y su documentación, y deja afuera todo
+lo que es de terceros o no se puede redistribuir. Por eso **no es un proyecto que se
 compile entero desde acá** (ver [Qué hay y qué no](#qué-hay-y-qué-no)).
 
 ![Arquitectura](docs/media/01-arquitectura.png)
@@ -31,7 +40,7 @@ compile entero desde acá** (ver [Qué hay y qué no](#qué-hay-y-qué-no)).
 | OpenAPI 3.1, Orval, MSW | `web/api/openapi.yaml`, `web/README.md` |
 | PowerShell | `scripts/management`, scripts de build y publicación |
 
-## Lo que es nuestro
+## Lo propio del proyecto
 
 ### MuControl: consola de operaciones
 `OpenMU/src/MuControl` + `scripts/management` + [`docs/openmu-control-plane.md`](docs/openmu-control-plane.md).
@@ -56,7 +65,7 @@ El balance de clases se trata como una medición con tests, no como una opinión
 que una skill de referencia mate al monstruo de prueba en **30 s ± 10 %**; los tiempos con buffs de party están en
 `docs/pve-balance/10-tiempos-con-buffs.md`. En el gráfico se ve qué builds de referencia caen dentro de
 la banda; las que no, son High Elf (Triple Shot −24,9 %, Multi-Shot −50,6 %) y Lord Emperor, que todavía **no está
-ajustado**. Lo dejamos a la vista a propósito.
+ajustado**. Lo dejo a la vista a propósito.
 
 ![Medidor de balance](docs/media/03-balance-medidor.png)
 
@@ -72,24 +81,18 @@ ADR pero no escrito). Tiene tests unitarios con cobertura medida (`ng test --cov
 agilidad, mapa de pruebas, desactivar Gens, etc. Con sus tests en `OpenMU/tests/MUnique.OpenMU.Persistence.Initialization.Tests`.
 
 ### Sincronización con upstream
-`docs/upstream-sync/` cuenta cómo actualizamos a una versión nueva de OpenMU sin perder la base (probado sobre una
+`docs/upstream-sync/` cuenta cómo actualicé el servidor a una versión nueva de OpenMU sin perder la base (probado sobre una
 copia).
 
-## Cómo se verificó
+## Cómo se midió
 
 | Qué | Cómo |
 |---|---|
-| Tests del servidor | `dotnet test -c Release` de los 4 proyectos |
-| Portal | `ng test --no-watch --coverage` en este repositorio |
 | Skills medidas | 20.000 ataques por combinación (`docs/pve-balance/05-mediciones-offline.md`) |
 | Contrato de tiempo para matar | 30 s ± 10 % (`docs/pve-balance/HANDOFF.md`, `10-tiempos-con-buffs.md`) |
 
-![Tests](docs/media/02-tests.png)
-
-Un test (`SkillAttributeInitializationRaceTests`) falló una vez durante la corrida completa, por una carrera bajo
-carga, y pasó al volver a correrlo solo; lo mostramos tal cual en la captura. **No hay mediciones propias de rendimiento
-del servidor** (latencia, carga de jugadores): la única línea base de arranque es el proyecto `Measurements` de
-OpenMU, que no es nuestro.
+**No hay mediciones propias de rendimiento del servidor** (latencia, carga de jugadores): la única línea base de arranque
+es el proyecto `Measurements` de OpenMU, que no es mío.
 
 ## Capturas
 
@@ -117,8 +120,8 @@ incluye, así que su sección de wiki necesita ese archivo para correr y una pru
 
 ## Créditos
 
-- [OpenMU](https://github.com/MUnique/OpenMU) © 2017 MUnique, licencia MIT: el servidor sobre el que trabajamos.
-- MuMain (cliente de código abierto de terceros): el cliente en el que se basa el nuestro (no se distribuye acá).
+- [OpenMU](https://github.com/MUnique/OpenMU) © 2017 MUnique, licencia MIT: el servidor sobre el que trabajo.
+- MuMain (cliente de código abierto de terceros): el cliente en el que se basa el del proyecto (no se distribuye acá).
 - Fuentes del launcher (Cormorant Unicase, Josefin Sans): SIL OFL, con sus textos en `Launcher/`.
 
 Ver también [`NOTICE.md`](NOTICE.md).
