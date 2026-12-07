@@ -101,9 +101,18 @@ es el proyecto `Measurements` de OpenMU, que no es mío.
 | Login (secuencia) | ![](docs/media/09-login-secuencia.png) |
 | Portal | ![](docs/media/08-portal-home.png) |
 
-### Dentro del cliente original
+### Dentro del juego
 
-![Selección de servidor](docs/media/10-cliente-seleccion-servidor.png)
+El cliente conectado a mi servidor local, con la interfaz clásica y una cuenta de prueba.
+
+![En el juego](docs/media/14-en-juego.gif)
+
+| | |
+|---|---|
+| Selección de servidor | ![](docs/media/10-seleccion-servidor.png) |
+| Login | ![](docs/media/11-login.png) |
+| Selección de personaje | ![](docs/media/12-seleccion-personaje.png) |
+| En Noria | ![](docs/media/13-en-juego-noria.png) |
 
 *Capturas del cliente original de MU Online, © Webzen. Sin afiliación.*
 
